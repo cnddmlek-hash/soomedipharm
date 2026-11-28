@@ -1255,7 +1255,7 @@
         </div>
 
         <div class="sub-form">
-          <form id="briefingForm" data-endpoint="" novalidate>
+          <form id="briefingForm" data-endpoint="https://script.google.com/macros/s/AKfycbyQ-Ie7hAGEBF5Ge53kwuGUkQ3qSPUzv9RDlZ0UaDBv2iaMVTgc5UQZDH7m3UDBWSepvw/exec" novalidate>
             <span class="sub-form-label">Briefing Subscription</span>
             <h4>정기 브리핑 메일 신청</h4>
             <p class="sub-form-help" id="briefingHelp">받으실 병원명과 원장님 성함, 이메일만 남겨 주시면 매주 1회 보내드립니다.</p>
@@ -1811,6 +1811,7 @@
     //   ① <form id="briefingForm" data-endpoint="https://script.google.com/macros/s/.../exec">
     //   ② 또는 다른 스크립트에서 window.SOOMEDIPHARM_BRIEFING_URL = 'https://.../exec'
     //   주소가 비어 있으면 '구독 접수 서버 연결 준비 중' 안내만 보여 주고, mailto 등으로 대신 보내지 않습니다.
+    //   현재 주소는 아래 <form id="briefingForm" data-endpoint>에 들어 있습니다.
     var BRIEFING_ENDPOINT_URL = '';
     (function () {
       var el = document.getElementById('briefingForm');
