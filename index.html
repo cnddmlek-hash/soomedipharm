@@ -546,6 +546,11 @@
   .sub-copy .label{font-size:10.5px;letter-spacing:.2em;color:rgba(232,242,250,.55);text-transform:uppercase}
   .sub-copy h3{font-size:clamp(18px,2vw,23px);margin:12px 0 0;line-height:1.45;letter-spacing:-.025em}
   .sub-copy p{margin-top:12px;font-size:13px;line-height:1.75;color:rgba(232,242,250,.64);max-width:520px}
+  .sub-copy .sub-lead{
+    margin-top:12px;font-size:clamp(14.5px,1.35vw,16px);line-height:1.7;font-weight:600;letter-spacing:-.015em;
+    color:#fff;max-width:540px;
+  }
+  .sub-copy .sub-lead::after{content:"";display:block;width:46px;height:2px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,var(--mint),rgba(143,240,212,0))}
   .sub-points{list-style:none;display:grid;gap:9px;margin:18px 0 0;padding:0}
   .sub-points li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.65;color:rgba(232,242,250,.76)}
   .sub-points svg{flex:none;margin-top:2px;color:var(--mint)}
@@ -830,6 +835,7 @@
     .board-search{flex:1 1 100%}
     .sub-card{grid-template-columns:1fr;gap:24px;padding:22px 20px}
     .sub-copy h3 br{display:none}
+    .sub-copy .sub-lead{font-size:14.5px}
     .sub-form{padding:18px 16px}
     .form-grid{gap:12px}
     .section{padding:64px 0}
@@ -1235,10 +1241,11 @@
       <div class="sub-card reveal">
         <div class="sub-copy">
           <span class="label">Weekly Briefing &amp; Clinic POP</span>
-          <h3>매주 1회, 고시·행정 브리핑과<br>원내 홍보 POP을 메일로 받아보세요</h3>
+          <h3>원장님은 진료에만 집중하세요.</h3>
+          <p class="sub-lead">까다로운 고시·급여기준 브리핑부터 원내 안내 POP까지, 수메디팜이 먼저 챙겨 드립니다.</p>
           <p>
-            청구·신고 기한이 걸린 공지, 수가·급여 기준 변경처럼 개원의가 꼭 챙겨야 하는 행정 브리핑과 함께,
-            원내 게시용 안내 포스터·배너(POP) 콘텐츠를 정리해 원장님 메일로 보내드립니다.
+            매주 1회, 청구·신고 기한이 걸린 공지와 수가·급여 기준 변경, 원내 게시용 안내 포스터·배너(POP)를
+            정리해 원장님 메일로 보내드립니다.
           </p>
           <ul class="sub-points">
             <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="m5.3 8.2 1.7 1.7 3.6-3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>개원의 필수 고시·행정 브리핑</b> — 이번 주 대상·기한·신고 방법 요약</span></li>
