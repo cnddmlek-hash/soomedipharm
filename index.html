@@ -537,16 +537,42 @@
   .board-foot a{color:#0c8a7f;font-weight:600;border-bottom:1px solid rgba(15,158,134,.35)}
   .board-foot a:hover{color:#08695f;border-bottom-color:#08695f}
 
-  .sub-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    margin-top:20px;padding:clamp(22px,2.6vw,30px);border-radius:20px;
+  .sub-card{
+    position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,3vw,42px);align-items:center;
+    margin-top:20px;padding:clamp(22px,2.8vw,34px);border-radius:22px;
     background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.14);
   }
-  .sub-bar .label{font-size:10.5px;letter-spacing:.2em;color:rgba(232,242,250,.5);text-transform:uppercase}
-  .sub-bar h3{font-size:clamp(17px,1.9vw,21px);margin:10px 0 0;line-height:1.45;letter-spacing:-.02em}
-  .sub-bar p{margin-top:8px;font-size:12.8px;line-height:1.7;color:rgba(232,242,250,.62);max-width:520px}
-  .sub-bar .btn{flex:none;white-space:normal;text-align:center;line-height:1.4}
+  .sub-copy .label{font-size:10.5px;letter-spacing:.2em;color:rgba(232,242,250,.55);text-transform:uppercase}
+  .sub-copy h3{font-size:clamp(18px,2vw,23px);margin:12px 0 0;line-height:1.45;letter-spacing:-.025em}
+  .sub-copy p{margin-top:12px;font-size:13px;line-height:1.75;color:rgba(232,242,250,.64);max-width:520px}
+  .sub-points{list-style:none;display:grid;gap:9px;margin:18px 0 0;padding:0}
+  .sub-points li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.65;color:rgba(232,242,250,.76)}
+  .sub-points svg{flex:none;margin-top:2px;color:var(--mint)}
+  .sub-points b{color:#fff;font-weight:600}
+  .sub-form{
+    background:#fff;color:var(--ink);border-radius:18px;padding:clamp(18px,2.2vw,26px);
+    box-shadow:0 30px 60px -40px rgba(0,0,0,.85);
+  }
+  .sub-form-label{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#0f9e86;text-transform:uppercase}
+  .sub-form-label::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c58b;box-shadow:0 0 0 3px rgba(34,197,139,.16)}
+  .sub-form h4{font-size:clamp(17px,1.8vw,19px);margin:10px 0 0;letter-spacing:-.025em}
+  .sub-form-help{margin:6px 0 0;font-size:12.3px;line-height:1.65;color:var(--muted)}
+  .sub-form .form-grid{margin-top:16px;gap:11px}
+  .sub-form .field label{font-size:12px}
+  .sub-form .field input{padding:11px 13px;font-size:13.5px;border-radius:10px}
+  .sub-form .consent{margin-top:13px;font-size:11.5px;line-height:1.6}
+  .sub-form .form-foot{margin-top:14px}
+  .sub-form .form-foot .btn{width:100%;justify-content:center}
+  .sub-form .form-status{margin-top:12px;padding:12px 14px;font-size:12.5px}
+  .sub-form .sub-form-ready{
+    display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:10px;
+    background:#fff8ec;border:1px solid #f3e0bd;font-size:11.8px;line-height:1.65;color:#8a5b12;
+  }
+  .sub-form .sub-form-ready[hidden]{display:none}
+  .sub-form .sub-form-ready svg{flex:none;margin-top:2px}
+  .sub-form .sub-form-ready a{color:#8a5b12;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .hp-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
   .sub-note{position:relative;margin-top:12px;font-size:11.5px;line-height:1.6;color:rgba(232,242,250,.45)}
   .field select.is-prefilled{border-color:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,.16)}
 
@@ -748,6 +774,7 @@
     .trust-item:last-child{border-bottom:0}
   }
   @media (max-width:860px){
+    .sub-card{grid-template-columns:1fr;gap:24px}
     .nav,.header-cta{display:none}
     .menu-toggle{display:flex}
     .nav.open{
@@ -801,8 +828,9 @@
     .board-tabs{gap:6px}
     .tab{padding:6px 11px;font-size:12px}
     .board-search{flex:1 1 100%}
-    .sub-bar{gap:16px}
-    .sub-bar .btn{width:100%}
+    .sub-card{grid-template-columns:1fr;gap:24px;padding:22px 20px}
+    .sub-copy h3 br{display:none}
+    .sub-form{padding:18px 16px}
     .form-grid{gap:12px}
     .section{padding:64px 0}
     .footer-top{flex-direction:column;gap:26px}
@@ -1204,18 +1232,68 @@
         </div>
       </div>
 
-      <div class="sub-bar reveal">
-        <div>
-          <span class="label">Briefing Subscription</span>
-          <h3>새 공지가 올라오면 원장님 메일로 정리해 드립니다</h3>
-          <p>청구·신고 기한이 걸린 공지, 수가·급여 기준 변경, 개원·운영에 필요한 행정 공지를 거래처 전용으로 보내드립니다.</p>
+      <div class="sub-card reveal">
+        <div class="sub-copy">
+          <span class="label">Weekly Briefing &amp; Clinic POP</span>
+          <h3>매주 1회, 고시·행정 브리핑과<br>원내 홍보 POP을 메일로 받아보세요</h3>
+          <p>
+            청구·신고 기한이 걸린 공지, 수가·급여 기준 변경처럼 개원의가 꼭 챙겨야 하는 행정 브리핑과 함께,
+            원내 게시용 안내 포스터·배너(POP) 콘텐츠를 정리해 원장님 메일로 보내드립니다.
+          </p>
+          <ul class="sub-points">
+            <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="m5.3 8.2 1.7 1.7 3.6-3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>개원의 필수 고시·행정 브리핑</b> — 이번 주 대상·기한·신고 방법 요약</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="m5.3 8.2 1.7 1.7 3.6-3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>원내 홍보 POP</b> — 안내 포스터·배너 콘텐츠를 PDF·이미지로 첨부</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="m5.3 8.2 1.7 1.7 3.6-3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>매주 1회 정기 발송</b> — 원하실 때 언제든 수신거부 가능</span></li>
+          </ul>
         </div>
-        <a class="btn btn-primary" href="#contact" data-inquiry="보건복지부·심평원 공지 브리핑 구독">
-          원장님 메일로 필수 공지 받아보기
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+
+        <div class="sub-form">
+          <form id="briefingForm" data-endpoint="" novalidate>
+            <span class="sub-form-label">Briefing Subscription</span>
+            <h4>정기 브리핑 메일 신청</h4>
+            <p class="sub-form-help" id="briefingHelp">받으실 병원명과 원장님 성함, 이메일만 남겨 주시면 매주 1회 보내드립니다.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="b-clinic">병원명 <i>*</i></label>
+                <input id="b-clinic" name="clinicName" type="text" placeholder="예) 봄내과의원" autocomplete="organization" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="b-doctor">원장님 성함 <i>*</i></label>
+                <input id="b-doctor" name="doctorName" type="text" placeholder="예) 홍길동" autocomplete="name" maxlength="40" required>
+              </div>
+              <div class="field full">
+                <label for="b-email">이메일 <i>*</i></label>
+                <input id="b-email" name="email" type="email" placeholder="name@clinic.co.kr" autocomplete="email" maxlength="120" required>
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="b-hp">회사 홈페이지</label>
+                <input id="b-hp" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <label class="consent" for="b-consent">
+              <input id="b-consent" name="consent" type="checkbox" required>
+              <span>브리핑·POP 메일 발송을 위한 개인정보(병원명·성함·이메일) 수집·이용 및 정기 메일 수신에 동의합니다. 동의는 언제든 철회할 수 있습니다.</span>
+            </label>
+
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit">
+                정기 브리핑 신청하기
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <p class="sub-form-ready" id="briefingReady" hidden>
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.8v4.6l3 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>구독 접수 서버 연결 준비 중입니다. 지금 등록을 원하시면 <a href="#contact" data-inquiry="보건복지부·심평원 공지 브리핑 구독">제휴 문의</a>로 병원명·성함·이메일을 남겨 주세요.</span>
+            </p>
+
+            <div class="form-status" id="briefingStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
-      <p class="sub-note reveal">버튼을 누르면 제휴 문의 폼으로 이동하며, 문의 유형이 ‘보건복지부·심평원 공지 브리핑 구독’으로 자동 선택됩니다.</p>
+      <p class="sub-note reveal">신청하신 정보는 브리핑·POP 메일 발송 목적에만 사용하며, 메일 하단의 수신거부 링크로 언제든 해지하실 수 있습니다.</p>
     </div>
   </section>
 
@@ -1720,6 +1798,165 @@
     document.getElementById('f-consent').addEventListener('change', function (e) {
       e.target.closest('.consent').classList.remove('error');
     });
+
+    // ============ 정기 브리핑 메일 구독 (v1.20) ============
+    // 홈페이지에서 바로 구독을 저장하려면 Apps Script 웹앱(/exec) 주소를 넣어 주세요.
+    //   ① <form id="briefingForm" data-endpoint="https://script.google.com/macros/s/.../exec">
+    //   ② 또는 다른 스크립트에서 window.SOOMEDIPHARM_BRIEFING_URL = 'https://.../exec'
+    //   주소가 비어 있으면 '구독 접수 서버 연결 준비 중' 안내만 보여 주고, mailto 등으로 대신 보내지 않습니다.
+    var BRIEFING_ENDPOINT_URL = '';
+    (function () {
+      var el = document.getElementById('briefingForm');
+      var fromAttr = (el && el.getAttribute) ? el.getAttribute('data-endpoint') : '';
+      var fromWindow = (typeof window.SOOMEDIPHARM_BRIEFING_URL === 'string') ? window.SOOMEDIPHARM_BRIEFING_URL : '';
+      BRIEFING_ENDPOINT_URL = String(fromWindow || fromAttr || '').trim();
+    })();
+
+    (function () {
+      var bForm = document.getElementById('briefingForm');
+      if (!bForm) return;
+
+      var bStatus = document.getElementById('briefingStatus');
+      var bReady = document.getElementById('briefingReady');
+      var bHelp = document.getElementById('briefingHelp');
+      var bBtn = bForm.querySelector('button[type="submit"]');
+      var bLabel = bBtn ? bBtn.innerHTML : '';
+      var bSending = false;
+
+      function showReady() {
+        if (bReady) bReady.hidden = false;
+        if (bHelp) bHelp.hidden = true;
+      }
+      if (!BRIEFING_ENDPOINT_URL) showReady();
+
+      function setError(messageHtml) {
+        if (!bStatus) return;
+        bStatus.className = 'form-status show is-error';
+        bStatus.innerHTML = messageHtml;
+      }
+      function setOk(strongText, detail) {
+        if (!bStatus) return;
+        bStatus.className = 'form-status show';
+        bStatus.innerHTML = '<strong>' + strongText + '</strong>' + (detail || '');
+      }
+
+      bForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (bSending) return;
+
+        var clinic = document.getElementById('b-clinic');
+        var doctor = document.getElementById('b-doctor');
+        var email = document.getElementById('b-email');
+        var consent = document.getElementById('b-consent');
+        var hp = document.getElementById('b-hp');
+
+        // 서버 주소가 아직 없으면: 안내만 보여 주고 전송하지 않습니다.
+        if (!BRIEFING_ENDPOINT_URL) {
+          showReady();
+          setOk('구독 접수 서버 연결 준비 중입니다.',
+            '곧 홈페이지에서 바로 신청하실 수 있습니다. 지금 등록을 원하시면 <a href="#contact">제휴 문의</a>로 병원명·성함·이메일을 남겨 주세요.');
+          if (bStatus && bStatus.scrollIntoView) {
+            try { bStatus.scrollIntoView({ block: 'nearest' }); } catch (err) { /* 무시 */ }
+          }
+          return;
+        }
+
+        var consentWrap = consent ? consent.closest('.consent') : null;
+        var missing = null;
+
+        bForm.querySelectorAll('.field.error').forEach(function (f) { f.classList.remove('error'); });
+        if (consentWrap) consentWrap.classList.remove('error');
+
+        function fail(el) {
+          if (!el) return;
+          var wrap = el.closest('.field');
+          if (wrap) wrap.classList.add('error');
+          if (!missing) missing = el;
+        }
+
+        if (!clinic.value.trim()) fail(clinic);
+        if (!doctor.value.trim()) fail(doctor);
+        if (!EMAIL_RE.test(email.value.trim())) fail(email);
+        if (!consent.checked) {
+          if (consentWrap) consentWrap.classList.add('error');
+          if (!missing) missing = consent;
+        }
+
+        if (missing) {
+          setError('<strong>확인이 필요한 항목이 있습니다.</strong>병원명·원장님 성함·이메일을 입력하고, 개인정보 수집·수신 동의를 확인해 주세요.');
+          if (missing.focus) missing.focus();
+          return;
+        }
+
+        // 허니팟(숨은 칸)이 채워졌으면 사람이 아닌 것으로 보고 조용히 넘깁니다.
+        if (hp && hp.value.trim()) {
+          setOk('구독 신청이 접수되었습니다.', '매주 1회 고시·행정 브리핑과 원내 홍보 POP을 보내드리겠습니다.');
+          bForm.reset();
+          return;
+        }
+
+        bSending = true;
+        if (bBtn) {
+          bBtn.disabled = true;
+          bBtn.textContent = '신청 중...';
+        }
+        if (bStatus) {
+          bStatus.className = 'form-status show';
+          bStatus.textContent = '구독 신청을 접수하고 있습니다...';
+        }
+
+        fetch(BRIEFING_ENDPOINT_URL, {
+          method: 'POST',
+          // text/plain 으로 보내면 CORS preflight 없이 Apps Script doPost 로 전달됩니다.
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'subscribeBriefing',
+            clinicName: clinic.value.trim(),
+            doctorName: doctor.value.trim(),
+            email: email.value.trim(),
+            consent: true,
+            source: '홈페이지-브리핑'
+          })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            var result = (data && data.result) ? data.result : data;
+            var okFlag = !!(data && (data.ok === true || data.success === true)) || !!(result && (result.success === true || result.status === '구독'));
+            if (!okFlag) {
+              var msg = (data && data.error && data.error.message) || (result && result.message) || '신청을 저장하지 못했습니다.';
+              throw new Error(msg);
+            }
+            setOk('구독 신청이 접수되었습니다.',
+              (result && result.message ? result.message : '매주 1회 고시·행정 브리핑과 원내 홍보 POP을 보내드리겠습니다.'));
+            bForm.reset();
+          })
+          .catch(function (err) {
+            setError('<strong>신청이 저장되지 않았습니다.</strong>' +
+              ((err && err.message) ? err.message + ' ' : '') +
+              '잠시 후 다시 시도하시거나 <a href="' + FALLBACK_TEL_HREF + '">' + FALLBACK_TEL_TEXT + '</a> 또는 ' +
+              '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>으로 알려 주세요.');
+          })
+          .then(function () {
+            bSending = false;
+            if (bBtn) {
+              bBtn.disabled = false;
+              bBtn.innerHTML = bLabel;
+            }
+          });
+      });
+
+      bForm.addEventListener('input', function (e) {
+        var field = e.target.closest ? e.target.closest('.field') : null;
+        if (field) field.classList.remove('error');
+      });
+      var bConsent = document.getElementById('b-consent');
+      if (bConsent) {
+        bConsent.addEventListener('change', function (e) {
+          var wrap = e.target.closest ? e.target.closest('.consent') : null;
+          if (wrap) wrap.classList.remove('error');
+        });
+      }
+    })();
 
     // ============ 개원의 필수 고시·공지 게시판 ============
     // 새 공지를 추가할 때는 아래 NOTICES 배열에 항목 하나만 추가하면 게시판·검색·분류에 바로 반영됩니다.
