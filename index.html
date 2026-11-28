@@ -1854,7 +1854,7 @@
         if (!BRIEFING_ENDPOINT_URL) {
           showReady();
           setOk('구독 접수 서버 연결 준비 중입니다.',
-            '곧 홈페이지에서 바로 신청하실 수 있습니다. 지금 등록을 원하시면 <a href="#contact">제휴 문의</a>로 병원명·성함·이메일을 남겨 주세요.');
+            '곧 홈페이지에서 바로 신청하실 수 있습니다. 지금 등록을 원하시면 <a href="#contact" data-inquiry="보건복지부·심평원 공지 브리핑 구독">제휴 문의</a>로 병원명·성함·이메일을 남겨 주세요.');
           if (bStatus && bStatus.scrollIntoView) {
             try { bStatus.scrollIntoView({ block: 'nearest' }); } catch (err) { /* 무시 */ }
           }
@@ -2152,23 +2152,23 @@
     })();
 
     // 문의 유형 자동 선택 — 브리핑 구독 등 버튼에서 [data-inquiry]로 문의 유형을 넘깁니다.
-    var inquiryLinks = document.querySelectorAll('[data-inquiry]');
-    Array.prototype.forEach.call(inquiryLinks, function (link) {
-      link.addEventListener('click', function () {
-        var value = link.getAttribute('data-inquiry');
-        var typeSelect = document.getElementById('f-type');
-        if (!value || !typeSelect) return;
-        var matched = false;
-        Array.prototype.forEach.call(typeSelect.options, function (opt) {
-          if (!matched && (opt.value === value || opt.text === value)) {
-            typeSelect.value = opt.value;
-            matched = true;
-          }
-        });
-        if (!matched) return;
-        typeSelect.classList.add('is-prefilled');
-        setTimeout(function () { typeSelect.classList.remove('is-prefilled'); }, 2800);
+    // (문서 단위 위임이라 나중에 화면에 만들어진 안내 링크에도 그대로 동작합니다.)
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('[data-inquiry]') : null;
+      if (!link) return;
+      var value = link.getAttribute('data-inquiry');
+      var typeSelect = document.getElementById('f-type');
+      if (!value || !typeSelect) return;
+      var matched = false;
+      Array.prototype.forEach.call(typeSelect.options, function (opt) {
+        if (!matched && (opt.value === value || opt.text === value)) {
+          typeSelect.value = opt.value;
+          matched = true;
+        }
       });
+      if (!matched) return;
+      typeSelect.classList.add('is-prefilled');
+      setTimeout(function () { typeSelect.classList.remove('is-prefilled'); }, 2800);
     });
   })();
 </script>
