@@ -1830,6 +1830,46 @@
       var bLabel = bBtn ? bBtn.innerHTML : '';
       var bSending = false;
 
+      // Apps Script 웹앱 응답을 읽지 못하는 환경(CORS)에서는 JSONP(GET)로 한 번 더 시도합니다.
+      function postSubscription_(payload) {
+        return fetch(BRIEFING_ENDPOINT_URL, {
+          method: 'POST',
+          // text/plain 으로 보내면 CORS preflight 없이 Apps Script doPost 로 전달됩니다.
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) { return res.json(); })
+          .catch(function (err) {
+            return jsonpSubscription_(payload).catch(function () { throw err; });
+          });
+      }
+
+      function jsonpSubscription_(payload) {
+        return new Promise(function (resolve, reject) {
+          var cbName = '__briefingJsonp' + Date.now() + Math.floor(Math.random() * 1000);
+          var script = document.createElement('script');
+          var done = false;
+          var timer = setTimeout(function () { finish(new Error('구독 서버 응답이 없습니다.')); }, 20000);
+
+          function finish(err, value) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+            if (err) reject(err); else resolve(value);
+          }
+
+          window[cbName] = function (res) { finish(null, res); };
+          script.onerror = function () { finish(new Error('구독 서버에 연결하지 못했습니다.')); };
+          script.src = BRIEFING_ENDPOINT_URL +
+            (BRIEFING_ENDPOINT_URL.indexOf('?') === -1 ? '?' : '&') +
+            'action=api&fn=subscribeBriefing&args=' + encodeURIComponent(JSON.stringify([payload])) +
+            '&callback=' + cbName;
+          document.head.appendChild(script);
+        });
+      }
+
       function showReady() {
         if (bReady) bReady.hidden = false;
         if (bHelp) bHelp.hidden = true;
@@ -1912,20 +1952,16 @@
           bStatus.textContent = '구독 신청을 접수하고 있습니다...';
         }
 
-        fetch(BRIEFING_ENDPOINT_URL, {
-          method: 'POST',
-          // text/plain 으로 보내면 CORS preflight 없이 Apps Script doPost 로 전달됩니다.
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'subscribeBriefing',
-            clinicName: clinic.value.trim(),
-            doctorName: doctor.value.trim(),
-            email: email.value.trim(),
-            consent: true,
-            source: '홈페이지-브리핑'
-          })
-        })
-          .then(function (res) { return res.json(); })
+        var payload = {
+          action: 'subscribeBriefing',
+          clinicName: clinic.value.trim(),
+          doctorName: doctor.value.trim(),
+          email: email.value.trim(),
+          consent: true,
+          source: '홈페이지-브리핑'
+        };
+
+        postSubscription_(payload)
           .then(function (data) {
             var result = (data && data.result) ? data.result : data;
             var okFlag = !!(data && (data.ok === true || data.success === true)) || !!(result && (result.success === true || result.status === '구독'));
