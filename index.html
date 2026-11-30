@@ -515,6 +515,8 @@
   .nrow dt{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-top:2px}
   .nrow dd{margin:0;color:var(--ink-soft)}
   .nrow dd b{color:var(--ink);font-weight:600}
+  .nrow dd a{color:#0c8a7f;border-bottom:1px solid rgba(12,138,127,.35);transition:color .2s,border-color .2s}
+  .nrow dd a:hover,.nrow dd a:focus-visible{color:#08695f;border-bottom-color:#08695f}
   .notice-alert{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 15px;border-radius:11px;background:#fff8ec;border:1px solid #f3e0bd;font-size:12.5px;line-height:1.65;color:#8a5b12}
   .notice-alert svg{flex:none;margin-top:2px}
   .notice-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
@@ -1221,8 +1223,8 @@
         </div>
 
         <div class="board-meta">
-          <span id="noticeCount" aria-live="polite">전체 3건</span>
-          <span>최근 확인 <b>2026. 11. 28.</b></span>
+          <span id="noticeCount" aria-live="polite">전체 4건</span>
+          <span>최근 확인 <b>2026. 11. 30.</b></span>
         </div>
 
         <div class="notice-list" id="noticeList"></div>
@@ -2031,6 +2033,26 @@
         alert: '2026년 12월 31일 이전까지 신고를 완료해야 2027년 1월 청구에 차질이 없습니다.',
         link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12353',
         linkLabel: '심평원 안내문·매뉴얼 원문'
+      },
+      {
+        cats: ['고시·행정예고', '청구·신고', '약제·수가'],
+        title: '12월 1일 시행 급여·청구 변경 5건 — 주간 브리핑 1호',
+        issuer: '보건복지부 고시 제2026-237·240·241·242호 · 심평원 공고 제2026-269호 · 복지부 공고 제2026-869호',
+        date: '2026-11-30',
+        badge: { text: '주간 브리핑 1호', tone: 'neutral' },
+        summary: '12월 1일부터 시행되는 급여·청구 변경 5건을 정리했습니다. 중증 당뇨병 요양비 확대, 청구방법 고시(특정내역 구분코드 MT072) 개정, 약제 급여기준 개정, 심사지침 신설·개정, 외래진료 본인부담차등 기준 행정예고입니다.',
+        rows: [
+          ['① 요양비', '<b>중증 당뇨병 연속혈당측정용 전극·인슐린자동주입기 요양비 확대</b><br>복지부 고시 제2026-237호(2026. 11. 20. 발령) · <b>2026. 12. 1. 시행</b>, 시행 이후 발급된 처방전부터 적용. 지원 대상이 1형 중심에서 당뇨병 유형과 무관한 ‘중증 당뇨병(췌장장애·췌도부전)’ 환자로 넓어지고, 전극 기준금액은 하루 1만 원에 공단부담률 90%(췌도부전 19세 미만 90%·19세 이상 80%, 임신 중 당뇨병 70%, 차상위 100%)가 적용됩니다. <b>전극·인슐린자동주입기 처방전은 내과·소아청소년과·가정의학과 전문의</b>가 발행하고(임신 중 당뇨병은 산부인과 전문의 추가), 전극 총 처방기간은 최대 100일(전극 청구이력이 없는 최초 처방은 30일) 이내입니다.'],
+          ['② 청구방법', '<b>특정내역 구분코드 ‘MT072’ 개정</b><br>복지부 고시 제2026-241호(2026. 11. 26. 발령) · <b>2026. 12. 1. 진료분부터</b>. 고가의약품 급여관리 대상 약제 추가에 따른 개정입니다. 12월 첫 청구 전에 사용 중인 청구 프로그램의 코드 반영 여부를 확인해 주십시오.'],
+          ['③ 약제', '<b>신설 2품목, 일반원칙 포함 17개 항목 변경</b><br>복지부 고시 제2026-242호(2026. 11. 26. 발령) · <b>2026. 12. 1. 시행</b>. [339] Marstacimab 주사제, [399] Tiopronin 경구제가 급여 신설되고, [일반원칙] 고가의약품 급여관리에 관한 기준·[일반원칙] 당뇨병용제를 포함한 17개 항목의 세부인정기준이 변경되었습니다. 처방·청구 전 별지의 신설·변경 급여기준을 확인해 주십시오.'],
+          ['④ 심사지침', '<b>신설 1건·개정 1건</b><br>심평원 공고 제2026-269호(2026. 11. 27.) · <b>2026. 12. 1. 진료분부터</b>. 간암 항암화학요법 투여대상 중 ‘수술 또는 국소치료 불가능’ 판단기준이 신설되고, MOG 항체 연관 질환(MOGAD) 환자의 치료적 혈장 성분채집술 인정기준이 현행화되었습니다.'],
+          ['⑤ 행정예고', '<b>외래진료 본인부담차등 기준 등에 관한 고시 일부개정안</b><br>복지부 공고 제2026-869호(2026. 11. 19.) · 의견제출 <b>2026. 12. 9.까지</b>. 본인부담 90%가 적용되는 적용제외 기준 횟수를 연 365회 초과에서 <b>연 300회 초과</b>로 낮추는 내용으로, 2027. 1. 1. 시행 예정입니다. <b>아직 확정·시행된 사항이 아닌 행정예고 단계</b>입니다.'],
+          ['함께 확인', '치료재료 급여상한금액표도 12월 1일부터 개정 시행됩니다 — 복지부 고시 제2026-240호(2026. 11. 26. 발령) · 2026. 12. 1. 시행(별지6은 개별 적용일). 원내 사용 품목은 변경대비표로 확인해 주십시오.'],
+          ['출처', '<a href="https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47812&mode=view" target="_blank" rel="noopener noreferrer">요양비(대한병원협회 안내)</a> · <a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=12364&brdScnBltNo=4&pgmid=HIRAA020002000100" target="_blank" rel="noopener noreferrer">청구방법(심평원 공지)</a> · <a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=12361&brdScnBltNo=4&pgmid=HIRAA020002000100" target="_blank" rel="noopener noreferrer">약제(심평원 공지)</a> · <a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=12365&brdScnBltNo=4&pgmid=HIRAA020002000100" target="_blank" rel="noopener noreferrer">심사지침(심평원 공지)</a> · <a href="https://opinion.lawmaking.go.kr/gcom/admpp/47730?announceType=TYPE6&mappingAdmRulSeq=2000000332958" target="_blank" rel="noopener noreferrer">행정예고(국민참여입법센터)</a>']
+        ],
+        alert: '12월 첫 청구 전에 확인하실 것은 ①②③ 세 건입니다. ⑤는 아직 확정 전 행정예고이므로, 확정 여부는 관보·복지부 고시로 다시 확인해 주십시오.',
+        link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100',
+        linkLabel: '심평원 공지사항 전체 보기'
       },
       {
         cats: ['고시·행정예고', '약제·수가'],
