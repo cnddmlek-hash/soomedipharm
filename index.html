@@ -941,6 +941,10 @@
   .faq-q .faq-chev{margin-left:auto;flex:none;color:var(--muted);transition:transform .3s var(--ease);margin-top:3px}
   .faq-item.is-open .faq-q .faq-chev{transform:rotate(180deg)}
   .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+  @supports not (grid-template-rows:0fr){
+    .faq-a{display:block;max-height:0;overflow:hidden;transition:max-height .32s var(--ease)}
+    .faq-item.is-open .faq-a{max-height:800px}
+  }
   .faq-item.is-open .faq-a{grid-template-rows:1fr}
   .faq-a-inner{overflow:hidden}
   .faq-a-inner p{padding:0 20px 18px 53px;font-size:13.8px;color:var(--ink-soft);line-height:1.75}
