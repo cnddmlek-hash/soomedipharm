@@ -2156,13 +2156,8 @@
       var strip = document.getElementById('repStrip');
       document.getElementById('repName').textContent = rep.name;
       var stripTitle = document.getElementById('repTitle');
-      if (rep.title) {
-        stripTitle.textContent = rep.title;
-        stripTitle.hidden = false;
-      } else {
-        stripTitle.textContent = '';
-        stripTitle.hidden = true;
-      }
+      if (rep.title) stripTitle.textContent = rep.title;
+      else stripTitle.hidden = true;
 
       var stripTel = document.getElementById('repTel');
       if (rep.telText) {
