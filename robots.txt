@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cnddmlek-hash.github.io/soomedipharm/sitemap.xml
+Sitemap: https://soomedipharm.co.kr/sitemap.xml
