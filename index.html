@@ -1018,6 +1018,7 @@
   /* ---------- 모바일 하단 원터치 상담 바 ---------- */
   .footer-bottom .links{flex-wrap:wrap;row-gap:8px}
   .mbar{display:none}
+  .mbar-sheet{display:none}
   @media (max-width:768px){
     body{padding-bottom:74px}
     .mbar{
@@ -1039,7 +1040,7 @@
     .mbar-btn.is-main svg{color:#04211f}
 
     /* 모바일 하단 번호 선택 시트 */
-    .mbar-sheet{position:fixed;inset:0;z-index:90}
+    .mbar-sheet{position:fixed;inset:0;z-index:90;display:block}
     .mbar-sheet[hidden]{display:none}
     .mbar-sheet-scrim{position:absolute;inset:0;background:rgba(3,12,20,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:mbarFade .18s ease-out}
     .mbar-sheet-card{
@@ -2539,6 +2540,10 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+      });
+      // 회전·창 넓어짐으로 하단 바가 사라지면 열린 시트도 함께 닫습니다.
+      window.addEventListener('resize', function () {
+        if (!sheet.hidden && window.innerWidth > 768) closeSheet();
       });
     })();
 
