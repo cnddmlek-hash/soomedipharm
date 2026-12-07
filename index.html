@@ -29,6 +29,22 @@
   "alternateName": "Soomedipharm",
   "telephone": "+82-10-2227-8668",
   "email": "cnddmlek@gmail.com",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+82-10-6744-0855",
+      "contactType": "대표번호",
+      "areaServed": "KR",
+      "availableLanguage": "Korean"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+82-10-2227-8668",
+      "contactType": "제휴 문의",
+      "areaServed": "KR",
+      "availableLanguage": "Korean"
+    }
+  ],
   "description": "부산·경남을 거점으로 의원급 의료기관을 중심으로 의약품 판촉영업(CSO)을 수행하며, 전국 단위 파트너십을 함께하는 전문 의약품 판촉영업자.",
   "address": {
     "@type": "PostalAddress",
@@ -158,6 +174,16 @@
   .nav a:hover::after{transform:scaleX(1)}
   .nav .nav-cta{display:none}
   .header-cta{padding:11px 20px;font-size:14px}
+  .header-tel{
+    display:none;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;
+    border:1px solid rgba(143,240,212,.34);background:rgba(143,240,212,.06);
+    color:#eafaf5;font-size:13.5px;font-weight:600;white-space:nowrap;
+    transition:background .25s,border-color .25s,transform .25s var(--ease);
+  }
+  .header-tel em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mint);opacity:.9}
+  .header-tel svg{flex:none;color:var(--mint)}
+  .header-tel:hover,.header-tel:focus-visible{background:rgba(143,240,212,.16);border-color:rgba(143,240,212,.7);transform:translateY(-1px)}
+  @media (min-width:1181px){.header-tel{display:inline-flex}}
   .site-header.scrolled{
     background:rgba(6,19,33,.86);
     backdrop-filter:blur(16px) saturate(140%);
@@ -272,6 +298,8 @@
   .rep-note{font-size:11.5px;color:rgba(232,242,250,.42);letter-spacing:.01em}
   .cred-row .rep-link{color:var(--mint);border-bottom:1px solid rgba(143,240,212,.4);transition:color .2s,border-color .2s}
   .cred-row .rep-link:hover,.cred-row .rep-link:focus-visible{color:#fff;border-bottom-color:#fff}
+  .cred-row .cred-tel{color:#fff;font-weight:600;border-bottom:1px solid rgba(143,240,212,.4);transition:color .2s,border-color .2s}
+  .cred-row .cred-tel:hover,.cred-row .cred-tel:focus-visible{color:var(--mint);border-bottom-color:var(--mint)}
 
   /* credential card */
   .cred{position:relative}
@@ -1095,6 +1123,11 @@
         <a class="nav-cta" href="#contact">제휴 문의하기</a>
       </nav>
 
+      <a class="header-tel" href="tel:01067440855" aria-label="대표번호 010-6744-0855로 전화">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <em>대표번호</em> 010-6744-0855
+      </a>
+
       <a class="btn btn-primary header-cta" href="#contact">
         제휴 문의
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1197,6 +1230,7 @@
             <dl class="cred-rows">
               <div class="cred-row"><dt>업종</dt><dd>의약품 판촉영업 (CSO)</dd></div>
               <div class="cred-row"><dt>신고</dt><dd><em>완료</em> · 제 경자청 2026-8 호</dd></div>
+              <div class="cred-row"><dt>대표번호</dt><dd><a class="cred-tel" href="tel:01067440855">010-6744-0855</a></dd></div>
               <div class="cred-row"><dt>활동 지역</dt><dd>부산·경남 거점 · 전국 파트너십</dd></div>
               <div class="cred-row"><dt>상담</dt><dd>방문 미팅 · 비대면 모두 가능</dd></div>
               <div class="cred-row" id="credRepRow" hidden><dt>담당</dt><dd id="credRepValue"></dd></div>
@@ -1949,6 +1983,10 @@
               </div>
               <div>
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <span><b>대표번호</b> <a href="tel:01067440855">010-6744-0855</a></span>
+              </div>
+              <div>
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                 <span><span id="mainPhoneLabel">문의 전화</span> <a href="tel:010-2227-8668">010-2227-8668</a></span>
               </div>
               <div>
@@ -1991,6 +2029,7 @@
         <div><b>사업장</b> 부산광역시 강서구 신호이로 29</div>
         <div><b>업종</b> 의약품 판촉영업(CSO) · 의료·제약 파트너십</div>
         <div><b>신고</b> 의약품 판촉영업자 신고 완료 · 제 경자청 2026-8 호</div>
+        <div><b>대표번호</b> <a href="tel:01067440855">010-6744-0855</a></div>
         <div><b>문의</b> <a href="tel:010-2227-8668">010-2227-8668</a></div>
         <div><b>이메일</b> <a href="mailto:cnddmlek@gmail.com">cnddmlek@gmail.com</a></div>
       </div>
@@ -2050,6 +2089,7 @@
           <tr><th>활동 지역</th><td colspan="3">부산광역시(동래·연제·서구·해운대·수영 등) · 경상남도 협의 지역 · 전국 파트너십 협의</td></tr>
           <tr><th>사업장</th><td colspan="3">부산광역시 강서구 신호이로 29</td></tr>
           <tr><th>문의</th><td colspan="3">010-2227-8668 · cnddmlek@gmail.com</td></tr>
+          <tr><th>대표번호</th><td colspan="3">010-6744-0855</td></tr>
           <tr id="psRepRow" hidden><th>담당자</th><td colspan="3" id="psRepValue"></td></tr>
         </tbody>
       </table>
@@ -2099,7 +2139,7 @@
 
     <footer class="ps-foot">
       <span>부산·경남 거점 · 전국 파트너십</span>
-      <span>010-2227-8668 · cnddmlek@gmail.com</span>
+      <span>010-2227-8668 · 010-6744-0855 · cnddmlek@gmail.com</span>
       <span>https://soomedipharm.co.kr/</span>
     </footer>
   </div>
