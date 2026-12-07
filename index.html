@@ -295,6 +295,8 @@
   .rep-tel svg{flex:none}
   .rep-tel:hover,.rep-tel:focus-visible{background:rgba(143,240,212,.26);border-color:rgba(143,240,212,.7);color:#fff;transform:translateY(-1px)}
   .rep-tel[hidden]{display:none}
+  .rep-phones{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .rep-tel-label{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:rgba(232,242,250,.62);margin-right:1px}
   .rep-note{font-size:11.5px;color:rgba(232,242,250,.42);letter-spacing:.01em}
   .cred-row .rep-link{color:var(--mint);border-bottom:1px solid rgba(143,240,212,.4);transition:color .2s,border-color .2s}
   .cred-row .rep-link:hover,.cred-row .rep-link:focus-visible{color:#fff;border-bottom-color:#fff}
@@ -757,7 +759,7 @@
   }
   .contact-side a:hover,.contact-side a:focus-visible{color:#0c8a7f;border-bottom-color:#0c8a7f}
   .contact-side .rep-line{
-    display:flex;gap:10px;align-items:center;margin:0 0 4px;padding:10px 13px;border-radius:12px;
+    display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 4px;padding:10px 13px;border-radius:12px;
     background:linear-gradient(100deg,#eefbf7,#f4f9fc);border:1px solid #cdeee4;
     font-size:12.8px;color:var(--ink-soft);
   }
@@ -767,6 +769,9 @@
     padding:3px 8px;border-radius:999px;background:#dcf6ee;border:1px solid #bce8dc;
   }
   .contact-side .rep-line b{color:var(--ink)}
+  .contact-side .rep-line .rep-pi-group{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-width:0}
+  .contact-side .rep-line .rep-pi{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .contact-side .rep-line .rep-pi em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#0b7f6c;opacity:.85}
   .contact-card .rep-form-note{
     display:flex;align-items:center;gap:7px;margin-top:12px;padding:8px 12px;border-radius:10px;
     background:#eefaf6;border:1px solid #d5efe7;font-size:12px;line-height:1.6;color:#0b7f6c;font-weight:600;
@@ -841,6 +846,9 @@
       color:#04211f;font-weight:700;text-align:center;
     }
     .site-header.nav-active{background:#071624;backdrop-filter:blur(14px)}
+  }
+  @media (max-width:800px){
+    .rep-note{display:none}
   }
   @media (max-width:720px){
     .wrap{padding-inline:20px}
@@ -1029,6 +1037,38 @@
     .mbar-btn:active{background:rgba(255,255,255,.09)}
     .mbar-btn.is-main{background:linear-gradient(135deg,var(--teal),var(--emerald));color:#04211f}
     .mbar-btn.is-main svg{color:#04211f}
+
+    /* 모바일 하단 번호 선택 시트 */
+    .mbar-sheet{position:fixed;inset:0;z-index:90}
+    .mbar-sheet[hidden]{display:none}
+    .mbar-sheet-scrim{position:absolute;inset:0;background:rgba(3,12,20,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:mbarFade .18s ease-out}
+    .mbar-sheet-card{
+      position:absolute;left:0;right:0;bottom:0;
+      padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+      border-radius:20px 20px 0 0;background:#0a1c2b;
+      border-top:1px solid rgba(143,240,212,.28);box-shadow:0 -18px 48px -24px #000;
+      animation:mbarUp .22s var(--ease);
+    }
+    .mbar-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 0}
+    .mbar-sheet-head strong{font-size:15px;color:#fff;letter-spacing:-.01em}
+    .mbar-sheet-close{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#cfe1ee;background:rgba(255,255,255,.08);border:0;-webkit-appearance:none;appearance:none}
+    .mbar-sheet-close:active{background:rgba(255,255,255,.16)}
+    .mbar-sheet-sub{margin:4px 4px 10px;font-size:12px;color:rgba(232,242,250,.6)}
+    .mbar-sheet-list{display:grid;gap:8px}
+    .mbar-sheet-row{
+      display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:14px;
+      background:rgba(143,240,212,.08);border:1px solid rgba(143,240,212,.24);color:#eaf5fd;
+    }
+    .mbar-sheet-row:active{background:rgba(143,240,212,.18)}
+    .mbar-sheet-row .msr-label{flex:none;min-width:52px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mint)}
+    .mbar-sheet-row .msr-num{font-size:15px;font-weight:700;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
+    .mbar-sheet-row .msr-go{
+      margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:#04211f;
+      padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--emerald));
+    }
+    body.sheet-open{overflow:hidden}
+    @keyframes mbarFade{from{opacity:0}to{opacity:1}}
+    @keyframes mbarUp{from{transform:translateY(16px);opacity:.55}to{transform:translateY(0);opacity:1}}
     .cov-grid,.pop-grid{grid-template-columns:1fr;gap:14px}
     .cov-card:last-child,.pop-card:last-child{grid-column:auto}
     .cov-card{padding:22px 20px 20px}
@@ -1154,10 +1194,7 @@
         <span class="rep-kicker">담당자 안내</span>
         <span class="rep-div" aria-hidden="true"></span>
         <span class="rep-name"><span id="repName"></span> <em id="repTitle" hidden></em></span>
-        <a class="rep-tel" id="repTel" href="#contact" aria-label="담당자에게 전화">
-          <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <span id="repTelText"></span>
-        </a>
+        <span class="rep-phones" id="repPhones"></span>
         <span class="rep-note">명함 QR로 연결되었습니다</span>
       </aside>
 
@@ -1979,7 +2016,8 @@
             <div class="contact-side">
               <div class="rep-line" id="contactRep" hidden>
                 <span class="rep-tag">담당자</span>
-                <span><b id="contactRepWho"></b><span id="contactRepDirect"> 직통 </span><a id="contactRepTel" href="#contact"></a></span>
+                <span><b id="contactRepWho"></b></span>
+                <span class="rep-pi-group" id="contactRepPhones"></span>
               </div>
               <div>
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -2053,11 +2091,11 @@
 
 <!-- ================= 모바일 하단 원터치 상담 바 ================= -->
 <nav class="mbar" id="mobileBar" aria-label="빠른 상담">
-  <a class="mbar-btn" id="mbarTel" href="tel:01022278668">
+  <a class="mbar-btn" id="mbarTel" href="tel:01067440855">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2 2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
     <span>전화 연결</span>
   </a>
-  <a class="mbar-btn" id="mbarSms" href="sms:01022278668">
+  <a class="mbar-btn" id="mbarSms" href="sms:01067440855">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4.6h14v9.2H8.4L4.6 16.6v-2.8H3V4.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.6 8.2h6.8M6.6 10.8h4.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     <span>문자 문의</span>
   </a>
@@ -2066,6 +2104,21 @@
     <span>제휴 문의</span>
   </a>
 </nav>
+
+<!-- ================= 모바일 하단 번호 선택 시트 ================= -->
+<div class="mbar-sheet" id="mbarSheet" hidden>
+  <div class="mbar-sheet-scrim" aria-hidden="true"></div>
+  <div class="mbar-sheet-card" role="dialog" aria-modal="true" aria-labelledby="mbarSheetTitle" aria-describedby="mbarSheetSub">
+    <div class="mbar-sheet-head">
+      <strong id="mbarSheetTitle">전화 연결</strong>
+      <button type="button" class="mbar-sheet-close" id="mbarSheetClose" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="mbar-sheet-sub" id="mbarSheetSub">어느 번호로 연결할까요?</p>
+    <div class="mbar-sheet-list" id="mbarSheetList"></div>
+  </div>
+</div>
 
 <!-- ================= 인쇄용 회사소개서 (A4 1장) ================= -->
 <div class="print-sheet" id="printSheet" aria-hidden="true">
@@ -2208,9 +2261,16 @@
     //   → 명함 QR 주소: https://soomedipharm.co.kr/?rep=jeong
     //   ※ phone을 비워 두면 전화·문자 버튼이 대표 번호로 연결됩니다.
     //   ※ REP_MAP에 없는 코드로 들어오면 담당자를 지어내지 않고 대표 문의로 표시합니다.
+    //   ※ phones 배열을 넣으면 그 담당자 화면에 번호가 모두 표시되고, 모바일 하단 바는 번호 선택 시트가 뜹니다.
     var REP_MAP = {
       jeong: { name: '정아름', title: '이사', phone: '010-6844-0478', email: 'cnddmlek@gmail.com' },
-      choichungui: { name: '최충의', title: '대표', phone: '010-2227-8668', email: 'cnddmlek@gmail.com' },
+      choichungui: {
+        name: '최충의', title: '대표', phone: '010-2227-8668', email: 'cnddmlek@gmail.com',
+        phones: [
+          { label: '대표번호', phone: '010-6744-0855' },
+          { label: '문의 전화', phone: '010-2227-8668' }
+        ]
+      },
       choijiu: { name: '최지우', title: '이사', phone: '010-8302-0855', email: 'cnddmlek@gmail.com' },
       choijiung: { name: '최지웅', title: '이사', phone: '010-5663-9024', email: 'cnddmlek@gmail.com' },
       kimsangjun: { name: '김상준', title: '이사', phone: '010-5668-5004', email: 'cnddmlek@gmail.com' },
@@ -2233,6 +2293,34 @@
       return String(value || '').trim();
     }
 
+    // 담당자 지정이 없는 기본 화면(대표 명함·일반 유입)에서 쓰는 두 번호입니다.
+    var REP_PHONE_FALLBACK = [
+      { label: '대표번호', phone: '010-6744-0855' },
+      { label: '문의 전화', phone: '010-2227-8668' }
+    ].map(function (p) {
+      return {
+        label: p.label, phone: p.phone,
+        telText: repFormatTel(p.phone), telHref: 'tel:' + repDigits(p.phone), digits: repDigits(p.phone)
+      };
+    });
+
+    // REP_MAP의 phones 설정을 화면·시트에서 공통으로 쓰는 형태로 정리합니다.
+    function repPhoneList(preset) {
+      var list = [];
+      var src = preset && preset.phones;
+      if (src && src.length) {
+        for (var i = 0; i < src.length; i++) {
+          var item = src[i];
+          var raw = typeof item === 'string' ? item : (item && item.phone);
+          if (!raw) continue;
+          list.push({ label: (item && item.label) ? item.label : '', phone: raw });
+        }
+      } else if (preset && preset.phone) {
+        list.push({ label: '', phone: preset.phone });
+      }
+      return list;
+    }
+
     var rep = (function () {
       var params;
       try { params = new URLSearchParams(window.location.search); }
@@ -2248,7 +2336,8 @@
             name: preset.name || '',
             title: preset.title || '',
             phone: preset.phone || '',
-            email: preset.email || ''
+            email: preset.email || '',
+            phones: repPhoneList(preset)
           };
         }
       }
@@ -2258,15 +2347,24 @@
       var pTel = repClean(params.get('tel') || params.get('phone'), 24);
       var pEmail = repClean(params.get('email'), 60);
       if (pName || pTitle || pTel || pEmail) {
-        found = found || { name: '', title: '', phone: '', email: '' };
+        found = found || { name: '', title: '', phone: '', email: '', phones: [] };
         if (pName) found.name = pName;
         if (pTitle) found.title = pTitle;
-        if (pTel) found.phone = pTel;
+        if (pTel) { found.phone = pTel; found.phones = []; }
         if (pEmail) found.email = pEmail;
       }
 
-      if (!found || (!found.name && !found.phone)) return null;
+      if (!found) return null;
+      if (!found.phones) found.phones = [];
+      if (!found.phones.length && found.phone) found.phones = [{ label: '', phone: found.phone }];
+      found.phones = found.phones.map(function (p) {
+        var digits = repDigits(p.phone);
+        return { label: p.label || '', phone: p.phone, digits: digits, telText: repFormatTel(p.phone), telHref: 'tel:' + digits };
+      }).filter(function (p) { return !!p.digits; });
+
+      if (!found.name && !found.phones.length) return null;
       if (!found.name) found.name = '담당자';
+      if (!found.phone && found.phones.length) found.phone = found.phones[0].phone;
       found.who = found.name + (found.title ? ' ' + found.title : '');
       found.telText = found.phone ? repFormatTel(found.phone) : '';
       found.telHref = found.phone ? 'tel:' + repDigits(found.phone) : '';
@@ -2277,6 +2375,25 @@
     function repTag() {
       if (!rep) return '';
       return '[유입 명함: ' + rep.who + (rep.telText ? ' (' + rep.telText + ')' : '') + ']';
+    }
+
+    // 담당자 안내 영역에 쓰는 전화 링크 하나(아이콘 + 라벨 + 번호)
+    function repTelAnchor(p) {
+      var a = document.createElement('a');
+      a.className = 'rep-tel';
+      a.href = p.telHref;
+      a.setAttribute('aria-label', (p.label ? p.label + ' ' : '') + p.telText + '로 전화');
+      a.innerHTML = '<svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 3h2.6l1.4 3.4-1.8 1.3a10 10 0 0 0 4.9 4.9l1.3-1.8L16 12.2v2.6a2 2 0 0 1-2.2 2A12.6 12.6 0 0 1 2.2 5.2A2 2 0 0 1 4.2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      if (p.label) {
+        var lab = document.createElement('span');
+        lab.className = 'rep-tel-label';
+        lab.textContent = p.label;
+        a.appendChild(lab);
+      }
+      var num = document.createElement('span');
+      num.textContent = p.telText;
+      a.appendChild(num);
+      return a;
     }
 
     if (rep) {
@@ -2291,39 +2408,41 @@
         stripTitle.hidden = true;
       }
 
-      var stripTel = document.getElementById('repTel');
-      if (rep.telText) {
-        stripTel.href = rep.telHref;
-        stripTel.setAttribute('aria-label', rep.who + ' ' + rep.telText + '로 전화');
-        document.getElementById('repTelText').textContent = rep.telText;
-      } else {
-        stripTel.hidden = true;
-      }
+      var stripPhones = document.getElementById('repPhones');
+      rep.phones.forEach(function (p) { stripPhones.appendChild(repTelAnchor(p)); });
       strip.hidden = false;
 
       var credRow = document.getElementById('credRepRow');
       var credValue = document.getElementById('credRepValue');
-      if (rep.telText) {
+      credValue.textContent = rep.who;
+      rep.phones.forEach(function (p) {
+        credValue.appendChild(document.createTextNode(' · '));
         var credLink = document.createElement('a');
         credLink.className = 'rep-link';
-        credLink.href = rep.telHref;
-        credLink.textContent = rep.who + ' · ' + rep.telText;
+        credLink.href = p.telHref;
+        credLink.textContent = p.telText;
+        credLink.setAttribute('aria-label', (p.label ? p.label + ' ' : '') + p.telText + '로 전화');
         credValue.appendChild(credLink);
-      } else {
-        credValue.textContent = rep.who;
-      }
+      });
       credRow.hidden = false;
 
       document.getElementById('contactRepWho').textContent = rep.who;
-      var contactTel = document.getElementById('contactRepTel');
-      if (rep.telText) {
-        contactTel.href = rep.telHref;
-        contactTel.textContent = rep.telText;
-        document.getElementById('mainPhoneLabel').textContent = '대표 문의';
-      } else {
-        contactTel.hidden = true;
-        document.getElementById('contactRepDirect').hidden = true;
-      }
+      var contactPhones = document.getElementById('contactRepPhones');
+      rep.phones.forEach(function (p) {
+        var row = document.createElement('span');
+        row.className = 'rep-pi';
+        if (p.label) {
+          var lab = document.createElement('em');
+          lab.textContent = p.label;
+          row.appendChild(lab);
+        }
+        var tel = document.createElement('a');
+        tel.href = p.telHref;
+        tel.textContent = p.telText;
+        tel.setAttribute('aria-label', (p.label ? p.label + ' ' : '') + p.telText + '로 전화');
+        row.appendChild(tel);
+        contactPhones.appendChild(row);
+      });
       document.getElementById('contactRep').hidden = false;
 
       var formNote = document.getElementById('repFormNote');
@@ -2334,20 +2453,93 @@
     var FALLBACK_TEL_TEXT = rep && rep.telText ? rep.telText : CONTACT_PHONE;
     var FALLBACK_TEL_HREF = rep && rep.telText ? rep.telHref : 'tel:' + CONTACT_PHONE;
 
-    // ---- 모바일 하단 원터치 상담 바: 담당자 QR이면 그 직통번호, 없으면 대표 번호 ----
+    // ---- 모바일 하단 원터치 상담 바 ----
+    // 번호가 둘인 경우(대표 명함 QR·기본 화면) 전화·문자 버튼을 누르면 번호 선택 시트를 띄움니다.
+    // 담당자 QR이 번호 하나만 가진 경우에는 그 직통번호로 바로 연결됩니다.
     (function () {
       var barTel = document.getElementById('mbarTel');
       var barSms = document.getElementById('mbarSms');
-      var barTelText = rep && rep.telText ? rep.telText : CONTACT_PHONE;
-      var barDigits = String(barTelText).replace(/[^0-9+]/g, '');
-      if (barTel) {
-        barTel.href = 'tel:' + barDigits;
-        barTel.setAttribute('aria-label', '전화 연결 ' + barTelText);
+      var sheet = document.getElementById('mbarSheet');
+      var sheetList = document.getElementById('mbarSheetList');
+      var sheetTitle = document.getElementById('mbarSheetTitle');
+      var sheetSub = document.getElementById('mbarSheetSub');
+      var sheetClose = document.getElementById('mbarSheetClose');
+      if (!barTel || !barSms) return;
+
+      var barPhones = (rep && rep.phones && rep.phones.length) ? rep.phones : REP_PHONE_FALLBACK;
+      var first = barPhones[0];
+      var firstLabel = first.label ? first.label + ' ' : '';
+      barTel.href = 'tel:' + first.digits;
+      barTel.setAttribute('aria-label', '전화 연결 ' + firstLabel + first.telText);
+      barSms.href = 'sms:' + first.digits;
+      barSms.setAttribute('aria-label', '문자 문의 ' + firstLabel + first.telText);
+
+      if (barPhones.length < 2 || !sheet || !sheetList) {
+        barTel.removeAttribute('aria-haspopup');
+        barSms.removeAttribute('aria-haspopup');
+        return;
       }
-      if (barSms) {
-        barSms.href = 'sms:' + barDigits;
-        barSms.setAttribute('aria-label', '문자 문의 ' + barTelText);
+
+      barTel.setAttribute('aria-haspopup', 'dialog');
+      barSms.setAttribute('aria-haspopup', 'dialog');
+
+      function closeSheet() {
+        sheet.hidden = true;
+        document.body.classList.remove('sheet-open');
+        barTel.setAttribute('aria-expanded', 'false');
+        barSms.setAttribute('aria-expanded', 'false');
+        sheetList.innerHTML = '';
       }
+
+      function openSheet(mode) {
+        var isSms = mode === 'sms';
+        sheetTitle.textContent = isSms ? '문자 문의' : '전화 연결';
+        sheetSub.textContent = isSms ? '어느 번호로 문자를 보낼까요?' : '어느 번호로 연결할까요?';
+        sheetList.innerHTML = '';
+        barPhones.forEach(function (p) {
+          var rowLink = document.createElement('a');
+          rowLink.className = 'mbar-sheet-row';
+          rowLink.href = (isSms ? 'sms:' : 'tel:') + p.digits;
+          rowLink.setAttribute('aria-label', (p.label ? p.label + ' ' : '') + p.telText + (isSms ? '로 문자' : '로 전화'));
+
+          var lab = document.createElement('span');
+          lab.className = 'msr-label';
+          lab.textContent = p.label || '번호';
+          var num = document.createElement('span');
+          num.className = 'msr-num';
+          num.textContent = p.telText;
+          var go = document.createElement('span');
+          go.className = 'msr-go';
+          go.textContent = isSms ? '문자' : '전화';
+
+          rowLink.appendChild(lab);
+          rowLink.appendChild(num);
+          rowLink.appendChild(go);
+          rowLink.addEventListener('click', function () { closeSheet(); });
+          sheetList.appendChild(rowLink);
+        });
+        sheet.hidden = false;
+        document.body.classList.add('sheet-open');
+        barTel.setAttribute('aria-expanded', String(!isSms));
+        barSms.setAttribute('aria-expanded', String(isSms));
+        if (sheetClose) sheetClose.focus();
+      }
+
+      barTel.addEventListener('click', function (e) {
+        e.preventDefault();
+        openSheet('tel');
+      });
+      barSms.addEventListener('click', function (e) {
+        e.preventDefault();
+        openSheet('sms');
+      });
+      if (sheetClose) sheetClose.addEventListener('click', closeSheet);
+      sheet.addEventListener('click', function (e) {
+        if (e.target === sheet || (e.target.classList && e.target.classList.contains('mbar-sheet-scrim'))) closeSheet();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+      });
     })();
 
     // ---- 인쇄용 회사소개서: 담당자 QR이면 담당자 줄 추가 ----
