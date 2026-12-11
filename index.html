@@ -576,6 +576,14 @@
   .board-foot a{color:#0c8a7f;font-weight:600;border-bottom:1px solid rgba(15,158,134,.35)}
   .board-foot a:hover{color:#08695f;border-bottom-color:#08695f}
 
+  /* ---------- 제약·의료 뉴스 ---------- */
+  .news{background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+  .news .board{border:1px solid var(--line);box-shadow:var(--shadow);margin-top:clamp(28px,3.6vw,44px)}
+  .news .notice-cat{color:#2b5f80;background:#eef7fc;border-color:#d7e8f3}
+  .news .notice-head:hover,.news .notice-head:focus-visible{background:#f8fbfe}
+  .news .notice-summary{background:#f8fbfe}
+  .news .board-foot{border-top-color:var(--line)}
+
   .sub-card{
     position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,3vw,42px);align-items:center;
     margin-top:20px;padding:clamp(22px,2.8vw,34px);border-radius:22px;
@@ -949,6 +957,49 @@
   .cov-dl-card p{margin:8px 0 0;font-size:13.2px;line-height:1.68;color:var(--ink-soft)}
   .cov-dl-card .btn{margin-top:16px;padding:11px 20px;font-size:13.5px}
 
+  /* ---------- 법정의무교육 · 보건소 자료실 ---------- */
+  .cov-edu{margin-top:clamp(26px,3.4vw,38px);padding-top:clamp(24px,3.2vw,34px);border-top:1px dashed #c8d6e1}
+  .edu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+  .edu-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0f9e86}
+  .edu-kicker::before{content:"";width:16px;height:1px;background:currentColor;opacity:.7}
+  .edu-head h3{margin-top:8px;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.025em}
+  .edu-head p{margin-top:8px;max-width:660px;font-size:13px;line-height:1.72;color:var(--ink-soft)}
+  .edu-stamp{flex:none;font-size:11.5px;font-weight:600;color:#0b7f6c;background:#f2fcf9;border:1px solid #cdeee4;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .edu-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+  .edu-card{display:flex;flex-direction:column;background:#fbfdfe;border:1px solid #dfe9f1;border-radius:14px;padding:15px 15px 14px}
+  .edu-card h4{font-size:13.8px;letter-spacing:-.02em;line-height:1.45}
+  .edu-card .edu-who{margin-top:7px;font-size:11.8px;line-height:1.6;color:var(--ink-soft)}
+  .edu-card .edu-who b{color:#0b7f6c;font-weight:700}
+  .edu-links{margin-top:auto;padding-top:11px;display:flex;flex-wrap:wrap;gap:5px}
+  .edu-link{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid #d8e7f2;background:#fff;font-size:10.8px;font-weight:600;color:#2b5f80;transition:background .2s,border-color .2s,color .2s}
+  .edu-link:hover,.edu-link:focus-visible{background:#eef7fc;border-color:#bcd8ea;color:#12435f}
+  .edu-note{display:flex;gap:9px;margin-top:12px;padding:11px 14px;border-radius:12px;background:#fff8ec;border:1px solid #f3e0bd;font-size:11.8px;line-height:1.65;color:#8a5b12}
+  .edu-note svg{flex:none;margin-top:2px}
+  .edu-desk{margin-top:18px}
+  .edu-desk-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+  .edu-desk-head h4{font-size:14.5px;letter-spacing:-.02em}
+  .edu-desk-head span{font-size:11.5px;color:var(--muted)}
+  .edu-offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .edu-office{display:flex;flex-direction:column;background:#fff;border:1px solid #d6e2ec;border-radius:16px;padding:16px 17px 15px;box-shadow:var(--shadow-sm)}
+  .edu-office-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .edu-office-top strong{font-size:14.5px;letter-spacing:-.02em}
+  .edu-due{font-size:10.8px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef6fb;color:#3b6d8c;border:1px solid #d8e7f2;white-space:nowrap}
+  .edu-due.is-soon{background:#fff8ec;color:#8a5b12;border-color:#f3e0bd}
+  .edu-due.is-closed{background:#fff2ef;color:#b8473c;border-color:#f6d8d1}
+  .edu-office-date{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .edu-office-title{margin-top:9px;font-size:12.8px;font-weight:600;line-height:1.55;color:var(--ink)}
+  .edu-rows{margin-top:9px;display:grid;gap:4px}
+  .edu-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:12.2px;line-height:1.6}
+  .edu-row dt{font-size:11.2px;font-weight:600;color:var(--muted);padding-top:1px}
+  .edu-row dd{margin:0;color:var(--ink-soft);overflow-wrap:anywhere}
+  .edu-row dd a{color:#0c8a7f;border-bottom:1px solid rgba(12,138,127,.3)}
+  .edu-row dd a:hover{color:#08695f;border-bottom-color:#08695f}
+  .edu-files{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:11px;border-top:1px dashed #e2ebf2}
+  .edu-file{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid #d8e7f2;background:#f7fbfe;font-size:10.8px;font-weight:600;color:#2b5f80;transition:background .2s,border-color .2s,color .2s}
+  .edu-file:hover,.edu-file:focus-visible{background:#eaf5fc;border-color:#bcd8ea;color:#12435f}
+  .edu-file.is-src{background:#f2fcf9;border-color:#cdeee4;color:#0b7f6c}
+  .edu-file.is-src:hover{background:#e2f8f1;border-color:#a9e6d6;color:#08695f}
+
   /* ---------- POP gallery ---------- */
   .pop-gallery{background:#fff}
   .pop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(26px,3.6vw,40px)}
@@ -1160,6 +1211,7 @@
         <a href="#solutions">솔루션</a>
         <a href="#coverage">커버리지</a>
         <a href="#pop">POP·자료</a>
+        <a href="#news">제약·의료 뉴스</a>
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#contact">제휴 문의하기</a>
       </nav>
@@ -1592,6 +1644,193 @@
           </article>
         </div>
       </div>
+
+      <!-- 법정의무교육 · 보건소 자료실 (보건소 공식 홈페이지 배포 자료) -->
+      <div class="cov-edu reveal" id="edu">
+        <div class="edu-head">
+          <div>
+            <span class="edu-kicker">법정의무교육 · 보건소 자료실</span>
+            <h3>신고의무자 교육, 보건소가 배포한 원문 그대로 받아가세요</h3>
+            <p>부산 주요 보건소 공식 홈페이지에서 직접 내려받은 2026년 교육 안내문·결과보고서 서식·제출처 안내입니다. 구별 제출 기한과 담당자 연락처가 다르므로, 아래에서 해당 구의 공고를 확인해 주세요.</p>
+          </div>
+          <span class="edu-stamp">2026. 12. 11. 확인 · 공공기관 배포 자료</span>
+        </div>
+
+        <div class="edu-cards">
+          <article class="edu-card">
+            <h4>아동학대 신고의무자 교육</h4>
+            <p class="edu-who"><b>대상</b> 의료기관의 장·의료인·의료기사·응급구조사<br>(정신의료기관은 종사자 전체)<br><b>주기</b> 매년 1시간 이상</p>
+            <div class="edu-links">
+              <a class="edu-link" href="https://edu.ncrc.or.kr" target="_blank" rel="noopener noreferrer">사이버교육 edu.ncrc.or.kr</a>
+            </div>
+          </article>
+          <article class="edu-card">
+            <h4>장애인학대 신고의무자 교육</h4>
+            <p class="edu-who"><b>대상</b> 의료기관의 장·의료인·의료기사·응급구조사<br>(정신의료기관은 종사자 전체)<br><b>주기</b> 매년 1시간 이상</p>
+            <div class="edu-links">
+              <a class="edu-link" href="https://www.gseek.kr" target="_blank" rel="noopener noreferrer">gseek.kr</a>
+              <a class="edu-link" href="https://sll.seoul.go.kr" target="_blank" rel="noopener noreferrer">sll.seoul.go.kr</a>
+            </div>
+          </article>
+          <article class="edu-card">
+            <h4>긴급복지지원 신고의무자 교육</h4>
+            <p class="edu-who"><b>대상</b> 의료기관 종사자 전체<br><b>주기</b> 매년 1시간 이상<br><b>집합교육</b> 보건복지부 배포 자료 활용</p>
+            <div class="edu-links">
+              <a class="edu-link" href="https://in.kohi.or.kr" target="_blank" rel="noopener noreferrer">사이버교육 in.kohi.or.kr</a>
+            </div>
+          </article>
+          <article class="edu-card">
+            <h4>노인학대 신고의무자 교육 <span style="font-weight:600;color:var(--muted)">(요양·종합병원)</span></h4>
+            <p class="edu-who"><b>대상</b> 요양병원·종합병원의 장·의료인·의료기사·응급구조사<br><b>주기</b> 매년 1시간 이상</p>
+            <div class="edu-links">
+              <a class="edu-link" href="https://www.gseek.kr" target="_blank" rel="noopener noreferrer">gseek.kr</a>
+              <a class="edu-link" href="https://sll.seoul.go.kr" target="_blank" rel="noopener noreferrer">sll.seoul.go.kr</a>
+              <a class="edu-link" href="https://www.naapd.or.kr" target="_blank" rel="noopener noreferrer">naapd.or.kr</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="edu-note">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6 18 17H2L10 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.6h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>노인학대 교육 대상에 간호조무사가 포함되는지는 보건소 공고마다 다르고, 아동학대 교육을 이수하지 않으면 300만원 이하의 과태료 대상입니다. 정신의료기관의 간호조무사는 아동학대·장애인학대·긴급복지지원 교육을 모두 이수해야 합니다.</span>
+        </p>
+
+        <div class="edu-desk">
+          <div class="edu-desk-head">
+            <h4>구별 보건소 제출처 · 서식</h4>
+            <span>제출 기한이 지난 공고는 담당자에게 문의해 주세요</span>
+          </div>
+          <div class="edu-offices">
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>동래구보건소</strong>
+                <span class="edu-due is-closed">마감 2026. 11. 30.</span>
+                <span class="edu-office-date">공고 2026. 08. 04.</span>
+              </div>
+              <p class="edu-office-title">2026년 의료기관 신고의무자 교육 및 결과 제출 안내</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd><a href="mailto:hjs07@korea.kr">hjs07@korea.kr</a> · 방문·우편<br>우)47741 부산 동래구 명륜로187번길 56, 동래구보건소 의약계</dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>051-550-6751 · FAX 051-550-6719</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/dongnae-2026-official.pdf" download="동래구보건소_2026년_신고의무자교육_결과제출_안내.pdf">공문 PDF</a>
+                <a class="edu-file" href="assets/edu/dongnae-2026-result-report.hwpx" download="동래구_신고의무자교육_결과보고서.hwpx">결과보고서 HWPX</a>
+                <a class="edu-file" href="assets/edu/dongnae-2026-result-report.hwp" download="동래구_신고의무자교육_결과보고서.hwp">HWP</a>
+                <a class="edu-file" href="assets/edu/dongnae-2026-example-plan.hwpx" download="동래구_교육계획서_명단_사진_예시.hwpx">예시 서식</a>
+                <a class="edu-file" href="assets/edu/dongnae-2026-forms.zip" download="동래구_제출서식및안내문.zip">전체 ZIP (9.3MB)</a>
+                <a class="edu-file is-src" href="https://www.dongnae.go.kr/health/board/view.dongnae?boardId=BBS_0000056&amp;dataSid=897444&amp;menuCd=DOM_000000806001000000&amp;startPage=2" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>금정구보건소</strong>
+                <span class="edu-due is-closed">마감 2026. 12. 04. 14:00</span>
+                <span class="edu-office-date">공고 2026. 09. 13.</span>
+              </div>
+              <p class="edu-office-title">★2026년 의료기관 종사자 신고의무자 교육 이수 안내</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd>병원급·의원 <a href="mailto:aldo1107@korea.kr">aldo1107@korea.kr</a> (051-519-5072)<br>치과·한의·부속의원 <a href="mailto:myminisky21@korea.kr">myminisky21@korea.kr</a> (051-519-5071)</dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>FAX 051-519-5059 · 보건행정과 051-519-5821</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/geumjeong-2026-official.pdf" download="금정구보건소_2026년_신고의무자교육_안내.pdf">공문 PDF</a>
+                <a class="edu-file" href="assets/edu/geumjeong-2026-report-child.hwpx" download="금정구_아동학대_교육결과보고서.hwpx">아동학대</a>
+                <a class="edu-file" href="assets/edu/geumjeong-2026-report-disability.hwpx" download="금정구_장애인학대_교육결과보고서.hwpx">장애인학대</a>
+                <a class="edu-file" href="assets/edu/geumjeong-2026-report-emergency.hwpx" download="금정구_긴급복지_교육결과보고서.hwpx">긴급복지</a>
+                <a class="edu-file" href="assets/edu/geumjeong-2026-report-elder.hwp" download="금정구_노인학대_교육결과보고서.hwp">노인학대</a>
+                <a class="edu-file" href="assets/edu/geumjeong-2026-forms.zip" download="금정구_교육결과보고서.zip">전체 ZIP</a>
+                <a class="edu-file is-src" href="https://www.geumjeong.go.kr/health/board/view.geumj?boardId=BBS_0000102&amp;menuCd=DOM_000000504002000000&amp;paging=ok&amp;startPage=1&amp;dataSid=981884" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>중구보건소</strong>
+                <span class="edu-due">마감 2026. 12. 31.</span>
+                <span class="edu-office-date">공고 2026. 11. 17.</span>
+              </div>
+              <p class="edu-office-title">2026년 의원급 의료기관 신고의무자 교육 이수 안내</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd><a href="mailto:hd1910@korea.kr">hd1910@korea.kr</a> · FAX 051-600-4799</dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>보건과 051-600-4861</dd></div>
+                <div class="edu-row"><dt>서류</dt><dd>온라인: 결과보고서·수료증 / 집합: 결과보고서·증빙사진·참석자 서명부</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/junggu-2026-result-report.hwpx" download="중구_신고의무자교육_결과보고서.hwpx">결과보고서 HWPX</a>
+                <a class="edu-file" href="assets/edu/junggu-2026-result-report.pdf" download="중구_신고의무자교육_결과보고서.pdf">PDF</a>
+                <a class="edu-file" href="assets/edu/junggu-2026-guide.hwpx" download="중구_의료기관_신고의무자교육_안내.hwpx">교육 안내 HWPX</a>
+                <a class="edu-file is-src" href="https://www.bsjunggu.go.kr/board/view.junggu?boardId=BBS_0000042&amp;dataSid=261492&amp;menuCd=DOM_000000605001000000&amp;paging=ok&amp;startPage=1" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>부산진구보건소</strong>
+                <span class="edu-due is-soon">제출 2027. 01. 08.</span>
+                <span class="edu-office-date">공고 2026. 10. 13.</span>
+              </div>
+              <p class="edu-office-title">2026년 의료기관 신고의무자 법정의무교육 결과 제출 요청</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd><a href="mailto:tori0211@korea.kr">tori0211@korea.kr</a></dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>051-605-8556~9 · 보건행정과 051-605-6045</dd></div>
+                <div class="edu-row"><dt>일정</dt><dd>교육 이수 2026. 12. 31.까지 · 결과 제출 2027. 01. 08.까지</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/busanjin-2026-result-report.hwpx" download="부산진구_신고의무자교육_결과보고서.hwpx">결과보고서 HWPX</a>
+                <a class="edu-file" href="assets/edu/busanjin-2026-attendees.hwpx" download="부산진구_집합교육_참석자명단.hwpx">참석자 명단 HWPX</a>
+                <a class="edu-file is-src" href="https://www.busanjin.go.kr/health/board/view.busanjin?boardId=BBS_0000009&amp;dataSid=3979536&amp;menuCd=DOM_000000505001000000&amp;paging=ok&amp;startPage=1" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>서구보건소</strong>
+                <span class="edu-due is-soon">마감 2026. 12. 24.</span>
+                <span class="edu-office-date">공고 2026. 07. 27.</span>
+              </div>
+              <p class="edu-office-title">2026년 의료기관등 신고의무자 교육 이수 안내</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd><a href="mailto:chr9814@korea.kr">chr9814@korea.kr</a> · FAX 051-240-4799(공문 가능)</dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>서구보건소 의약계 051-240-4879</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/seogu-2026-report-child.hwpx" download="서구_아동학대_교육결과보고서.hwpx">아동학대</a>
+                <a class="edu-file" href="assets/edu/seogu-2026-report-disability.hwpx" download="서구_장애인학대_교육결과보고서.hwpx">장애인학대</a>
+                <a class="edu-file" href="assets/edu/seogu-2026-report-emergency.hwpx" download="서구_긴급복지_교육결과보고서.hwpx">긴급복지</a>
+                <a class="edu-file" href="assets/edu/seogu-2026-report-elder.hwpx" download="서구_노인학대_교육결과보고서.hwpx">노인학대</a>
+                <a class="edu-file" href="assets/edu/seogu-2026-forms.zip" download="서구_결과보고서_양식.zip">전체 ZIP</a>
+                <a class="edu-file is-src" href="https://www.bsseogu.go.kr/health/board/view.bsseogu?boardId=BBS_0000045&amp;dataSid=274821&amp;menuCd=DOM_000000406001000000&amp;paging=ok&amp;startPage=4" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+            <article class="edu-office">
+              <div class="edu-office-top">
+                <strong>북구보건소</strong>
+                <span class="edu-due is-closed">마감 2026. 11. 30.</span>
+                <span class="edu-office-date">공고 2026. 07. 31.</span>
+              </div>
+              <p class="edu-office-title">2026년 아동학대 신고의무자 교육 및 결과 제출 안내</p>
+              <dl class="edu-rows">
+                <div class="edu-row"><dt>제출처</dt><dd>병원급 <a href="mailto:gahyuness@korea.kr">gahyuness@korea.kr</a> (051-309-7052)<br>의원 <a href="mailto:vhel9797@korea.kr">vhel9797@korea.kr</a> (051-309-7054)<br>치과·한의원 <a href="mailto:bhye123@korea.kr">bhye123@korea.kr</a> (051-309-7051)</dd></div>
+                <div class="edu-row"><dt>연락</dt><dd>FAX 051-309-7029 · 보건행정과 051-309-7021</dd></div>
+              </dl>
+              <div class="edu-files">
+                <a class="edu-file" href="assets/edu/bukgu-2026-result-report.hwp" download="북구_아동학대_교육결과보고서.hwp">결과보고서 HWP</a>
+                <a class="edu-file" href="assets/edu/bukgu-2026-attendees.hwp" download="북구_참석자_서명부.hwp">서명부 HWP</a>
+                <a class="edu-file" href="assets/edu/bukgu-2026-guide.hwp" download="북구_2026년_아동학대_교육안내.hwp">교육 안내 HWP (8.3MB)</a>
+                <a class="edu-file is-src" href="https://www.bsbukgu.go.kr/board/view.do?boardId=BBS_0000086&amp;dataSid=1105790&amp;menuCd=DOM_000000505001000000&amp;paging=ok&amp;startPage=1" target="_blank" rel="noopener noreferrer">원문 공고</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        <p class="edu-note" style="background:#f6fbfd;border-color:#d8e7f2;color:var(--ink-soft)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v4.4M10 13.6h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>파일은 각 보건소 홈페이지 첨부파일을 그대로 받아 이름만 정리한 것입니다. 교육 이수 결과는 기관별로 제출해야 하며, 제출 기한·서류가 바뀐 경우 원문 공고가 우선합니다.</span>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -1774,11 +2013,52 @@
     </div>
   </section>
 
+  <!-- ================= 제약·의료 뉴스 ================= -->
+  <section class="section news" id="news">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="num">07</span> 제약·의료 뉴스</span>
+        <h2 class="section-title">개원가에 영향 주는 제약·의료 소식,<br>출처와 함께 정리했습니다</h2>
+        <p class="section-lead">
+          2026년 12월 최신 기사 가운데 원장님과 개원가가 판단에 참고할 만한 급여·약가·비대면진료·수급 소식을 골라 요약했습니다.
+          항목을 누르면 핵심 수치와 원문 링크가 펼쳐집니다.
+        </p>
+      </div>
+
+      <div class="board reveal" id="newsBoard">
+        <div class="board-bar">
+          <div class="board-tabs" id="newsTabs" role="group" aria-label="뉴스 분류"></div>
+          <div class="board-search">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.6"/><path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="newsSearch" type="search" inputmode="search" placeholder="제목·키워드 검색 (예: 약가, 비대면)" aria-label="뉴스 검색" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="board-meta">
+          <span id="newsCount" aria-live="polite">전체 6건</span>
+          <span>최근 확인 <b>2026. 12. 11.</b></span>
+        </div>
+
+        <div class="notice-list" id="newsList"></div>
+
+        <div class="board-empty" id="newsEmpty" hidden>
+          <b>조건에 맞는 소식이 없습니다.</b>
+          <span>검색어를 바꾸거나 ‘전체’를 선택해 보세요.</span>
+        </div>
+
+        <div class="board-foot">
+          <span>각 항목의 요약은 기사 원문을 바탕으로 수메디팜이 정리한 것입니다. 최종 기준·일정은 발표 기관의 고시·공고와 원문을 확인해 주세요.</span>
+          <a href="https://www.yakup.com/news/main.html" target="_blank" rel="noopener noreferrer">약업신문 최신 기사 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PROCESS ================= -->
   <section class="section process" id="process">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="num">07</span> 파트너십 프로세스</span>
+        <span class="eyebrow"><span class="num">08</span> 파트너십 프로세스</span>
         <h2 class="section-title">네 단계로,<br>현장에 안착시킵니다</h2>
         <p class="section-lead">
           처음 상담에서 정산까지 각 단계의 담당과 기준을 미리 정해 두고 진행합니다.
@@ -1820,7 +2100,7 @@
   <section class="section faq" id="faq">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="num">08</span> 자주 묻는 질문</span>
+        <span class="eyebrow"><span class="num">09</span> 자주 묻는 질문</span>
         <h2 class="section-title">원장님과 제약사가<br>가장 많이 묻는 것들</h2>
         <p class="section-lead">상담 전에 확인하시는 내용을 먼저 정리했습니다. 아래에 없는 내용은 제휴 문의로 남겨 주세요.</p>
       </div>
@@ -1895,7 +2175,7 @@
   <section class="section contact" id="contact">
     <div class="wrap">
       <div class="reveal" style="margin-bottom:clamp(34px,4vw,52px)">
-        <span class="eyebrow"><span class="num">09</span> 제휴 문의</span>
+        <span class="eyebrow"><span class="num">10</span> 제휴 문의</span>
         <h2 class="section-title">함께할 품목이 있다면,<br>편하게 알려주세요</h2>
       </div>
 
@@ -2083,6 +2363,7 @@
         <a href="#coverage">커버리지</a>
         <a href="#pop">POP·자료</a>
         <a href="#briefing">고시 브리핑</a>
+        <a href="#news">제약·의료 뉴스</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">제휴 문의</a>
       </span>
@@ -3044,6 +3325,252 @@
               alert +
               '<div class="notice-actions">' + link +
                 '<span class="nask">자료가 필요하면 제휴 문의로 요청해 주세요.</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+
+      function render() {
+        var q = keyword.trim().toLowerCase();
+        var shown = sorted().filter(function (item) {
+          if (!inCat(item, activeCat)) return false;
+          return !q || haystack(item).indexOf(q) !== -1;
+        });
+        listEl.innerHTML = shown.map(itemHTML).join('');
+        emptyEl.hidden = shown.length > 0;
+        countEl.innerHTML = '<b>' + esc(activeCat) + '</b> ' + shown.length + '건' +
+          (q ? ' · 검색어 ‘' + esc(keyword.trim()) + '’' : '');
+        syncTabs();
+      }
+
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.tab') : null;
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat') || '전체';
+        render();
+      });
+
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          keyword = searchEl.value || '';
+          render();
+        });
+      }
+
+      listEl.addEventListener('click', function (e) {
+        var head = e.target.closest ? e.target.closest('.notice-head') : null;
+        if (!head) return;
+        var item = head.parentNode;
+        var open = item.classList.toggle('is-open');
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      buildTabs();
+      render();
+    })();
+
+    // ============ 제약·의료 뉴스 게시판 ============
+    // 새 소식을 추가할 때는 아래 NEWS 배열에 항목을 하나 더 넣으면 탭·검색에 바로 반영됩니다.
+    //  cats  : NEWS_CATEGORIES 중 복수 지정 가능 (첫 번째 값이 목록 배지로 표시)
+    //  media : 발행 매체, date: 기사 게재일(YYYY-MM-DD)
+    //  badge : { text: 표시문구, tone: 'urgent' | 'soon' | 'neutral' }
+    //  rows  : [[라벨, 내용], ...] ※ 내용에 <b>강조</b>, <br> 사용 가능
+    //  link  : 기사 원문, linkLabel: 링크명
+    var NEWS_CATEGORIES = ['전체', '급여·수가', '약가·제품', '비대면진료', '유통·현장'];
+    var NEWS = [
+      {
+        cats: ['급여·수가', '약가·제품'],
+        title: '스카이리치·유로렉스 약평위 통과…은행엽엑스·실리마린 급여 축소 전망',
+        media: '약업신문 · 심평원 2026년 제12차 약제급여평가위원회',
+        date: '2026-12-03',
+        badge: { text: '12. 3. 심의', tone: 'neutral' },
+        summary: '심평원이 12월 3일 제12차 약평위 결과를 공개했습니다. 크론병 치료제 스카이리치와 재발성 요로감염 예방제 유로렉스는 급여 적정성을 인정받았고, 누칼라·파센라·사이람자는 급여범위 확대가 인정됐습니다. 반면 은행엽엑스와 실리마린은 재평가에서 적응증별로 급여 축소·선별급여 판단을 받았습니다.',
+        rows: [
+          ['결정신청', '스카이리치(리산키주맙)는 기존 치료에 반응하지 않거나 반응이 소실된 중등도~중증 활성 크론병 성인(18세 이상)에, 유로렉스(메테나민히푸르산염)는 원인균·항생제 감수성 정보를 쓸 수 없거나 적절한 항생제가 없는 재발성 요로감염 예방에 급여 적정성을 인정받았습니다. 엘파브리오·엘루시렘·뷰웨이는 <b>평가금액 이하 수용</b>을 조건으로 인정됐습니다.'],
+          ['위험분담 확대', '누칼라·파센라는 기존 치료로 조절되지 않는 <b>중증 호산구성 천식</b> 추가 유지요법, 사이람자는 진행성·전이성 위암·위식도접합부 선암의 파클리탁셀 병용요법으로 급여범위 확대가 인정됐습니다. 코로나19 치료제 베클루리(렘데시비르)는 확대 불인정입니다.'],
+          ['은행엽엑스', '단일제는 알츠하이머형·혈관성 치매의 인지기능 개선과 중추성 어지러움에 급여 적정성을 인정받았으나, <b>간헐성파행증은 선별급여 80%</b>입니다. 실로스타졸·은행엽엑스 복합제와 티클로피딘·은행엽엑스 복합제는 만성동맥폐색증 허혈성 증상에 선별급여 80%, 뇌경색 재발 억제·관상동맥질환의 혈전·색전 치료는 <b>급여 적정성 불인정</b>입니다.'],
+          ['실리마린', '독성 간질환에만 <b>본인부담률 50% 선별급여</b>가 적용되고, 만성 간염·간경변은 임상적 유용성 근거가 없다는 이유로 급여 적정성을 인정받지 못했습니다.'],
+          ['도베실산칼슘', '재평가 대상 효능·효과(당뇨병성 망막병증·모세혈관장애, 정맥기능부전, 혈관손상, 혈전후증후군, 말초울혈성부종 등)를 <b>모두 인정</b>받았습니다.'],
+          ['진행 일정', '관련 제약사는 결과 통보 후 <b>30일 이내 이의신청</b>이 가능하고, 재심의를 거치면 최종 평가 결과가 바뀔 수 있습니다. 이번 심의 결과가 최종 급여기준에 반영되면 같은 성분이라도 단일제·복합제, 처방 목적에 따라 건강보험 적용과 환자 본인부담률이 달라집니다.'],
+          ['출처', '<a href="https://www.yakup.com/news/index.html?cat=&amp;cat2=&amp;cs_scope=&amp;csearch_type=&amp;csearch_word=2026&amp;mode=view&amp;nid=336134&amp;num_start=0&amp;pmode=" target="_blank" rel="noopener noreferrer">약업신문 2026. 12. 3.</a>']
+        ],
+        alert: '아직 최종 급여기준 확정 전입니다. 은행엽엑스·실리마린 처방 환자의 본인부담 변화는 고시 반영 이후 확인해 주세요.',
+        link: 'https://www.yakup.com/news/index.html?cat=&cat2=&cs_scope=&csearch_type=&csearch_word=2026&mode=view&nid=336134&num_start=0&pmode=',
+        linkLabel: '약업신문 기사 원문'
+      },
+      {
+        cats: ['비대면진료', '급여·수가'],
+        title: '비대면진료 제도화 눈앞…초진 7일·비만치료제 제한, 수가는 대면과 동일',
+        media: '약업신문 · 대한약사회 2026년 제3차 이사회 보고',
+        date: '2026-12-04',
+        badge: { text: '12. 24. 시행', tone: 'soon' },
+        summary: '12월 24일 개정 의료법 시행을 앞두고 비대면진료 세부 기준이 드러났습니다. 초진은 같은 시·도 의원에서 7일 이내(예외 1회 30일) 처방, 재진은 6개월 이내 같은 증상이면 제한이 없습니다. 의료기관·약국 모두 대면진료·조제와 동일한 수가에 야간·공휴·소아 가산이 붙습니다.',
+        rows: [
+          ['진료 대상', '재진은 동일 의료기관에서 <b>6개월 이내 같은 증상</b>으로 대면진료를 받은 이력이 있으면 지역·처방일수 제한이 없습니다. 초진은 원칙적으로 <b>같은 시·도 내 의원</b>에서 진료받고 처방일수는 <b>7일 이내</b>, 진료·처방 이력이 확인되고 기존 치료를 이어갈 필요가 있으면 1회에 한해 30일 이내 처방이 허용됩니다.'],
+          ['처방 제한', '마약·향정신성의약품, 오남용 우려 의약품, <b>비만치료제</b>, 사후피임약은 처방이 제한됩니다. 초진에는 이소트레티노인과 트라마돌 함유 경구제가 추가로 제한되고, 마약류는 호스피스·희귀질환자 등 일정 요건에서 예외로 처방할 수 있습니다.'],
+          ['수가', '건강보험정책심의위원회에서 <b>대면진료·조제와 동일한 수가</b>를 적용하고 시간대별 가산을 인정하는 것으로 확정됐습니다. 시범사업에서 적용하던 별도 추가 수가는 없어집니다.'],
+          ['약국 외 인도', '원칙은 약국 방문 수령이고, 섬·벽지 거주자, 장기요양 수급자, 등록장애인, 1·2급 감염병 환자, 희귀질환자 <b>5개 환자군(약 300만명 추산)</b>만 약국 외 인도가 가능합니다. 환자 주소지와 같은 시·군·구 내 약국에서만 인도하며, 문 앞 배송은 허용되지 않고 대면 전달과 구두 복약지도가 원칙입니다.'],
+          ['전담기관 방지', '의료기관별 비대면진료는 반기 전체 진료 건수의 <b>30% 이내</b>, 의사 1인당 월평균 <b>500건 이내</b>로 제한하는 안이 담겼습니다. 야간·휴일 진료는 산정에서 제외되며, 이 조항은 규제심사에서 조정될 수 있습니다.'],
+          ['남은 공백', '시행 전까지 약국 외 인도 대상자 확인시스템이 마련되기 어렵고, 공적 전자처방전 전달시스템은 <b>2028년 개통</b> 목표여서 시행 초기에는 기존처럼 팩스·전자우편으로 처방전을 받아 조제하게 됩니다.'],
+          ['출처', '<a href="https://www.yakup.com/news/index.html?cat=all&amp;cat2=&amp;cat3=&amp;mode=view&amp;nid=336137&amp;num_start=0&amp;pmode=" target="_blank" rel="noopener noreferrer">약업신문 2026. 12. 4.</a>']
+        ],
+        alert: '12월 24일 발급분부터 처방전 양식에 비대면진료 표시와 환자 연락처 기재가 의무화됩니다. 원내 원무·청구 담당자와 미리 공유해 주세요.',
+        link: 'https://www.yakup.com/news/index.html?cat=all&cat2=&cat3=&mode=view&nid=336137&num_start=0&pmode=',
+        linkLabel: '약업신문 기사 원문'
+      },
+      {
+        cats: ['약가·제품'],
+        title: "종근당 '브리베타' 자진 약가 5% 인하…브리바라세탐 최저가 경쟁",
+        media: '메디파나뉴스 · 약제급여목록 및 급여상한금액표',
+        date: '2026-12-02',
+        badge: { text: '약가 -5%', tone: 'neutral' },
+        summary: '뇌전증 치료제 브리바라세탐 성분의 급여 적용 5개월 만에 두 번째 자진 약가 인하가 나왔습니다. 종근당이 12월 1일부터 브리베타 전 함량의 상한금액을 약 5% 낮추면서 동일 성분 가운데 전 함량 최저가를 확보했습니다.',
+        rows: [
+          ['인하 내역', '10mg 256원→<b>243원</b>, 25mg 513원→<b>487원</b>, 50mg 770원→<b>732원</b>, 100mg 1,155원→<b>1,097원</b> (2026. 12. 1. 적용)'],
+          ['배경', '삼진제약이 지난 9월 브리세탐 전 함량을 약 3.5% 자진 인하한 데 이어 두 번째입니다. 브리세탐은 10mg 247원, 25mg 495원, 50mg 743원, 100mg 1,115원으로 조정됐습니다.'],
+          ['시장 점유', '11월 판매액 기준 부리팜 47.0%, 브리베타 25.9%로 두 제품 합산 72.9%입니다. 이어 브리바탑 7.1%, 부광브리필 6.2%, 브리세탐 5.8% 순입니다.'],
+          ['처방 영향', '동일 성분 7개사 29품목이 지난 7월 1일 같은 약가로 급여에 진입했고, 일부 종합병원은 <b>가격 경쟁력을 신규 약제 선정 기준</b>으로 고려합니다. 약가가 원내 코드 확보와 처방 확대의 변수로 작용할 전망입니다.'],
+          ['출처', '<a href="https://www.medipana.com/news/articleView.html?idxno=423110" target="_blank" rel="noopener noreferrer">메디파나뉴스 2026. 12. 2.</a>']
+        ],
+        link: 'https://www.medipana.com/news/articleView.html?idxno=423110',
+        linkLabel: '메디파나뉴스 기사 원문'
+      },
+      {
+        cats: ['약가·제품'],
+        title: "물 없이 복용하는 이상지질혈증 복합제 '로바엘젯구강붕해정' 급여 출시",
+        media: '메디파나뉴스 · 지엘팜텍',
+        date: '2026-12-01',
+        badge: { text: '급여 신제품', tone: 'neutral' },
+        summary: '지엘팜텍이 로수바스타틴·에제티미브 복합 구강붕해정 로바엘젯구강붕해정을 12월 1일 출시했습니다. 물 없이 복용할 수 있어 정제 복용이 불편한 환자의 복약 순응도를 높이는 선택지로 제시됩니다.',
+        rows: [
+          ['제품', '로수바스타틴(콜레스테롤 합성 억제)과 에제티미브(소장 흡수 억제) 복합 구강붕해정. 입안에서 붕해되는 제형에 <b>MTTM(다중 시간대 쓴맛 차단) 기술</b>을 적용했습니다.'],
+          ['함량·급여', '10/5mg, 10/10mg, 10/20mg <b>3개 함량 모두 건강보험 급여</b>가 적용됩니다.'],
+          ['상한금액', '10/5mg <b>752원</b>, 10/10mg <b>1,051원</b>, 10/20mg <b>1,061원</b>'],
+          ['시장 규모', '국내 스타틴·에제티미브 복합제 시장은 약 1조 4,000억원, 이 가운데 로수바스타틴·에제티미브 복합제가 약 8,000억원으로 가장 큰 비중을 차지합니다.'],
+          ['출처', '<a href="https://www.medipana.com/news/articleView.html?idxno=423082" target="_blank" rel="noopener noreferrer">메디파나뉴스 2026. 12. 1.</a>']
+        ],
+        link: 'https://www.medipana.com/news/articleView.html?idxno=423082',
+        linkLabel: '메디파나뉴스 기사 원문'
+      },
+      {
+        cats: ['급여·수가'],
+        title: '의원 초진 2만1210원 고시 확정…지역가산은 3월 1일부터',
+        media: '병원경영뉴스 · 보건복지부 고시 제2026-252호',
+        date: '2026-12-07',
+        badge: { text: '2027. 1. 1. 시행', tone: 'soon' },
+        summary: '보건복지부가 12월 4일 고시 제2026-252호로 2027년 진찰료를 확정했습니다. 의원 초진은 1만8,840원에서 2만1,210원으로, 재진은 1만3,370원에서 1만4,030원으로 오릅니다. 검체검사 점수는 내려가고, 지역가산은 2027년 3월 1일부터 적용됩니다.',
+        rows: [
+          ['진찰료', '의원 초진 197.12점(1만8,840원)→<b>219.82점(2만1,210원)</b>, 의원 재진 139.85점(1만3,370원)→<b>145.44점(1만4,030원)</b>. 병원 초진 213.04점(1만8,040원), 병원 재진 154.40점(1만3,080원), 치과의원 초진 169.92점(1만7,590원), 한의원 초진 155.10점입니다.'],
+          ['소아·만성질환', '초진 가산은 1세 미만 26.45→<b>52.90점</b>, 1세 이상 6세 미만 10.89→<b>21.78점</b>, 6세 이상 8세 미만에 10.89점이 신설됩니다. 만성질환관리료는 단일 2,810원, 서로 다른 질환군 2개 3,650원, 3개 이상 4,210원으로 나뉩니다.'],
+          ['검체검사', '일반혈액검사(혈구세포-장비측정) 12.75→<b>10.15점</b>, AST 23.32→<b>16.61점</b>, 두부 CT(조영제 미사용) 889.95→<b>691.93점</b>으로 인하됩니다. 다만 <b>검체 위·수탁 제도 개편과 비대면진료 진찰료는 이번 고시에 포함되지 않았습니다.</b>'],
+          ['지역가산', '2027년 3월 1일부터 인구감소지역 86개 시군구(광역시 자치구 제외)의 의원은 외래 진찰료 소정점수의 5%를 더 받습니다. 의원 초진 1,060원, 재진 700원 수준이며 <b>환자 본인부담 없이 청구</b>하고 명세서에 지역가산코드(01000)를 따로 적습니다.'],
+          ['출처', '<a href="https://hbmnews.com/news/21" target="_blank" rel="noopener noreferrer">병원경영뉴스 2026. 12. 7.</a>']
+        ],
+        alert: '2027년 1월 청구 전에 청구 프로그램의 수가·가산 코드 반영을 확인해 주세요. 검체 위·수탁 개편은 별도 고시로 나올 예정입니다.',
+        link: 'https://hbmnews.com/news/21',
+        linkLabel: '병원경영뉴스 기사 원문'
+      },
+      {
+        cats: ['유통·현장'],
+        title: '처방·조제 늘어나는데…독감·호흡기약 잇단 품절',
+        media: '데일리팜 · 비알피인사이트 품절입고알림',
+        date: '2026-12-09',
+        badge: { text: '수급 불안', tone: 'urgent' },
+        summary: '11월 약국가 매출은 8월 비수기 수준으로 줄었지만 독감·호흡기 관련 품목의 품절은 늘었습니다. 11월 품절 입고알림 상위 100개 품목 신청은 26만9,537건으로, 전문의약품이 76품목(66%)을 차지했습니다.',
+        rows: [
+          ['진해거담·소아', '프리비투스현탁액 6,834건으로 전체 6위에 신규 진입했고, 소아과 다빈도 처방약인 삼아아토크건조시럽은 4,351건(15위)으로 전월보다 3,156건 늘었습니다.'],
+          ['항바이러스', '오셀타미비르 성분 3품목이 100위권에 새로 들어왔습니다. 한미플루현탁용분말 2,044건(44위), 타미플루캡슐 1,107건(83위), 코미플루현탁용분말 965건(93위)입니다.'],
+          ['항생제·해열소염', '위더스세파클러캡슐 3,995건(16위), 세파메칠정 2,023건(47위), 후로목스정 1,515건(61위), 세악틸정 1,351건(68위)이 신규 진입했습니다. 해열·진통·소염제는 세토펜정 4,667건(13위), 브로나제장용정 3,799건(18위), 제뉴원록소프로펜나트륨정 3,271건(23위)입니다.'],
+          ['기타', '동맥경화용제 리바로정은 1만7,053건으로 1위를 유지했고, 공급 차질을 겪는 레가론캡슐은 1만4,352건으로 2위입니다. 리포직·듀라티얼즈 등 안과용제 품절도 심각한 것으로 전해졌습니다.'],
+          ['현장 반응', '12월 들어 독감과 감기가 모두 주춤해지고 있어 향후 수급 상황을 지켜볼 필요가 있다는 것이 약국가의 설명입니다.'],
+          ['출처', '<a href="https://www.dailypharm.com/user/news/345490" target="_blank" rel="noopener noreferrer">데일리팜 2026. 12. 9.</a>']
+        ],
+        alert: '호흡기·소아 처방 전 거래 도매상의 재고와 대체 품목 공급 가능 여부를 확인해 두시면 좋습니다.',
+        link: 'https://www.dailypharm.com/user/news/345490',
+        linkLabel: '데일리팜 기사 원문'
+      }
+    ];
+
+    (function () {
+      var listEl = document.getElementById('newsList');
+      var tabsEl = document.getElementById('newsTabs');
+      var searchEl = document.getElementById('newsSearch');
+      var countEl = document.getElementById('newsCount');
+      var emptyEl = document.getElementById('newsEmpty');
+      if (!listEl || !tabsEl) return;
+
+      var activeCat = '전체';
+      var keyword = '';
+
+      function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+      function fmtDate(iso) {
+        var p = String(iso || '').split('-');
+        return p.length === 3 ? p[0] + '. ' + p[1] + '. ' + p[2] + '.' : String(iso || '');
+      }
+      function inCat(item, cat) {
+        return cat === '전체' || (item.cats || []).indexOf(cat) !== -1;
+      }
+      function haystack(item) {
+        var parts = [item.title, item.media, item.summary, fmtDate(item.date)];
+        (item.rows || []).forEach(function (row) { parts.push(row[0] + ' ' + row[1]); });
+        (item.cats || []).forEach(function (cat) { parts.push(cat); });
+        return parts.join(' ').replace(/<[^>]*>/g, ' ').toLowerCase();
+      }
+      function sorted() {
+        return NEWS.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      }
+
+      function buildTabs() {
+        var html = '';
+        NEWS_CATEGORIES.forEach(function (cat) {
+          var n = NEWS.filter(function (item) { return inCat(item, cat); }).length;
+          html += '<button type="button" class="tab" data-cat="' + esc(cat) + '" aria-pressed="false">' +
+            esc(cat) + ' <span class="tab-count">' + n + '</span></button>';
+        });
+        tabsEl.innerHTML = html;
+        syncTabs();
+      }
+      function syncTabs() {
+        Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function (btn) {
+          var on = btn.getAttribute('data-cat') === activeCat;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      function itemHTML(item) {
+        var rows = (item.rows || []).map(function (row) {
+          return '<div class="nrow"><dt>' + esc(row[0]) + '</dt><dd>' + row[1] + '</dd></div>';
+        }).join('');
+        var alert = item.alert
+          ? '<p class="notice-alert"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6 18 17H2L10 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.6h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>' + item.alert + '</span></p>'
+          : '';
+        var link = item.link
+          ? '<a class="nlink" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">' + esc(item.linkLabel || '원문 보기') +
+            ' <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5h6.5V10M12.2 3.8 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+          : '';
+        var tone = item.badge && item.badge.tone ? ' is-' + item.badge.tone : '';
+        return '<article class="notice" data-cat="' + esc((item.cats || []).join('|')) + '">' +
+            '<button type="button" class="notice-head" aria-expanded="false">' +
+              '<span class="notice-cat">' + esc((item.cats || [])[0] || '뉴스') + '</span>' +
+              '<span class="notice-main">' +
+                '<span class="notice-title">' + esc(item.title) + '</span>' +
+                '<span class="notice-issuer">' + esc(item.media) + '</span>' +
+              '</span>' +
+              (item.badge ? '<span class="notice-due' + tone + '">' + esc(item.badge.text) + '</span>' : '<span></span>') +
+              '<span class="notice-date">' + esc(fmtDate(item.date)) + '</span>' +
+              '<span class="notice-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="m4 6.5 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+            '</button>' +
+            '<div class="notice-body">' +
+              '<p class="notice-summary">' + esc(item.summary) + '</p>' +
+              '<dl class="nrows">' + rows + '</dl>' +
+              alert +
+              '<div class="notice-actions">' + link +
+                '<span class="nask">원문 확인이 필요하시면 제휴 문의로 요청해 주세요.</span>' +
               '</div>' +
             '</div>' +
           '</article>';
