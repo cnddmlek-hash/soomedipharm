@@ -584,6 +584,28 @@
   .news .notice-summary{background:#f8fbfe}
   .news .board-foot{border-top-color:var(--line)}
 
+  /* ---------- 급여·약가 큐레이션 ---------- */
+  .curation{background:linear-gradient(180deg,var(--paper) 0%,#fff 100%)}
+  .curation .board{border:1px solid var(--line);box-shadow:var(--shadow);margin-top:clamp(20px,2.6vw,28px)}
+  .curation .notice-cat{color:#0b7f6c;background:#e9faf5;border-color:#cdeee4}
+  .curation .notice-head:hover,.curation .notice-head:focus-visible{background:#f5fcfa}
+  .curation .notice-summary{background:#f4fcf9}
+  .curation .board-foot{border-top-color:var(--line)}
+  .cur-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,34px)}
+  .cur-tile{
+    display:grid;gap:7px;align-content:start;padding:16px 18px;border-radius:16px;
+    border:1px solid var(--line);background:#fff;
+    box-shadow:0 18px 34px -30px rgba(11,45,70,.75);
+    transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+  }
+  .cur-tile:hover,.cur-tile:focus-visible{transform:translateY(-2px);border-color:#b8e7da;box-shadow:0 22px 40px -28px rgba(11,45,70,.7);outline:none}
+  .cur-tile:focus-visible{box-shadow:0 0 0 3px rgba(46,196,182,.25)}
+  .cur-tile-tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#0b7f6c}
+  .cur-tile-title{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-.015em}
+  .cur-tile-key{font-size:12px;color:var(--muted);line-height:1.65}
+  .cur-tile-key b{color:var(--ink-soft);font-weight:700}
+  @media (max-width:820px){.cur-tiles{grid-template-columns:1fr}}
+
   .sub-card{
     position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,3vw,42px);align-items:center;
     margin-top:20px;padding:clamp(22px,2.8vw,34px);border-radius:22px;
@@ -1243,6 +1265,7 @@
         <a href="#solutions">솔루션</a>
         <a href="#coverage">커버리지</a>
         <a href="#pop">POP·자료</a>
+        <a href="#curation">급여·약가</a>
         <a href="#news">제약·의료 뉴스</a>
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#contact">제휴 문의하기</a>
@@ -2202,11 +2225,71 @@
     </div>
   </section>
 
+  <!-- ================= 급여·약가 큐레이션 ================= -->
+  <section class="section curation" id="curation" aria-label="급여·약가 큐레이션">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="num">07</span> 급여·약가 큐레이션</span>
+        <h2 class="section-title">급여 신설·약가 변동·산정특례,<br>처방과 청구가 실제로 달라지는 것만 모았습니다</h2>
+        <p class="section-lead">
+          보건복지부 고시와 심평원 공지 가운데 처방·청구 기준이 바뀌는 항목만 골라
+          시행일·적용 대상·본인부담·신고 절차까지 한자리에 정리했습니다. 특정 제품의 판촉이 아니라
+          고시·공고 원문을 바탕으로 한 안내이며, 항목을 누르면 세부 기준이 펼쳐집니다.
+        </p>
+      </div>
+
+      <div class="cur-tiles reveal">
+        <a class="cur-tile" href="#cur-empagliflozin" data-cur-jump="cur-empagliflozin">
+          <span class="cur-tile-tag">약제 · 2026. 8. 1. 시행</span>
+          <span class="cur-tile-title">Empagliflozin 만성 신장질환 급여기준 확대</span>
+          <span class="cur-tile-key">eGFR 20~75 → <b>20~90</b> ml/min/1.73m² · 20~45 단백뇨 기준 없이 인정</span>
+        </a>
+        <a class="cur-tile" href="#cur-copay" data-cur-jump="cur-copay">
+          <span class="cur-tile-tag">산정특례 · 2026. 12. 1. 시행</span>
+          <span class="cur-tile-title">희귀·중증난치·중증치매 본인부담률 인하</span>
+          <span class="cur-tile-key">10% → <b>7%</b> · 일반청구는 진료일, DRG는 입원개시일 기준</span>
+        </a>
+        <a class="cur-tile" href="#cur-specimen" data-cur-jump="cur-specimen">
+          <span class="cur-tile-tag">신고·청구 · 마감 12. 18.(금)</span>
+          <span class="cur-tile-title">검체검사 위·수탁기관 계약 현황 신고</span>
+          <span class="cur-tile-key">포털 입력 절차·재위탁 유의사항 · 불일치 시 <b>심사불능</b></span>
+        </a>
+      </div>
+
+      <div class="board reveal" id="curationBoard">
+        <div class="board-bar">
+          <div class="board-tabs" id="curationTabs" role="group" aria-label="큐레이션 분류"></div>
+          <div class="board-search">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.6"/><path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="curationSearch" type="search" inputmode="search" placeholder="제목·키워드 검색 (예: eGFR, 산정특례)" aria-label="큐레이션 검색" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="board-meta">
+          <span id="curationCount" aria-live="polite">전체 6건</span>
+          <span>최근 확인 <b>2026. 12. 11.</b></span>
+        </div>
+
+        <div class="notice-list" id="curationList"></div>
+
+        <div class="board-empty" id="curationEmpty" hidden>
+          <b>조건에 맞는 항목이 없습니다.</b>
+          <span>검색어를 바꾸거나 ‘전체’를 선택해 보세요.</span>
+        </div>
+
+        <div class="board-foot">
+          <span>고시·공고 원문과 세부 기준은 발령 기관의 원문으로 확인해 주세요. 원내 적용이 애매한 항목은 상담 시 함께 정리해 드립니다.</span>
+          <a href="#news">약가·품목 동향은 제약·의료 뉴스에서 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 제약·의료 뉴스 ================= -->
   <section class="section news" id="news" aria-label="제약·의료 뉴스">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="num">07</span> 제약·의료 뉴스</span>
+        <span class="eyebrow"><span class="num">08</span> 제약·의료 뉴스</span>
         <h2 class="section-title">개원가에 영향 주는 제약·의료 소식과 제도 변경,<br>출처와 함께 정리했습니다</h2>
         <p class="section-lead">
           2026년 11~12월 기사와 공공 고시·제도 안내 가운데 원장님과 개원가가 판단에 참고할 만한 급여·수가·약가·비대면진료·운영 소식을 골라 요약했습니다.
@@ -2237,7 +2320,7 @@
 
         <div class="board-foot">
           <span>각 항목의 요약은 기사 원문을 바탕으로 수메디팜이 정리한 것입니다. 최종 기준·일정은 발표 기관의 고시·공고와 원문을 확인해 주세요.</span>
-          <a href="https://www.yakup.com/news/main.html" target="_blank" rel="noopener noreferrer">약업신문 최신 기사 →</a>
+          <span><a href="#curation">급여 신설·약가 변동은 급여·약가 큐레이션에서 모아 보기 →</a> · <a href="https://www.yakup.com/news/main.html" target="_blank" rel="noopener noreferrer">약업신문 최신 기사 →</a></span>
         </div>
       </div>
     </div>
@@ -2247,7 +2330,7 @@
   <section class="section process" id="process">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="num">08</span> 파트너십 프로세스</span>
+        <span class="eyebrow"><span class="num">09</span> 파트너십 프로세스</span>
         <h2 class="section-title">네 단계로,<br>현장에 안착시킵니다</h2>
         <p class="section-lead">
           처음 상담에서 정산까지 각 단계의 담당과 기준을 미리 정해 두고 진행합니다.
@@ -2289,7 +2372,7 @@
   <section class="section faq" id="faq">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow"><span class="num">09</span> 자주 묻는 질문</span>
+        <span class="eyebrow"><span class="num">10</span> 자주 묻는 질문</span>
         <h2 class="section-title">원장님과 제약사가<br>가장 많이 묻는 것들</h2>
         <p class="section-lead">상담 전에 확인하시는 내용을 먼저 정리했습니다. 아래에 없는 내용은 제휴 문의로 남겨 주세요.</p>
       </div>
@@ -2364,7 +2447,7 @@
   <section class="section contact" id="contact">
     <div class="wrap">
       <div class="reveal" style="margin-bottom:clamp(34px,4vw,52px)">
-        <span class="eyebrow"><span class="num">10</span> 제휴 문의</span>
+        <span class="eyebrow"><span class="num">11</span> 제휴 문의</span>
         <h2 class="section-title">함께할 품목이 있다면,<br>편하게 알려주세요</h2>
       </div>
 
@@ -3891,6 +3974,295 @@
         var open = item.classList.toggle('is-open');
         head.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
+
+      buildTabs();
+      render();
+    })();
+
+    // ============ 급여·약가 큐레이션 게시판 ============
+    //  급여 신설·확대, 선별급여 전환, 산정특례, 신고·청구 절차처럼 처방·청구 기준이 바뀌는 항목만 모아 둡니다.
+    //  새 항목은 아래 CURATION 배열에 하나 더 넣으면 탭·검색·아코디언에 바로 반영됩니다.
+    //  cats  : CURATION_CATEGORIES 중 복수 지정 가능 (첫 번째 값이 목록 배지로 표시)
+    //  id    : 상단 요약 카드에서 바로 열 때 쓰는 식별자
+    var CURATION_CATEGORIES = ['전체', '약제·급여기준', '검사·선별급여', '산정특례', '신고·청구', '약가·변동'];
+    var CURATION = [
+      {
+        id: 'cur-empagliflozin',
+        pin: true,
+        cats: ['약제·급여기준'],
+        title: '[2026. 8. 1. 시행] Empagliflozin 경구제 만성 신장질환 급여기준 확대 — eGFR 20~90',
+        issuer: '보건복지부 고시 제2026-159호 · 2026. 8. 1. 시행',
+        date: '2026-12-11',
+        badge: { text: '2026. 8. 1. 시행', tone: 'neutral' },
+        summary: '만성 신장질환 환자에서 Empagliflozin 경구제(자디앙정 등, 성분명 기준)의 급여 인정 범위가 eGFR 20~90 ml/min/1.73m²로 넓어졌습니다. ACE 억제제 또는 ARB를 최대 용량으로 4주 이상 안정적으로 투여한 환자가 대상입니다.',
+        rows: [
+          ['적용 약제', 'Empagliflozin 경구제(예: 자디앙정 등) — 성분명 기준 · 보건복지부 고시 제2026-159호'],
+          ['변경 전', 'eGFR 20~75 ml/min/1.73m² + 요시험지 양성 또는 uACR 200mg/g 이상'],
+          ['변경 후', '<b>eGFR 20~90 ml/min/1.73m²</b>로 확대. 세부 기준은 두 구간으로 나뉩니다.'],
+          ['20~45 구간', '<b>단백뇨 기준 없이 인정</b>'],
+          ['45~90 구간', '<b>uACR 200mg/g 이상 또는 uPCR 300mg/g 이상</b>일 때 인정'],
+          ['투여 조건', 'ACE 억제제 또는 ARB를 <b>최대 용량으로 4주 이상</b> 안정적으로 투여'],
+          ['함께 확인', '다른 신장병 표준치료와 병용 투여가 전제됩니다. 처방 전 고시 별지의 세부 인정기준을 확인해 주세요.'],
+          ['근거', '보건복지부 고시 제2026-159호 (2026. 8. 1. 시행)']
+        ],
+        alert: 'eGFR 75~90 구간은 단백뇨 기준을 함께 충족해야 인정됩니다. 청구 전 검사 결과(uACR·uPCR)와 투여 조건(ACEi/ARB 최대 용량 4주 이상)을 확인해 주세요.',
+        link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100',
+        linkLabel: '심평원 약제 급여기준 공지'
+      },
+      {
+        id: 'cur-holter',
+        cats: ['검사·선별급여'],
+        title: '[2026. 8. 1. 시행] 48시간 초과 홀터기록 검사 — 급여 → 선별급여(본인부담 80%)',
+        issuer: '보건복지부 고시 · 2026. 8. 1. 시행',
+        date: '2026-12-11',
+        badge: { text: '2026. 8. 1. 시행', tone: 'neutral' },
+        summary: '48시간을 초과하는 홀터기록 검사(수가코드 E6556·E6557)가 급여에서 선별급여로 전환되어 본인부담률 80%가 적용됩니다. 선천성 심장질환 수술 이후 부정맥이 의심되는 경우가 적응증으로 새로 추가되었습니다.',
+        rows: [
+          ['대상 검사', '나725다(2) 심전도 검사 — 심전도 감시·홀터기록 중 48시간 초과 7일 이내, 7일 초과 14일 이내 (수가코드 <b>E6556·E6557</b>)'],
+          ['본인부담', '급여 → <b>선별급여(본인부담률 80%)</b>'],
+          ['적응증', '① 부정맥 증상·심전도 소견 ② 반복되는 실신의 원인 규명 ③ 부정맥 시술·약물치료 후 재발 확인 ④ 뇌졸중 이후 심방세동 진단'],
+          ['신설 적응증', '⑤ <b>선천성 심장질환 수술 이후 부정맥 의심 증상</b> — 산정특례 선천성 심장질환 상병·수술 기준 적용'],
+          ['환자 안내', '선별급여로 바뀌면 본인부담률이 80%가 되므로, 검사 시행 전 본인부담 안내를 함께 준비해 주세요.'],
+          ['근거', '보건복지부 고시 (2026. 8. 1. 시행) · 심평원 급여기준 안내']
+        ],
+        link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100',
+        linkLabel: '심평원 급여기준 공지'
+      },
+      {
+        id: 'cur-infliximab',
+        cats: ['검사·선별급여'],
+        title: '[2026. 8. 1. 시행] 항-Infliximab 항체[정밀면역검사](정량) — 급여 → 선별급여(50%·80%)',
+        issuer: '보건복지부 고시 · 2026. 8. 1. 시행',
+        date: '2026-12-11',
+        badge: { text: '2026. 8. 1. 시행', tone: 'neutral' },
+        summary: '항-Infliximab 항체[정밀면역검사](정량)가 급여에서 선별급여로 전환되었습니다. 염증성 장질환(크론병·궤양성 대장염) 환자는 본인부담률 50%, 그 외 환자는 80%가 적용됩니다.',
+        rows: [
+          ['대상 검사', '항-Infliximab 항체[정밀면역검사](정량)'],
+          ['본인부담', '급여 → 선별급여. <b>염증성 장질환(크론병·궤양성 대장염) 50%</b> / <b>그 외 환자 80%</b>'],
+          ['적용 시점', '<b>2026. 8. 1. 시행</b>'],
+          ['청구 확인', '환자별 상병에 따라 본인부담률이 달라지므로, 청구 전 상병 기재와 본인부담률을 함께 확인해 주세요.'],
+          ['근거', '보건복지부 고시 (2026. 8. 1. 시행) · 심평원 급여기준 안내']
+        ],
+        link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100',
+        linkLabel: '심평원 급여기준 공지'
+      },
+      {
+        id: 'cur-copay',
+        pin: true,
+        cats: ['산정특례'],
+        title: '[2026. 12. 1. 시행] 희귀질환·중증난치질환·중증치매 산정특례 본인부담률 10% → 7%',
+        issuer: '보건복지부 고시 제2026-243호 · 2026. 12. 1. 진료분부터',
+        date: '2026-12-11',
+        badge: { text: '12. 1. 시행', tone: 'soon' },
+        summary: '2026년 12월 1일 진료분부터 희귀질환·중증난치질환(중증치매 포함) 산정특례 등록 환자의 본인부담률이 10%에서 7%로 내려갑니다. 기존 등록자는 재등록 없이 자동 적용되며, 청구는 진료일 기준으로 나누어야 합니다.',
+        rows: [
+          ['적용 대상', '희귀질환·중증난치질환(중증치매 포함) 산정특례 등록 환자'],
+          ['본인부담률', '10% → <b>7%</b>. 암 25%·중증화상 10%·결핵(잠복결핵 포함) 면제는 이번 변경 대상이 아닙니다.'],
+          ['일반청구', '<b>진료일 기준</b>. 12. 1. 이전 진료분은 10%, 이후 진료분은 7%. 입원처럼 기간이 걸치면 요양급여비용명세서를 전후로 나누어 <b>분리청구</b>합니다. (예: 11. 28.~11. 30. 진료분 10% / 12. 1.~12. 4. 진료분 7%)'],
+          ['DRG·신포괄', '7개 질병군(DRG)·신포괄수가는 <b>입원개시일 기준</b> 일괄 적용. 12. 1. 이전 입원 명세서는 퇴원일과 관계없이 10%입니다. (예: 11. 28.~12. 4. 입원 → 전 기간 10%)'],
+          ['재등록', '불필요. 기존 등록 환자는 12. 1. 진료분부터 감면 신청 없이 적용됩니다. 등록내역은 공단 홈페이지 → 민원서비스 → 서비스 찾기 → 산정특례등록내역조회에서 확인할 수 있습니다.'],
+          ['원내 점검', '12월 첫 청구 전에 청구 프로그램의 산정특례 본인부담률(10%→7%) 반영 여부와 분리청구 설정을 확인해 주세요.'],
+          ['근거', '보건복지부 고시 제2026-243호 (2026. 12. 1. 시행)']
+        ],
+        alert: '경계일에 걸친 입원은 분리청구 대상입니다. 11월 30일 이전 진료분과 12월 1일 이후 진료분을 한 명세서에 합쳐 청구하면 본인부담률이 잘못 적용됩니다.',
+        link: 'https://www.hira.or.kr',
+        linkLabel: '심평원 산정특례 안내'
+      },
+      {
+        id: 'cur-specimen',
+        pin: true,
+        cats: ['신고·청구'],
+        title: '[마감 12. 18.(금)] 검체검사 위·수탁기관 계약 현황 신고 — 포털 입력 절차·유의사항',
+        issuer: '보건복지부 공고 제2026-870호 · 보건의료자원통합신고포털(hurb.or.kr)',
+        date: '2026-12-11',
+        badge: { text: '마감 12. 18.(금)', tone: 'urgent' },
+        summary: '검체검사를 위탁하는 의원은 위·수탁기관 계약 현황을 보건의료자원통합신고포털에 신고해야 합니다. 집중 신고기간은 2026년 11월 23일부터 12월 18일까지이며, 신고 정보가 청구 내용과 다르면 심사불능 처리됩니다.',
+        rows: [
+          ['신고 주체', '<b>위탁기관(의원)</b>이 신고합니다. 수탁기관·재수탁기관 정보를 포함한 계약 현황 전체를 위탁기관이 입력하며, 수탁기관은 직접 신고하지 않습니다.'],
+          ['기간', '집중 신고 <b>2026. 11. 23.(월) ~ 12. 18.(금)</b>, 이후 상시 신고 가능. 2027년 1월 청구를 위해 <b>12. 31. 이전 완료 권장</b> — 12월 31일은 공식 마감일이 아니라 신고 완료를 권장하는 시점입니다.'],
+          ['접속 경로', '요양기관업무포털 → <b>보건의료자원통합신고포털(www.hurb.or.kr)</b> → 공인인증서 로그인 → <b>현황신고·변경 &gt; 특수운영기관 신고 &gt; 검체검사 위·수탁기관 계약 현황 신고</b>'],
+          ['방법 ① 행추가', '[신규신고] → [행추가] → 수탁기관 요양기호·계약일자·재위탁 여부(N) 입력 → [임시저장] → [최종제출](신고담당자·전화번호 입력)'],
+          ['방법 ② 엑셀', '[엑셀서식저장] → 1·2행 제목은 두고 3~5행 예시는 삭제 후 작성(공백·빈 행 없이, 시트 1개) → [엑셀업로드] → [임시저장] → [최종제출]'],
+          ['계약일자', '적용종료일이 정해지지 않았으면 <b>9999-12-31</b>로 입력합니다. 요양기호가 폐업·종료되면 계약 적용종료일은 요양기호 종료일로 자동 적용됩니다.'],
+          ['재위탁', '재위탁 시 수탁기관이 위탁기관에 <b>사전 통보</b>해야 하며 <b>재재위탁은 금지</b>됩니다. 수탁·재수탁기관은 복수로 등록할 수 있고, 위탁기관과 수탁기관의 계약 범위 안에서 신고합니다.'],
+          ['제출 제한', '진단검사·병리·핵의학 분야 <b>인증 보유 기관만 [최종제출]</b>할 수 있습니다. 미인증 기관은 임시저장까지만 가능합니다.'],
+          ['계약서 첨부', '필수가 아닙니다. 신고 후 [수정]으로 파일을 추가하거나, 사업 부서 요청 시 제출하면 됩니다.'],
+          ['심사', '신고된 계약정보는 심평원 심사시스템에 자동 반영됩니다. 청구정보와 불일치하면 <b>심사불능</b> 처리되므로 계약 현황을 정확히 신고해야 합니다.'],
+          ['관련 소식', '2027년 1월부터 위탁관리료(A)·수탁검사료(B) 분리청구와 PAIR·JS005 기재가 적용됩니다. <a href="#news">뉴스 게시판</a>의 「[12. 18. 마감] 검체검사 위·수탁 계약현황 신고」에서 청구 방법을 함께 확인하세요.']
+        ],
+        alert: '거래 중인 수탁기관이 여러 곳이면 전수로 확인해야 합니다. 임시저장만 한 건은 신고로 인정되지 않으니 [최종제출]까지 눌렀는지 확인해 주세요.',
+        link: 'https://www.hurb.or.kr',
+        linkLabel: '보건의료자원통합신고포털'
+      },
+      {
+        id: 'cur-price',
+        cats: ['약가·변동'],
+        title: '12월 약가·급여 심의 동향 — 자진 인하와 약평위 결과',
+        issuer: '약제급여목록 및 급여상한금액표 · 2026년 제12차 약제급여평가위원회 보도 정리',
+        date: '2026-12-11',
+        badge: { text: '동향', tone: 'neutral' },
+        summary: '12월 들어 약가 자진 인하와 약제급여평가위원회 결과가 이어졌습니다. 품목별 최종 금액과 급여 여부는 고시된 급여상한금액표와 심평원 공고로 확인해야 합니다.',
+        rows: [
+          ['자진 인하', '종근당 브리베타(브리바라세탐) 자진 약가 5% 인하 — 12. 2. 보도'],
+          ['약평위', '2026년 제12차 약제급여평가위원회: 스카이리치·유로렉스 급여 평가 통과, 은행엽엑스·실리마린 급여 축소 전망 — 12. 3. 보도'],
+          ['확인 방법', '최종 약가는 <b>약제급여목록 및 급여상한금액표</b> 고시본으로 확인합니다. 보도 단계의 전망은 확정이 아닙니다.'],
+          ['더 보기', '<a href="#news">제약·의료 뉴스 게시판</a>의 ‘약가·제품’ 탭에 품목별 요약이 있습니다.']
+        ],
+        link: 'https://www.hira.or.kr',
+        linkLabel: '심평원 약제급여목록·상한금액표'
+      }
+    ];
+
+    (function () {
+      var listEl = document.getElementById('curationList');
+      var tabsEl = document.getElementById('curationTabs');
+      var searchEl = document.getElementById('curationSearch');
+      var countEl = document.getElementById('curationCount');
+      var emptyEl = document.getElementById('curationEmpty');
+      if (!listEl || !tabsEl) return;
+
+      var activeCat = '전체';
+      var keyword = '';
+
+      function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+      function fmtDate(iso) {
+        var p = String(iso || '').split('-');
+        return p.length === 3 ? p[0] + '. ' + p[1] + '. ' + p[2] + '.' : String(iso || '');
+      }
+      function inCat(item, cat) {
+        return cat === '전체' || (item.cats || []).indexOf(cat) !== -1;
+      }
+      function haystack(item) {
+        var parts = [item.title, item.issuer, item.summary, fmtDate(item.date)];
+        (item.rows || []).forEach(function (row) { parts.push(row[0] + ' ' + row[1]); });
+        (item.cats || []).forEach(function (cat) { parts.push(cat); });
+        return parts.join(' ').replace(/<[^>]*>/g, ' ').toLowerCase();
+      }
+      function sorted() {
+        return CURATION.slice().sort(function (a, b) {
+          if (!!b.pin !== !!a.pin) return b.pin ? 1 : -1;
+          return String(b.date).localeCompare(String(a.date));
+        });
+      }
+      function buildTabs() {
+        var html = '';
+        CURATION_CATEGORIES.forEach(function (cat) {
+          var n = CURATION.filter(function (item) { return inCat(item, cat); }).length;
+          html += '<button type="button" class="tab" data-cat="' + esc(cat) + '" aria-pressed="false">' +
+            esc(cat) + ' <span class="tab-count">' + n + '</span></button>';
+        });
+        tabsEl.innerHTML = html;
+        syncTabs();
+      }
+      function syncTabs() {
+        Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function (btn) {
+          var on = btn.getAttribute('data-cat') === activeCat;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      function itemHTML(item) {
+        var rows = (item.rows || []).map(function (row) {
+          return '<div class="nrow"><dt>' + esc(row[0]) + '</dt><dd>' + row[1] + '</dd></div>';
+        }).join('');
+        var alert = item.alert
+          ? '<p class="notice-alert"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.6 18 17H2L10 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.6h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>' + item.alert + '</span></p>'
+          : '';
+        var link = item.link
+          ? '<a class="nlink" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">' + esc(item.linkLabel || '원문 보기') +
+            ' <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5h6.5V10M12.2 3.8 4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+          : '';
+        var tone = item.badge && item.badge.tone ? ' is-' + item.badge.tone : '';
+        return '<article class="notice" id="' + esc(item.id || '') + '" data-cat="' + esc((item.cats || []).join('|')) + '">' +
+            '<button type="button" class="notice-head" aria-expanded="false">' +
+              '<span class="notice-cat">' + esc((item.cats || [])[0] || '큐레이션') + '</span>' +
+              '<span class="notice-main">' +
+                '<span class="notice-title">' + (item.pin ? '<span class="notice-pin">핵심</span>' : '') + esc(item.title) + '</span>' +
+                '<span class="notice-issuer">' + esc(item.issuer) + '</span>' +
+              '</span>' +
+              (item.badge ? '<span class="notice-due' + tone + '">' + esc(item.badge.text) + '</span>' : '<span></span>') +
+              '<span class="notice-date">' + esc(fmtDate(item.date)) + '</span>' +
+              '<span class="notice-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="m4 6.5 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+            '</button>' +
+            '<div class="notice-body">' +
+              '<p class="notice-summary">' + esc(item.summary) + '</p>' +
+              '<dl class="nrows">' + rows + '</dl>' +
+              alert +
+              '<div class="notice-actions">' + link +
+                '<span class="nask">원문·세부기준 확인이 필요하시면 제휴 문의로 요청해 주세요.</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+      function render() {
+        var q = keyword.trim().toLowerCase();
+        var shown = sorted().filter(function (item) {
+          if (!inCat(item, activeCat)) return false;
+          return !q || haystack(item).indexOf(q) !== -1;
+        });
+        listEl.innerHTML = shown.map(itemHTML).join('');
+        if (emptyEl) emptyEl.hidden = shown.length > 0;
+        if (countEl) {
+          countEl.innerHTML = '<b>' + esc(activeCat) + '</b> ' + shown.length + '건' +
+            (q ? ' · 검색어 ‘' + esc(keyword.trim()) + '’' : '');
+        }
+        syncTabs();
+        openFromHash();
+      }
+      function openOne(id) {
+        var el = document.getElementById(id);
+        if (!el) return false;
+        el.classList.add('is-open');
+        var head = el.querySelector('.notice-head');
+        if (head) head.setAttribute('aria-expanded', 'true');
+        return true;
+      }
+      function openFromHash() {
+        var id = (location.hash || '').replace('#', '');
+        if (id.indexOf('cur-') !== 0) return;
+        openOne(id);
+      }
+
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.tab') : null;
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat') || '전체';
+        render();
+      });
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          keyword = searchEl.value || '';
+          render();
+        });
+      }
+      listEl.addEventListener('click', function (e) {
+        var head = e.target.closest ? e.target.closest('.notice-head') : null;
+        if (!head) return;
+        var item = head.parentNode;
+        var open = item.classList.toggle('is-open');
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function (e) {
+        var jump = e.target && e.target.closest ? e.target.closest('[data-cur-jump]') : null;
+        if (!jump) return;
+        var id = jump.getAttribute('data-cur-jump');
+        e.preventDefault();
+        activeCat = '전체';
+        keyword = '';
+        if (searchEl) searchEl.value = '';
+        render();
+        openOne(id);
+        var el = document.getElementById(id);
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+      });
+
+      window.addEventListener('hashchange', openFromHash);
 
       buildTabs();
       render();
