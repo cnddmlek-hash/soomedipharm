@@ -1000,6 +1000,27 @@
   .edu-file:hover,.edu-file:focus-visible{background:#eaf5fc;border-color:#bcd8ea;color:#12435f}
   .edu-file.is-src{background:#f2fcf9;border-color:#cdeee4;color:#0b7f6c}
   .edu-file.is-src:hover{background:#e2f8f1;border-color:#a9e6d6;color:#08695f}
+  .edu-full{margin-top:14px;border:1px solid #d6e2ec;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+  .edu-full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:15px 17px;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .edu-full>summary::-webkit-details-marker{display:none}
+  .edu-full>summary .edu-full-kicker{flex:none;font-size:10.6px;font-weight:700;letter-spacing:.1em;color:#0b7f6c;background:#f2fcf9;border:1px solid #cdeee4;padding:3px 8px;border-radius:999px}
+  .edu-full>summary .edu-full-meta{font-size:11.4px;font-weight:600;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .edu-full>summary .edu-chev{flex:none;color:#8fa4b8;transition:transform .25s}
+  .edu-full[open]>summary .edu-chev{transform:rotate(180deg)}
+  .edu-full>summary:hover{background:#f8fbfe}
+  .edu-full-body{padding:0 17px 17px;border-top:1px solid #eef3f8}
+  .edu-full-body>p{margin-top:12px;font-size:12.2px;line-height:1.7;color:var(--ink-soft)}
+  .edu-tablewrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2ebf2;border-radius:12px}
+  .edu-table{width:100%;min-width:860px;border-collapse:collapse;font-size:12px;line-height:1.6}
+  .edu-table th,.edu-table td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #eef3f8}
+  .edu-table thead th{background:#f4fafd;color:#2b5f80;font-size:11.4px;font-weight:700;white-space:nowrap;border-bottom:1px solid #dbe9f3}
+  .edu-table tbody tr:last-child td{border-bottom:0}
+  .edu-table td b{color:var(--ink);font-weight:700}
+  .edu-table td.edu-group{background:#fbfdfe;font-weight:700;color:#0b7f6c;white-space:nowrap;font-size:11.4px;border-right:1px solid #eef3f8}
+  .edu-table td.edu-name{font-weight:700;color:var(--ink);white-space:nowrap}
+  .edu-table .is-none{color:var(--muted)}
+  .edu-legend{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11.4px;line-height:1.65;color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* ---------- POP gallery ---------- */
   .pop-gallery{background:#fff}
@@ -1841,6 +1862,159 @@
 
           </div>
         </div>
+
+        <details class="edu-full" id="edu-full">
+          <summary>
+            <span class="edu-full-kicker">원내 보관 · 운영 · 권고</span>
+            <span>2026 병·읜원 전체 법정의무교육 요약표</span>
+            <span class="edu-full-meta">11개 과정 · 대상·주기·과태료</span>
+            <svg class="edu-chev" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6.5 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="edu-full-body">
+            <p>신고의무자 교육 3종과 별도로, 의원급에서 매년 챙겨야 하는 법정의무교육을 한 표로 정리했습니다. 상단의 신고의무자 교육 카드와 함께 확인하시면 원내 교육 일정을 한 번에 짤 수 있습니다.</p>
+            <div class="edu-tablewrap">
+              <table class="edu-table">
+                <caption class="sr-only">2026년 병·의원 법정의무교육 요약표</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">교육</th>
+                    <th scope="col">근거 법령</th>
+                    <th scope="col">대상</th>
+                    <th scope="col">주기·횟수</th>
+                    <th scope="col">방법</th>
+                    <th scope="col">보관·제출</th>
+                    <th scope="col">미실시 과태료</th>
+                    <th scope="col">추가 위험</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="edu-group" rowspan="4">원내<br>필수</td>
+                    <td class="edu-name">직장 내 성희롱 예방교육</td>
+                    <td>남녀고용평등법</td>
+                    <td>전 직원</td>
+                    <td>연 1회, 1시간 이상</td>
+                    <td>10인 미만: 교육자료·홍보물<br>10인 이상: 온라인·집합</td>
+                    <td>교육일지 원내 보관</td>
+                    <td><b>500만원 이하</b></td>
+                    <td>예방자료 미게시 500만원 이하 · 3년 보존 의무 미이행 300만원 이하</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">장애인 인식개선 교육</td>
+                    <td>장애인고용촉진법</td>
+                    <td>전 직원</td>
+                    <td>연 1회, 1시간 이상</td>
+                    <td>50인 미만: 교육자료·홍보물<br>50인 이상: 온라인·집합</td>
+                    <td>교육일지 원내 보관</td>
+                    <td><b>300만원 이하</b></td>
+                    <td>교육 미실시 또는 3년 보존 의무 미이행 300만원 이하</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">개인정보 보호교육</td>
+                    <td>개인정보보호법</td>
+                    <td>개인정보 취급자</td>
+                    <td>연 1회 ~ 2회 <span class="is-none">(권고)</span></td>
+                    <td>온라인·집합</td>
+                    <td>교육일지 원내 보관</td>
+                    <td class="is-none">없음</td>
+                    <td>개인정보 유출 등 사고·사건 발생 시 <b>최대 5억원 이하 과징금</b></td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">의료기관 결핵예방 교육</td>
+                    <td>결핵예방법</td>
+                    <td>전 직원</td>
+                    <td>연 1회 <span class="is-none">(보건소 교육 실시 요청 시)</span></td>
+                    <td>온라인·집합</td>
+                    <td>교육일지 원내 보관<br><span class="is-none">(관할 보건소 상이)</span></td>
+                    <td class="is-none">없음</td>
+                    <td class="is-none">없음</td>
+                  </tr>
+
+                  <tr>
+                    <td class="edu-group" rowspan="5">운영<br>관련</td>
+                    <td class="edu-name">국가 예방접종 위탁의료기관 교육</td>
+                    <td>감염병예방법</td>
+                    <td>예방접종 시행의사</td>
+                    <td>계약 체결 시, 체결 후 매 2년마다</td>
+                    <td>온라인</td>
+                    <td>이수증 보관<br><span class="is-none">(보건소 요청 시 제출)</span></td>
+                    <td class="is-none">없음</td>
+                    <td>미이수 시 <b>청구·차기 계약 불가</b></td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">의료폐기물 배출자 교육</td>
+                    <td>폐기물관리법</td>
+                    <td>지정폐기물 배출 사업자·처리 담당자</td>
+                    <td>최초교육 개설 후 1년 이내<br>보수교육 3년마다</td>
+                    <td>온라인</td>
+                    <td>교육일지 원내 보관<br><span class="is-none">(관할 보건소 상이)</span></td>
+                    <td><b>100만원 이하</b></td>
+                    <td class="is-none">없음</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">진단용 방사선 안전관리 책임자 교육</td>
+                    <td>진단용 방사선 발생장치 안전관리 규칙</td>
+                    <td>진단용 방사선 안전관리 책임자</td>
+                    <td>선임일부터 1년 이내<br>보수교육 3년마다</td>
+                    <td>온라인</td>
+                    <td>이수증 보관<br><span class="is-none">(보건소 요청 시 제출)</span></td>
+                    <td><b>100만원 이하</b></td>
+                    <td class="is-none">없음</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">마약류 취급자 교육</td>
+                    <td>마약류 관리에 관한 법률</td>
+                    <td>마약류를 취급·처방하는 담당 의사</td>
+                    <td>허가·지정 후 1년 이내<br><span class="is-none">(1회 2시간)</span></td>
+                    <td>온라인<br><span class="is-none">(관할 보건소 상이)</span></td>
+                    <td>이수증 보관<br><span class="is-none">(관할 보건소 상이)</span></td>
+                    <td><b>1년 범위 업무정지</b></td>
+                    <td class="is-none">없음</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">퇴직연금 교육</td>
+                    <td>근로자퇴직급여보장법</td>
+                    <td>퇴직연금 가입자<br><span class="is-none">(개인형 퇴직연금제도 미설정 시 제외)</span></td>
+                    <td>연 1회, 1시간 이상</td>
+                    <td>퇴직연금 가입 운용사 자료 요청</td>
+                    <td>교육일지 원내 보관</td>
+                    <td><b>1,000만원 이하</b></td>
+                    <td class="is-none">없음</td>
+                  </tr>
+
+                  <tr>
+                    <td class="edu-group" rowspan="2">권고<br>교육</td>
+                    <td class="edu-name">직장 내 괴롭힘 예방교육</td>
+                    <td>근로기준법</td>
+                    <td>전 직원</td>
+                    <td>연 1회, 1시간 이상</td>
+                    <td>10인 미만: 자체 매뉴얼 보유<br>10인 이상: 온라인·집합</td>
+                    <td class="is-none">없음</td>
+                    <td class="is-none">없음</td>
+                    <td>가해자 조사·피해자 보호조치 미이행 500만원 이하<br>괴롭힘 사고 발생 시 최대 1,000만원 이하</td>
+                  </tr>
+                  <tr>
+                    <td class="edu-name">감정노동자 보호 교육</td>
+                    <td>산업안전보건법</td>
+                    <td>고객응대 직접 종사 근로자·해당 부서 관리자</td>
+                    <td class="is-none">매뉴얼·문구·음성 안내로 대체</td>
+                    <td>자체 매뉴얼 보유</td>
+                    <td class="is-none">없음</td>
+                    <td class="is-none">없음</td>
+                    <td>피해자 요청에 따른 일시적 업무 중지·치료·상담 지원을 거절하면 1년 이하 징역 또는 1,000만원 벌금</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="edu-legend">
+              <span>· 표는 2026년 기준 법령·고시를 정리한 것으로, 개정 시 달라질 수 있습니다.</span>
+              <span>· 원내 보관이 원칙이나 결핵예방·의료폐기물·마약류 등 운영 종목은 관할 보건소 지침에 따라 제출을 요청받을 수 있습니다.</span>
+              <span>· 신고의무자 교육 3종(아동학대·장애인학대·긴급복지)은 위 카드를 참고해 주세요.</span>
+            </div>
+          </div>
+        </details>
+
         <p class="edu-note" style="background:#f6fbfd;border-color:#d8e7f2;color:var(--ink-soft)">
           <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v4.4M10 13.6h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span>파일은 각 보건소 홈페이지 첨부파일을 그대로 받아 이름만 정리한 것입니다. 교육 이수 결과는 기관별로 제출해야 하며, 제출 기한·서류가 바뀐 경우 원문 공고가 우선합니다.</span>
@@ -2033,9 +2207,9 @@
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow"><span class="num">07</span> 제약·의료 뉴스</span>
-        <h2 class="section-title">개원가에 영향 주는 제약·의료 소식,<br>출처와 함께 정리했습니다</h2>
+        <h2 class="section-title">개원가에 영향 주는 제약·의료 소식과 제도 변경,<br>출처와 함께 정리했습니다</h2>
         <p class="section-lead">
-          2026년 12월 최신 기사 가운데 원장님과 개원가가 판단에 참고할 만한 급여·약가·비대면진료·수급 소식을 골라 요약했습니다.
+          2026년 11~12월 기사와 공공 고시·제도 안내 가운데 원장님과 개원가가 판단에 참고할 만한 급여·수가·약가·비대면진료·운영 소식을 골라 요약했습니다.
           항목을 누르면 핵심 수치와 원문 링크가 펼쳐집니다.
         </p>
       </div>
@@ -2050,7 +2224,7 @@
         </div>
 
         <div class="board-meta">
-          <span id="newsCount" aria-live="polite">전체 6건</span>
+          <span id="newsCount" aria-live="polite">전체 11건</span>
           <span>최근 확인 <b>2026. 12. 11.</b></span>
         </div>
 
@@ -3391,7 +3565,7 @@
     //  badge : { text: 표시문구, tone: 'urgent' | 'soon' | 'neutral' }
     //  rows  : [[라벨, 내용], ...] ※ 내용에 <b>강조</b>, <br> 사용 가능
     //  link  : 기사 원문, linkLabel: 링크명
-    var NEWS_CATEGORIES = ['전체', '급여·수가', '약가·제품', '비대면진료', '유통·현장'];
+    var NEWS_CATEGORIES = ['전체', '급여·수가', '약가·제품', '비대면진료', '유통·현장', '개원·운영'];
     var NEWS = [
       {
         cats: ['급여·수가', '약가·제품'],
@@ -3503,6 +3677,98 @@
         alert: '호흡기·소아 처방 전 거래 도매상의 재고와 대체 품목 공급 가능 여부를 확인해 두시면 좋습니다.',
         link: 'https://www.dailypharm.com/user/news/345490',
         linkLabel: '데일리팜 기사 원문'
+      },
+      {
+        cats: ['급여·수가'],
+        title: '[12. 18. 마감] 검체검사 위·수탁 계약현황 신고, 2027년 1월 청구제도 전면 개편',
+        media: '보건복지부·심평원 고시 정리',
+        date: '2026-12-07',
+        badge: { text: '12. 18. 마감', tone: 'urgent' },
+        summary: '검체검사를 위탁하는 요양기관은 2026년 11월 23일부터 12월 18일까지 위·수탁 계약현황을 보건의료자원통합신고포털에 신고해야 합니다. 2027년 1월부터는 위탁관리료와 수탁검사료가 분리 청구되고 검사비가 수탁기관에 각각 직접 지급되는 방식으로 바뀝니다.',
+        rows: [
+          ['신고 대상·기간', '검체검사를 위탁하는 요양기관이 현재 계약 중인 <b>모든 수탁기관</b>을 빠짐없이 신고합니다. 신고 기간은 <b>2026. 11. 23.(월) ~ 12. 18.(금)</b>이고, 재위탁이 있으면 재위탁 여부를 <b>Y</b>로 선택하고 재위탁 수탁기관의 요양기호·계약일자를 함께 입력합니다.'],
+          ['신고 방법', '보건의료자원통합신고포털(www.hurb.or.kr)에서 공인인증서로 로그인 → <b>현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고</b> 순서로 입력하고, 마지막에 <b>[최종제출]</b>까지 눌러야 접수됩니다.'],
+          ['2027. 1. 수가', '과보상 <b>702개 항목의 수가가 인하</b>되고, 검사료에 함께 산정되던 <b>위탁검사관리료(10%)는 폐지</b>됩니다. 청구는 위탁관리료(A)와 수탁검사료(B)로 나누어 하고, 지급은 기관 간 상호정산 대신 <b>건강보험공단이 각각 직접 지급</b>합니다.'],
+          ['배분 비율', '검체검사료는 위탁관리료 <b>25%</b>·수탁검사료 <b>45%</b>, 병리검사료는 위탁관리료 <b>10%</b>·수탁검사료 <b>80%</b>로 나뉩니다. 수탁기관 가산은 고난도·저빈도 검사 대상으로 신설(2027년 3월)될 예정입니다.'],
+          ['청구 TIP', 'A·B 코드는 <b>계수·단가가 같아야</b> 하고 같은 항에 기재해야 합니다. 줄번호 특정내역 <b>JS005</b>에는 수탁기관기호·검사의뢰일·PAIR 일련번호·재위탁여부를 <b>A와 B 양쪽에 동일하게</b> 적습니다. 예) 11111111/20270101/001/N'],
+          ['주의', 'PAIR 조건이 맞지 않거나 신고한 계약 정보와 청구 내용이 다르거나 JS005 기재가 틀리면 <b>심사불능</b> 처리됩니다.'],
+          ['출처', '보건복지부·심평원 고시 및 보건의료자원통합신고포털 안내 정리']
+        ],
+        alert: '12월 18일까지 신고를 마쳐야 2027년 1월 청구가 막히지 않습니다. 거래 중인 수탁기관이 여러 곳이면 전수로 확인해 주세요.',
+        link: 'https://www.hurb.or.kr',
+        linkLabel: '보건의료자원통합신고포털'
+      },
+      {
+        cats: ['급여·수가'],
+        title: '[12. 1. 시행] 희귀·중증난치·중증치매 산정특례 본인부담률 10% → 7% 인하',
+        media: '보건복지부·심평원 고시 정리',
+        date: '2026-12-07',
+        badge: { text: '12. 1. 시행', tone: 'soon' },
+        summary: '2026년 12월 1일 진료분부터 희귀질환·중증난치질환(중증치매 포함) 산정특례 등록 환자의 본인부담률이 10%에서 7%로 내려갑니다. 기존 등록자는 별도 재등록 없이 자동 적용됩니다.',
+        rows: [
+          ['적용 대상', '희귀질환·중증난치질환(중증치매 포함) 산정특례 등록 환자. 암(25%), 중증화상(10%)은 이번 변경 대상이 아닙니다.'],
+          ['일반청구', '<b>진료일 기준</b>으로 나누어 적용합니다. 12월 1일 이전 진료분은 10%, 이후 진료분은 7%입니다. 11월 28일~12월 4일 입원처럼 기간이 걸치면 명세서를 <b>전후로 나누어 분리청구</b>합니다.'],
+          ['DRG·신포괄', '7개 질병군(DRG)이나 신포괄수가는 <b>입원개시일 기준</b>으로 일괄 적용합니다. 12월 1일 이전에 입원한 건은 퇴원일과 상관없이 10%입니다.'],
+          ['등록 확인', '기존 산정특례 등록자는 12월 1일 진료분부터 감면 신청 없이 적용됩니다. 등록내역은 공단 홈페이지 → 민원서비스 → 서비스 찾기 → 산정특례등록내역조회에서 확인할 수 있습니다.'],
+          ['출처', '보건복지부·심평원 고시 및 안내자료 정리']
+        ],
+        alert: '12월 청구 전에 원내 청구 프로그램의 산정특례 본인부담률 반영을 확인해 주세요.',
+        link: 'https://www.hira.or.kr',
+        linkLabel: '심평원 산정특례 안내'
+      },
+      {
+        cats: ['개원·운영'],
+        title: '[법령 개정] 마약류 관리 법령 개정…지도·감독 소홀 유출 사고도 업무정지',
+        media: '마약류 관리 법령 개정 정리',
+        date: '2026-11-30',
+        badge: { text: '27. 2. 11. 시행', tone: 'soon' },
+        summary: '마약류 취급자의 지도·감독 소홀로 도난·유출 사고가 나면 업무정지 처분을 받도록 행정처분 기준이 강화됩니다(2027. 2. 11. 시행). 마약류 지정 범위는 2026년 11월 12일부터 마약 3종·향정신성의약품 4종이 늘어났습니다.',
+        rows: [
+          ['지도·감독 강화', '종업원 지도·감독 소홀로 도난·유출 사고가 발생하면 <b>업무정지</b> 처분을 받습니다. 1차 3개월, 2차 6개월, 3차 9개월, <b>4차 12개월</b>입니다. <b>2027. 2. 11. 시행</b>'],
+          ['지정 범위 확대', '<b>2026. 11. 12. 시행</b>. 마약에 3종(엔-디에스틸 등), 향정신성의약품에 4종(메페드린 등)이 추가됐습니다. 취급·보관 품목 가운데 새로 지정된 물질이 있는지 확인해 주세요.'],
+          ['폐업 시 제출', '폐업 신고 때 <b>보유 마약류 현황과 처분계획</b>을 함께 제출해야 합니다.'],
+          ['자격 상실 시', '마약류 취급 자격을 잃으면 승인 관청의 허가를 받아 폐기·양도한 뒤, <b>폐기·양도일부터 20일 이내에 마약류통합관리시스템(NIMS)으로 보고</b>해야 합니다.'],
+          ['출처', '마약류 관리에 관한 법률·시행령·시행규칙 개정 내용 정리']
+        ],
+        alert: '지도·감독 의무 대상에 유출 사고가 명시적으로 추가됐습니다. 원내 마약류 보관·출납 대장과 직원 교육 기록을 함께 점검해 두시면 좋습니다.',
+        link: 'https://www.law.go.kr',
+        linkLabel: '국가법령정보센터'
+      },
+      {
+        cats: ['급여·수가'],
+        title: '[급여·청구] 의료급여 외래 연 365일 초과 시 본인부담 30% 차등제',
+        media: '보건복지부·심평원 고시 정리',
+        date: '2026-09-07',
+        badge: { text: '2026년 시행 중', tone: 'neutral' },
+        summary: '의료급여 수급권자가 한 해 외래진료를 365일 넘게 받으면 366일째 외래진료분부터 요양급여비용 총액의 30%를 본인이 부담합니다. 청구 때는 특정기호 F029와 B016을 함께 적어야 합니다.',
+        rows: [
+          ['적용 기준', '매년 1월 1일부터 12월 31일까지 외래 진료일수를 세어 <b>366일째부터</b> 차등 적용합니다. 365일까지는 요양급여비용 총액 정액제입니다.'],
+          ['제외 대상', '<b>만 18세 미만 아동, 임산부, 산정특례 대상자(중증장애인 포함), 과다의료이용심의위원회 인정 대상</b>은 적용되지 않습니다. 국가 건강검진은 외래 진료일수에 산정되지 않아 차등 대상이 아닙니다.'],
+          ['대상 확인', '요양기관정보마당 → 자격확인 → 수진자 자격확인 화면의 본인부담여부 항목에 <b>B016 외래 365회 초과 본인부담차등적용 대상자(1,2종)</b>로 표시됩니다. 건강보험 외래 본인부담 차등과 혼동하지 마세요.'],
+          ['청구 방법', '명세서 작성 시 특정기호 <b>MT002 = F029</b>, 본인부담구분란 <b>MT016 = B016</b>을 <b>동시에 기재</b>해 외래 365회 초과 대상자로 구분합니다.'],
+          ['출처', '보건복지부·심평원 의료급여 본인부담 차등제 안내 정리']
+        ],
+        alert: '대상자 여부는 청구 전 자격확인 화면에서 확인하는 것이 가장 정확합니다.',
+        link: 'https://www.hira.or.kr',
+        linkLabel: '심평원 의료급여 안내'
+      },
+      {
+        cats: ['개원·운영'],
+        title: '[운영] 병·의원 개인정보보호 자율점검…미참여 시 과태료·보유 수 입력 기준',
+        media: '개인정보보호위원회·자율점검 안내 정리',
+        date: '2026-10-26',
+        badge: { text: '자율점검 진행 중', tone: 'neutral' },
+        summary: '개인정보보호 자율점검에 참여하지 않은 의료기관은 단속 대상이 될 수 있고, 사전 실태점검 또는 유출 사고 시 최대 5,000만원 이하 과태료나 전체 매출액의 10% 과징금을 받을 수 있습니다. 반대로 성실히 수행해 결과가 우수하면 차년도 1년 사전 실태점검이 면제됩니다.',
+        rows: [
+          ['미참여 시', '개인정보 관련 단속 대상이 될 수 있고, 사전 실태점검 또는 개인정보 유출 시 <b>최대 5,000만원 이하 과태료</b>, 중대한 과실이면 <b>전체 매출액의 10% 과징금</b>을 받을 수 있습니다.'],
+          ['참여 혜택', '자율점검을 성실히 수행해 결과가 우수하다고 인정되면 <b>차년도 1년 사전 실태점검을 면제</b>받습니다(개인정보위 방문 시 제외).'],
+          ['비용', '의협을 통해 참여할 경우 직전년도(2025년) 회비를 납부했으면 무료이고, 회비 미납회원은 등록비 <b>100,000원</b>이 발생합니다.'],
+          ['보유 수 기준', '원내에서 쓰는 개인정보처리시스템은 청구 S/W(의사랑·이지스·비트 등)와 PACS(엑스레이·내시경·초음파 등 영상저장·전송) 프로그램 수를 말합니다. <b>청구 S/W만 쓰면 ‘아니오’를 선택해 1개로 자동 기입</b>되고, PACS 등 다른 프로그램을 함께 쓰면 <b>‘예’를 선택해 수기로 기입</b>합니다.'],
+          ['출처', '개인정보보호위원회 자율점검 안내 정리']
+        ],
+        alert: '청구 S/W 외에 영상 프로그램을 쓰고 있다면 보유 수를 직접 입력해야 합니다. 문항 4번은 청구 S/W를 빼고 세는 기준입니다.',
+        link: 'https://www.privacy.go.kr',
+        linkLabel: '개인정보보호위원회'
       }
     ];
 
