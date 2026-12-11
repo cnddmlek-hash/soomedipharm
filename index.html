@@ -905,8 +905,9 @@
      추가 섹션 — 커버리지 · POP 갤러리 · FAQ · 모바일 상담 바 · 인쇄용 1장
      ========================================================= */
   @media (max-width:1100px){
-    .nav a{padding:10px 10px;font-size:14px}
-    .header-cta{padding:10px 16px;font-size:13.5px}
+    .nav{gap:2px}
+    .nav a{padding:9px 8px;font-size:13.5px}
+    .header-cta{padding:10px 14px;font-size:13px}
   }
 
   /* ---------- coverage ---------- */
@@ -1130,6 +1131,11 @@
     .cov-dl-grid{grid-template-columns:1fr;gap:12px}
     .cov-dl-card{padding:18px 18px 20px}
     .cov-dl-card .btn{width:100%;justify-content:center}
+    .edu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .edu-card{padding:13px 13px 12px}
+    .edu-offices{grid-template-columns:1fr;gap:10px}
+    .edu-office{padding:14px 15px 13px}
+    .edu-office-date{margin-left:0}
     .hero-files{margin-top:22px;font-size:12.5px;gap:8px 12px}
     .pop-card{flex-direction:row;align-items:stretch}
     .pop-shot{width:38%;flex:none;aspect-ratio:2/3;border-bottom:0;border-right:1px solid var(--line)}
@@ -1143,6 +1149,11 @@
     .faq-tab{padding:9px 16px;font-size:13.4px}
     .footer-bottom{font-size:12px}
     .footer-bottom .links{gap:8px 14px;font-size:12px;line-height:1.5}
+  }
+  @media (max-width:560px){
+    .edu-cards{grid-template-columns:1fr}
+    .edu-head{gap:8px}
+    .edu-stamp{font-size:10.8px;padding:5px 10px}
   }
 
   /* ---------- 인쇄용 회사소개서 (화면에서는 숨김) ---------- */
@@ -1646,7 +1657,7 @@
       </div>
 
       <!-- 법정의무교육 · 보건소 자료실 (보건소 공식 홈페이지 배포 자료) -->
-      <div class="cov-edu reveal" id="edu">
+      <div class="cov-edu reveal" id="edu" role="region" aria-label="법정의무교육 · 보건소 자료실">
         <div class="edu-head">
           <div>
             <span class="edu-kicker">법정의무교육 · 보건소 자료실</span>
@@ -2018,7 +2029,7 @@
   </section>
 
   <!-- ================= 제약·의료 뉴스 ================= -->
-  <section class="section news" id="news">
+  <section class="section news" id="news" aria-label="제약·의료 뉴스">
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow"><span class="num">07</span> 제약·의료 뉴스</span>
