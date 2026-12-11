@@ -1027,6 +1027,10 @@
   .meddl-msg{margin-top:9px;font-size:12.3px;line-height:1.55;color:#c2410c}
   .meddl-msg.ok{color:#0b7f6c}
   .meddl-submit{width:100%;margin-top:14px;justify-content:center}
+  .meddl-check[hidden],.meddl-field[hidden],.meddl-submit[hidden]{display:none}
+  .meddl-get[hidden]{display:none}
+  .meddl-get{text-decoration:none}
+  .meddl-get svg{flex:none}
   .meddl-help{display:block;margin:12px 0 0;text-align:center;font-size:12.5px;color:#0f7f70;text-decoration:underline;text-underline-offset:3px}
   .meddl-foot{margin-top:12px;padding-top:11px;border-top:1px dashed #e0e9f0;font-size:11.5px;color:var(--muted);text-align:center}
   @keyframes meddlFade{from{opacity:0}to{opacity:1}}
@@ -2763,6 +2767,10 @@
     </label>
     <p class="meddl-msg" id="medDlMsg" role="status" aria-live="polite"></p>
     <button type="button" class="btn btn-primary meddl-submit" id="medDlSubmit">확인 후 다운로드</button>
+    <a class="btn btn-primary meddl-submit meddl-get" id="medDlGet" hidden download rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="medDlGetLabel">PDF 내려받기</span>
+    </a>
     <a class="meddl-help" href="#contact" id="medDlAsk">코드가 없으신가요? 문의 폼으로 코드 요청하기</a>
     <p class="meddl-foot">자료 문의 010-2227-8668 · cnddmlek@gmail.com</p>
   </div>
@@ -4476,11 +4484,13 @@
       var DOCS = {
         brochure: {
           label: '주사제 라인업 브로셔 · 24쪽 PDF',
+          getLabel: '브로셔 PDF 내려받기',
           name: '수메디팜_주사제_브로셔_202612.pdf',
           blob: '6A51WOcrG/YrIiCbkwV2/6W415HOYmsDb41bK2kK1QC/TDQT4zxS'
         },
         pricelist: {
           label: '거래처용 단가표 · 217품목 PDF',
+          getLabel: '단가표 PDF 내려받기',
           name: '수메디팜_주사제_단가표_202612.pdf',
           blob: '6A51WOcrG/YrIiCbkwV2/6W415HcYm0DYpRAPTAV1wK7SzcPvShQ4w=='
         }
@@ -4488,12 +4498,15 @@
 
       var modal = document.getElementById('medDl');
       if (!modal) return;
-      var card = modal.querySelector('.meddl-card');
       var fileLabel = document.getElementById('medDlFile');
       var agree = document.getElementById('medDlAgree');
       var codeInput = document.getElementById('medDlCode');
       var msg = document.getElementById('medDlMsg');
       var submitBtn = document.getElementById('medDlSubmit');
+      var getLink = document.getElementById('medDlGet');
+      var getLabel = document.getElementById('medDlGetLabel');
+      var checkRow = modal.querySelector('.meddl-check');
+      var fieldRow = modal.querySelector('.meddl-field');
       var askLink = document.getElementById('medDlAsk');
       var current = 'brochure';
       var fails = 0;
@@ -4514,18 +4527,21 @@
         return chars;
       }
 
-      function startDownload(key) {
+      // 인증이 끝난 뒤: 복원한 주소를 실제 다운로드 링크에 달아 줍니다.
+      function showDownload(key) {
         var doc = DOCS[key];
         if (!doc) return;
         var url = decodeUrl(doc.blob, key);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = doc.name;
-        a.rel = 'noopener';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () { a.remove(); }, 1500);
+        getLink.href = url;
+        getLink.setAttribute('download', doc.name);
+        getLabel.textContent = doc.getLabel;
+        getLink.hidden = false;
+        checkRow.hidden = true;
+        fieldRow.hidden = true;
+        submitBtn.hidden = true;
+        msg.className = 'meddl-msg ok';
+        msg.textContent = '인증이 확인되었습니다. 아래 버튼으로 내려받으세요.';
+        try { getLink.click(); } catch (e) { }
       }
 
       function openModal(key) {
@@ -4536,8 +4552,17 @@
         agree.checked = false;
         codeInput.value = '';
         fileLabel.textContent = DOCS[current].label;
+        checkRow.hidden = false;
+        fieldRow.hidden = false;
+        submitBtn.hidden = false;
+        getLink.hidden = true;
+        getLink.removeAttribute('href');
         modal.hidden = false;
         document.body.classList.add('meddl-open');
+        if (isVerified()) {
+          showDownload(current);
+          return;
+        }
         setTimeout(function () { try { codeInput.focus(); } catch (e) { } }, 90);
       }
 
@@ -4567,17 +4592,12 @@
           return;
         }
         markVerified();
-        startDownload(current);
-        msg.className = 'meddl-msg ok';
-        msg.textContent = '확인되었습니다. 다운로드를 시작합니다.';
-        setTimeout(closeModal, 1100);
+        showDownload(current);
       }
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-med-dl]'), function (btn) {
         btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-med-dl');
-          if (isVerified()) { startDownload(key); return; }
-          openModal(key);
+          openModal(btn.getAttribute('data-med-dl'));
         });
       });
 
