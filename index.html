@@ -262,6 +262,8 @@
   .hero-files .hf-link svg{flex:none;color:var(--teal)}
   .hero-files .hf-link b{font-weight:600;color:#fff;font-size:12.4px}
   .hero-files .hf-link:hover{color:var(--mint);border-color:var(--mint)}
+  .hero-files button.hf-link{background:none;border:0;border-bottom:1px dashed rgba(143,240,212,.38);padding:0 0 2px;font:inherit;text-align:left;-webkit-appearance:none;appearance:none}
+  .hero-files button.hf-link:hover{border-color:var(--mint)}
   .hero-files .hf-sep{width:1px;height:11px;background:rgba(255,255,255,.22)}
 
   /* ---------- rep strip (명함 QR 담당자) ---------- */
@@ -985,6 +987,55 @@
   .cov-dl-card h4{margin:12px 0 0;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
   .cov-dl-card p{margin:8px 0 0;font-size:13.2px;line-height:1.68;color:var(--ink-soft)}
   .cov-dl-card .btn{margin-top:16px;padding:11px 20px;font-size:13.5px}
+  .cov-dl-note{
+    display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;
+    border-radius:12px;background:#f3fbf9;border:1px solid #d3ece5;
+    font-size:12.3px;line-height:1.64;color:#17594f;
+  }
+  .cov-dl-note svg{flex:none;margin-top:2px;color:#0f9e86}
+  .cov-dl-note b{font-weight:700;color:#0c5a50}
+  .cov-dl-note a{color:#0f7f70;text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- 의료인 전용 자료 인증 모달 ---------- */
+  .meddl{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:18px}
+  .meddl[hidden]{display:none}
+  body.meddl-open{overflow:hidden}
+  .meddl-scrim{position:absolute;inset:0;background:rgba(3,12,20,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:meddlFade .2s ease-out}
+  .meddl-card{
+    position:relative;width:min(470px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;
+    background:#fff;border-radius:20px;padding:26px 24px 20px;
+    box-shadow:0 40px 80px -30px rgba(3,12,20,.65);animation:meddlPop .28s var(--ease);text-align:left;
+  }
+  .meddl-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:#f1f5f9;color:#5d7288;display:grid;place-items:center}
+  .meddl-close:hover{background:#e6edf3;color:#0d1f30}
+  .meddl-lock{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#0f9e86,#22c58b);color:#fff;box-shadow:0 10px 24px -12px rgba(15,158,134,.85)}
+  .meddl-kicker{display:block;margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0f9e86}
+  .meddl-card h3{margin-top:6px;font-size:21px;letter-spacing:-.03em;color:var(--ink)}
+  .meddl-desc{margin-top:10px;font-size:13px;line-height:1.68;color:var(--ink-soft);background:#f7fbfd;border:1px solid #e2edf4;border-radius:12px;padding:11px 13px}
+  .meddl-file{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:11px 13px;border-radius:12px;background:#f3fbf9;border:1px solid #d3ece5}
+  .meddl-file b{font-size:13.2px;color:#0c5a50;font-weight:700}
+  .meddl-file span{font-size:11.8px;color:#3f6f68}
+  .meddl-check{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12.8px;line-height:1.6;color:var(--ink);cursor:pointer}
+  .meddl-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#0f9e86}
+  .meddl-field{display:block;margin-top:12px}
+  .meddl-field span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .meddl-field input{
+    width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid #cfdde8;
+    font:inherit;font-size:15px;letter-spacing:.1em;text-transform:uppercase;background:#fff;
+  }
+  .meddl-field input:focus{outline:0;border-color:#0f9e86;box-shadow:0 0 0 3px rgba(15,158,134,.15)}
+  .meddl-msg{margin-top:9px;font-size:12.3px;line-height:1.55;color:#c2410c}
+  .meddl-msg.ok{color:#0b7f6c}
+  .meddl-submit{width:100%;margin-top:14px;justify-content:center}
+  .meddl-help{display:block;margin:12px 0 0;text-align:center;font-size:12.5px;color:#0f7f70;text-decoration:underline;text-underline-offset:3px}
+  .meddl-foot{margin-top:12px;padding-top:11px;border-top:1px dashed #e0e9f0;font-size:11.5px;color:var(--muted);text-align:center}
+  @keyframes meddlFade{from{opacity:0}to{opacity:1}}
+  @keyframes meddlPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  @media (max-width:560px){
+    .meddl{padding:12px;align-items:flex-end}
+    .meddl-card{width:100%;border-radius:18px 18px 14px 14px;padding:22px 18px 16px;max-height:calc(100dvh - 24px)}
+    .meddl-card h3{font-size:19px}
+  }
 
   /* ---------- 법정의무교육 · 보건소 자료실 ---------- */
   .cov-edu{margin-top:clamp(26px,3.4vw,38px);padding-top:clamp(24px,3.2vw,34px);border-top:1px dashed #c8d6e1}
@@ -1347,16 +1398,16 @@
           </div>
 
           <div class="hero-files">
-            <span class="hf-label">자료 바로 받기</span>
-            <a class="hf-link" href="assets/soomedipharm-brochure-202612.pdf" download="수메디팜_주사제_브로셔_202612.pdf">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="hf-label">의료인 전용 자료</span>
+            <button type="button" class="hf-link" data-med-dl="brochure" aria-haspopup="dialog">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               주사제 브로셔 <b>24쪽</b>
-            </a>
+            </button>
             <span class="hf-sep" aria-hidden="true"></span>
-            <a class="hf-link" href="assets/soomedipharm-pricelist-202612.pdf" download="수메디팜_주사제_단가표_202612.pdf">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button type="button" class="hf-link" data-med-dl="pricelist" aria-haspopup="dialog">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               거래처용 단가표 <b>217품목</b>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1672,12 +1723,16 @@
         <span class="cov-cta-note">A4 한 장으로 인쇄되며, 인쇄 창에서 ‘PDF로 저장’을 선택하시면 파일로 보관하실 수 있습니다.</span>
       </div>
 
-      <!-- 자료실: 주사제 브로셔·단가표 PDF 다운로드 -->
-      <div class="cov-dl reveal">
+      <!-- 의료인 전용 자료실: 주사제 브로셔·단가표 (인증 코드 확인 후 다운로드) -->
+      <div class="cov-dl reveal" id="medroom">
         <div class="cov-dl-head">
-          <h3>자료실 · PDF 바로 받기</h3>
-          <span>2026년 12월 기준 · 의료기관 종사자·제약사 담당자용</span>
+          <h3>의료인 전용 자료실</h3>
+          <span>2026년 12월 기준 · 의·약학 전문가(의료인)·의료기관 관계자 전용</span>
         </div>
+        <p class="cov-dl-note">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span><b>본 자료는 약사법 및 의료기기법에 따라 의·약학 전문가(의료인) 및 의료기관 관계자분께만 제공됩니다.</b> 인증 코드를 확인한 뒤 내려받으실 수 있으며, 코드가 없으시면 <a href="#contact">제휴·자료 요청 문의</a>로 알려 주세요.</span>
+        </p>
         <div class="cov-dl-grid">
           <article class="cov-dl-card">
             <div class="cov-dl-top">
@@ -1686,10 +1741,10 @@
             </div>
             <h4>주사제 라인업 브로셔</h4>
             <p>원내 주사제·수액 품목을 효능별 10개 카테고리로 묶어 규격·용법·급여 구분까지 한 번에 확인하실 수 있는 카탈로그입니다.</p>
-            <a class="btn btn-outline" href="assets/soomedipharm-brochure-202612.pdf" download="수메디팜_주사제_브로셔_202612.pdf">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              브로셔 PDF 받기
-            </a>
+            <button type="button" class="btn btn-outline" data-med-dl="brochure" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              인증 후 브로셔 받기
+            </button>
           </article>
           <article class="cov-dl-card">
             <div class="cov-dl-top">
@@ -1698,10 +1753,10 @@
             </div>
             <h4>거래처용 단가표</h4>
             <p>급여 주사제 111품목은 심평원 고시 기준상한가로, 비급여 주사제·의료기기·필러는 공급 조건을 별도 협의로 안내합니다.</p>
-            <a class="btn btn-outline" href="assets/soomedipharm-pricelist-202612.pdf" download="수메디팜_주사제_단가표_202612.pdf">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              단가표 PDF 받기
-            </a>
+            <button type="button" class="btn btn-outline" data-med-dl="pricelist" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              인증 후 단가표 받기
+            </button>
           </article>
         </div>
       </div>
@@ -2681,7 +2736,37 @@
   </div>
 </div>
 
-<!-- ================= 인쇄용 회사소개서 (A4 1장) ================= -->
+<!-- ================= 의료인 전용 자료 인증 (인증 코드 → 다운로드) ================= -->
+<div class="meddl" id="medDl" hidden>
+  <div class="meddl-scrim" data-med-close aria-hidden="true"></div>
+  <div class="meddl-card" role="dialog" aria-modal="true" aria-labelledby="medDlTitle" aria-describedby="medDlDesc">
+    <button type="button" class="meddl-close" id="medDlClose" data-med-close aria-label="닫기">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <span class="meddl-lock" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 16 16" fill="none"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.6"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </span>
+    <span class="meddl-kicker">의료인 전용 자료실</span>
+    <h3 id="medDlTitle">의료인 전용 자료 인증</h3>
+    <p class="meddl-desc" id="medDlDesc">본 자료는 약사법 및 의료기기법에 따라 의·약학 전문가(의료인) 및 의료기관 관계자분께만 제공됩니다.</p>
+    <div class="meddl-file">
+      <b id="medDlFile">주사제 라인업 브로셔 · 24쪽 PDF</b>
+      <span>인증이 확인되면 바로 내려받으실 수 있습니다.</span>
+    </div>
+    <label class="meddl-check">
+      <input type="checkbox" id="medDlAgree">
+      <span>본인은 의료인 또는 의료기관 관계자임을 확인합니다.</span>
+    </label>
+    <label class="meddl-field" for="medDlCode">
+      <span>인증 코드</span>
+      <input type="text" id="medDlCode" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="발급받은 인증 코드">
+    </label>
+    <p class="meddl-msg" id="medDlMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-primary meddl-submit" id="medDlSubmit">확인 후 다운로드</button>
+    <a class="meddl-help" href="#contact" id="medDlAsk">코드가 없으신가요? 문의 폼으로 코드 요청하기</a>
+    <p class="meddl-foot">자료 문의 010-2227-8668 · cnddmlek@gmail.com</p>
+  </div>
+</div>
 <div class="print-sheet" id="printSheet" aria-hidden="true">
   <div class="ps-wrap">
     <header class="ps-head">
@@ -4318,6 +4403,209 @@
       var printBtn = document.getElementById('printProfile');
       if (!printBtn) return;
       printBtn.addEventListener('click', function () { window.print(); });
+    })();
+
+    // ============ 의료인 전용 자료실: 인증 코드 확인 후 다운로드 ============
+    // 인증 코드 자체와 PDF 경로는 소스에 평문으로 두지 않습니다.
+    //  · 코드 확인: sha256('smd|' + 코드) 를 저장된 해시와 비교
+    //  · 경로 복원: sha256('smd-dl|' + 코드) 바이트로 XOR한 값을 base64로 보관 → 일치했을 때만 복원
+    (function () {
+      function sha256Bytes(str) {
+        var K = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ];
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+        var bytes = (typeof TextEncoder !== 'undefined')
+          ? new TextEncoder().encode(str)
+          : (function () { var a = [], b = unescape(encodeURIComponent(str)); for (var i = 0; i < b.length; i++) a.push(b.charCodeAt(i)); return new Uint8Array(a); })();
+        var len = bytes.length;
+        var buf = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+        buf.set(bytes);
+        buf[len] = 0x80;
+        var bits = len * 8;
+        var dv = new DataView(buf.buffer);
+        dv.setUint32(buf.length - 8, Math.floor(bits / 4294967296));
+        dv.setUint32(buf.length - 4, bits >>> 0);
+        function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+        var w = new Uint32Array(64);
+        for (var o = 0; o < buf.length; o += 64) {
+          for (var t = 0; t < 16; t++) w[t] = dv.getUint32(o + t * 4);
+          for (t = 16; t < 64; t++) {
+            var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+            var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+          }
+          var a = H[0], b2 = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+          for (t = 0; t < 64; t++) {
+            var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            var ch = (e & f) ^ (~e & g);
+            var t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+            var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            var maj = (a & b2) ^ (a & c) ^ (b2 & c);
+            var t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b2; b2 = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b2) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        var out = new Uint8Array(32);
+        for (var i = 0; i < 8; i++) {
+          out[i * 4] = (H[i] >>> 24) & 255;
+          out[i * 4 + 1] = (H[i] >>> 16) & 255;
+          out[i * 4 + 2] = (H[i] >>> 8) & 255;
+          out[i * 4 + 3] = H[i] & 255;
+        }
+        return out;
+      }
+
+      function hex(u8) {
+        var s = '';
+        for (var i = 0; i < u8.length; i++) s += ('0' + u8[i].toString(16)).slice(-2);
+        return s;
+      }
+
+      // 코드 해시와 암호화된 경로 (평문 코드·PDF 주소 없음)
+      var CODE_HASH = 'aaff6a7944b255a0faaeac3665c22ba837709e27ea1ede7b9b7539ef3db91c85';
+      var DOCS = {
+        brochure: {
+          label: '주사제 라인업 브로셔 · 24쪽 PDF',
+          name: '수메디팜_주사제_브로셔_202612.pdf',
+          blob: '6A51WOcrG/YrIiCbkwV2/6W415HOYmsDb41bK2kK1QC/TDQT4zxS'
+        },
+        pricelist: {
+          label: '거래처용 단가표 · 217품목 PDF',
+          name: '수메디팜_주사제_단가표_202612.pdf',
+          blob: '6A51WOcrG/YrIiCbkwV2/6W415HcYm0DYpRAPTAV1wK7SzcPvShQ4w=='
+        }
+      };
+
+      var modal = document.getElementById('medDl');
+      if (!modal) return;
+      var card = modal.querySelector('.meddl-card');
+      var fileLabel = document.getElementById('medDlFile');
+      var agree = document.getElementById('medDlAgree');
+      var codeInput = document.getElementById('medDlCode');
+      var msg = document.getElementById('medDlMsg');
+      var submitBtn = document.getElementById('medDlSubmit');
+      var askLink = document.getElementById('medDlAsk');
+      var current = 'brochure';
+      var fails = 0;
+      var OK_KEY = 'smdMedVerified';
+
+      function isVerified() {
+        try { return window.sessionStorage.getItem(OK_KEY) === '1'; } catch (e) { return false; }
+      }
+      function markVerified() {
+        try { window.sessionStorage.setItem(OK_KEY, '1'); } catch (e) { }
+      }
+
+      function decodeUrl(blob, codeKey) {
+        var key = sha256Bytes('smd-dl|' + codeKey);
+        var bin = window.atob(blob);
+        var chars = '';
+        for (var i = 0; i < bin.length; i++) chars += String.fromCharCode(bin.charCodeAt(i) ^ key[i % key.length]);
+        return chars;
+      }
+
+      function startDownload(key) {
+        var doc = DOCS[key];
+        if (!doc) return;
+        var url = decodeUrl(doc.blob, key);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = doc.name;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { a.remove(); }, 1500);
+      }
+
+      function openModal(key) {
+        current = DOCS[key] ? key : 'brochure';
+        fails = 0;
+        msg.textContent = '';
+        msg.className = 'meddl-msg';
+        agree.checked = false;
+        codeInput.value = '';
+        fileLabel.textContent = DOCS[current].label;
+        modal.hidden = false;
+        document.body.classList.add('meddl-open');
+        setTimeout(function () { try { codeInput.focus(); } catch (e) { } }, 90);
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('meddl-open');
+      }
+
+      function attempt() {
+        var raw = codeInput.value.replace(/\s+/g, '').toLowerCase();
+        msg.className = 'meddl-msg';
+        if (!agree.checked) {
+          msg.textContent = '의료인 또는 의료기관 관계자 확인에 먼저 체크해 주세요.';
+          agree.focus();
+          return;
+        }
+        if (!raw) {
+          msg.textContent = '인증 코드를 입력해 주세요.';
+          codeInput.focus();
+          return;
+        }
+        if (hex(sha256Bytes('smd|' + raw)) !== CODE_HASH) {
+          fails += 1;
+          msg.textContent = '인증 코드가 맞지 않습니다. 코드를 다시 확인해 주세요.'
+            + (fails >= 3 ? ' 코드가 없으시면 아래 문의 폼으로 요청해 주세요.' : '');
+          codeInput.select();
+          return;
+        }
+        markVerified();
+        startDownload(current);
+        msg.className = 'meddl-msg ok';
+        msg.textContent = '확인되었습니다. 다운로드를 시작합니다.';
+        setTimeout(closeModal, 1100);
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-med-dl]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-med-dl');
+          if (isVerified()) { startDownload(key); return; }
+          openModal(key);
+        });
+      });
+
+      Array.prototype.forEach.call(modal.querySelectorAll('[data-med-close]'), function (el) {
+        el.addEventListener('click', closeModal);
+      });
+      submitBtn.addEventListener('click', attempt);
+      codeInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); attempt(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      // 코드가 없는 분: 문의 폼으로 안내하며 유형과 문의 내용을 미리 채워 둡니다.
+      askLink.addEventListener('click', function () {
+        closeModal();
+        var typeSelect = document.getElementById('f-type');
+        if (typeSelect) {
+          Array.prototype.forEach.call(typeSelect.options, function (opt) {
+            if (opt.value === '기타 문의') typeSelect.value = opt.value;
+          });
+        }
+        var textarea = document.getElementById('f-msg');
+        if (textarea && !textarea.value.trim()) {
+          textarea.value = '의료인 전용 자료(주사제 브로셔·거래처용 단가표) 인증 코드를 요청드립니다.\n소속 의료기관: \n직역(의사·약사·기타): ';
+        }
+      });
     })();
 
     // 문의 유형 자동 선택 — 브리핑 구독 등 버튼에서 [data-inquiry]로 문의 유형을 넘깁니다.
