@@ -4511,12 +4511,18 @@
       var current = 'brochure';
       var fails = 0;
       var OK_KEY = 'smdMedVerified';
+      var CODE_KEY = 'smdMedCode';
+      var verifiedCode = '';
 
       function isVerified() {
-        try { return window.sessionStorage.getItem(OK_KEY) === '1'; } catch (e) { return false; }
+        try { return window.sessionStorage.getItem(OK_KEY) === '1' && !!window.sessionStorage.getItem(CODE_KEY); } catch (e) { return false; }
       }
-      function markVerified() {
-        try { window.sessionStorage.setItem(OK_KEY, '1'); } catch (e) { }
+      function markVerified(code) {
+        verifiedCode = code;
+        try { window.sessionStorage.setItem(OK_KEY, '1'); window.sessionStorage.setItem(CODE_KEY, code); } catch (e) { }
+      }
+      function recallCode() {
+        try { return window.sessionStorage.getItem(CODE_KEY) || ''; } catch (e) { return ''; }
       }
 
       function decodeUrl(blob, codeKey) {
@@ -4531,7 +4537,8 @@
       function showDownload(key) {
         var doc = DOCS[key];
         if (!doc) return;
-        var url = decodeUrl(doc.blob, key);
+        var code = verifiedCode || recallCode();
+        var url = decodeUrl(doc.blob, code);
         getLink.href = url;
         getLink.setAttribute('download', doc.name);
         getLabel.textContent = doc.getLabel;
@@ -4560,6 +4567,7 @@
         modal.hidden = false;
         document.body.classList.add('meddl-open');
         if (isVerified()) {
+          verifiedCode = recallCode();
           showDownload(current);
           return;
         }
@@ -4591,7 +4599,7 @@
           codeInput.select();
           return;
         }
-        markVerified();
+        markVerified(raw);
         showDownload(current);
       }
 
