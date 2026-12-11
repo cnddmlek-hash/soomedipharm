@@ -931,6 +931,12 @@
     .nav a{padding:9px 8px;font-size:13.5px}
     .header-cta{padding:10px 14px;font-size:13px}
   }
+  /* 내비 항목이 8개로 늘어 861~1300px 구간에서도 간격을 좁혀 한 줄에 유지 */
+  @media (min-width:861px) and (max-width:1300px){
+    .nav{gap:2px}
+    .nav a{padding:9px 9px;font-size:13.5px}
+    .header-cta{padding:10px 14px;font-size:13px}
+  }
 
   /* ---------- coverage ---------- */
   .coverage{background:var(--paper-2)}
@@ -1266,7 +1272,7 @@
         <a href="#coverage">커버리지</a>
         <a href="#pop">POP·자료</a>
         <a href="#curation">급여·약가</a>
-        <a href="#news">제약·의료 소식</a>
+        <a href="#news">뉴스</a>
         <a href="#faq">FAQ</a>
         <a class="nav-cta" href="#contact">제휴 문의하기</a>
       </nav>
