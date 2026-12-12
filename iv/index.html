@@ -374,6 +374,53 @@
     *{animation:none !important;transition:none !important}
     .chat,.result{scroll-behavior:auto}
   }
+
+  /* ---------- 접수표(80mm 감열지) 출력 ---------- */
+  .btn--print{background:#fff;border-color:#2E2A26;color:var(--ink);box-shadow:var(--shadow-s);flex:none}
+  .btn--print:active{background:#F4ECE3}
+  .cfg-ticket{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#FFFDFB;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 10px}
+  .cfg-ticket__now{flex:1 1 150px;font-size:12.4px;font-weight:700;color:var(--ink-2);line-height:1.45}
+  .cfg-ticket .btn{font-size:12.2px;padding:9px 12px}
+  #receiptOut{display:none}
+
+  @media print{
+    @page{size:80mm auto;margin:3mm}
+    html,body{background:#fff !important}
+    body > *{display:none !important}
+    #receiptOut{
+      display:block !important;width:72mm;margin:0;padding:0;background:#fff;color:#000;
+      font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+      font-size:10.5px;line-height:1.42;letter-spacing:0;word-break:keep-all;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .rc-clinic{font-size:11.5px;font-weight:800;text-align:center;letter-spacing:.01em}
+    .rc-title{margin:2px 0 0;font-size:14px;font-weight:800;text-align:center;letter-spacing:.06em}
+    .rc-when{margin:3px 0 0;font-size:9.5px;text-align:center;font-variant-numeric:tabular-nums}
+    .rc-no{display:flex;align-items:baseline;justify-content:center;gap:5px;margin:5px 0 0;padding:4px 0 5px;border-top:2.5px solid #000;border-bottom:2.5px solid #000}
+    .rc-no__k{font-size:9.5px;font-weight:800;letter-spacing:.16em}
+    .rc-no__v{font-size:26px;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+    .rc-rows{margin:6px 0 0;padding:0}
+    .rc-row{display:grid;grid-template-columns:13mm 1fr;gap:2mm;padding:1.6mm 0;border-bottom:1px solid #000}
+    .rc-row__k{font-size:9.5px;font-weight:800;letter-spacing:.1em}
+    .rc-row__v{font-size:11px;font-weight:600;line-height:1.35}
+    .rc-sec{margin:2.6mm 0 0;padding-top:2mm;border-top:1px solid #000}
+    .rc-k{margin:0 0 1mm;font-size:9.5px;font-weight:800;letter-spacing:.14em}
+    .rc-flags{display:flex;flex-wrap:wrap;gap:1mm}
+    .rc-flag{border:1.5px solid #000;padding:.8mm 1.6mm;font-size:10.5px;font-weight:800}
+    .rc-flag--strong{border-width:2.5px;font-size:11px}
+    .rc-safe{font-size:11px;font-weight:700}
+    .rc-warns{margin:2mm 0 0}
+    .rc-warn{margin:0 0 1.4mm;padding:1.6mm 2mm;border:1.5px solid #000;font-size:10px;font-weight:600;line-height:1.4}
+    .rc-warn--strong{border-width:2.5px}
+    .rc-warn__h{display:block;margin-bottom:.6mm;font-size:10.5px;font-weight:800}
+    .rc-course{margin:0;font-size:13px;font-weight:800;line-height:1.25}
+    .rc-course--sm{font-size:11.5px}
+    .rc-ing{margin:1mm 0 0;font-size:10.5px;font-weight:600;line-height:1.4}
+    .rc-ing--sub{font-weight:500;font-size:10px}
+    .rc-ing--off{font-weight:700}
+    .rc-foot{margin-top:2.6mm;padding-top:1.8mm;border-top:2.5px solid #000;font-size:10.5px;font-weight:800;text-align:center;line-height:1.4}
+    .rc-foot2{margin:.8mm 0 0;font-size:9px;text-align:center;color:#000}
+  }
 </style>
 </head>
 <body>
@@ -430,6 +477,9 @@
   </div>
 </div>
 
+<!-- 접수표(80mm 감열지) 인쇄 전용 — 화면에서는 숨김, 인쇄에서만 보임 -->
+<div id="receiptOut" aria-hidden="true"></div>
+
 <!-- ================= settings modal ================= -->
 <div class="modal" id="settingsModal" hidden>
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
@@ -454,6 +504,14 @@
     </label>
 
     <div id="courseFields"></div>
+
+    <hr class="cfg-sep">
+    <span class="field__k">접수표 번호</span>
+    <div class="cfg-ticket">
+      <span class="cfg-ticket__now" id="ticketNow">오늘 접수표 없음 (001부터 시작)</span>
+      <button class="btn btn--ghost" id="cfgTicketReset" type="button">오늘 번호 초기화</button>
+    </div>
+    <span class="field__d" style="margin:-4px 0 14px;display:block">상담이 끝날 때마다 오늘 날짜 기준 001부터 차례로 올라가요. 날이 바뀌면 자동으로 001부터 다시 시작해요.</span>
 
     <hr class="cfg-sep">
     <label class="field">
@@ -859,6 +917,11 @@
     var primary = adaptCourse(primaryId, flags, nameOf);
     var secondary = adaptCourse(secondaryId, flags, nameOf);
 
+    var now = new Date();
+    var WEEK = ['일','월','화','수','목','금','토'];
+    var atFull = now.getFullYear() + '.' + pad2(now.getMonth()+1) + '.' + pad2(now.getDate())
+      + ' (' + WEEK[now.getDay()] + ') ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
     var opinion = '말씀하신 내용을 정리하면 「' + tags.join(' · ') + '」' + josa(tags[tags.length-1], '이', '가') + ' 오늘 가장 크게 겹쳐요.';
     if (duration && duration.id !== 'unknown') opinion += ' ' + duration.say;
     if (patternLabels.length){
@@ -890,7 +953,8 @@
       notes: notes,
       hasStrong: notes.some(function (n){ return n.level === 'strong'; }),
       opinion: opinion,
-      at: nowLabel()
+      at: nowLabel(),
+      atFull: atFull
     };
   }
 
@@ -987,6 +1051,7 @@
     safetyUnknown: false,
     intensity: null,
     plan: null,
+    ticket: 0,
     gemini: null
   };
 
@@ -1348,6 +1413,7 @@
       intensity: st.intensity,
       safetyUnknown: st.safetyUnknown
     }, cfg);
+    st.ticket = takeTicket();
 
     await say('정리됐어요. 원장님께 보여 드릴 요약과 함께 아래에 정리해 두었어요.', { force:true });
     await wait(300);
@@ -1469,6 +1535,7 @@
 
       '<div class="ractions">' +
         '<button class="btn btn--primary" type="button" id="nextPatient">다음 환자분 · 처음으로</button>' +
+        '<button class="btn btn--ghost btn--print" type="button" id="printReceipt">🖨️ 접수표 출력</button>' +
         '<button class="btn btn--ghost" type="button" id="seeChat">상담 다시 보기</button>' +
         '<button class="btn btn--ghost" type="button" id="copySummary">요약 복사</button>' +
       '</div>' +
@@ -1511,6 +1578,121 @@
     lines.push('보조: ' + s.name);
     lines.push('※ 원장님 진찰 후 최종 확인 필요');
     return lines.join('\n');
+  }
+
+  /* ---------------- 접수표 (80mm 감열지) ---------------- */
+  var TICKET_KEY = 'ivc.ticket';
+
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate());
+  }
+  function readTicket(){
+    try {
+      var o = JSON.parse(LS.get(TICKET_KEY) || 'null');
+      return { d: String((o && o.d) || ''), n: Number(o && o.n) || 0 };
+    } catch (e){ return { d:'', n:0 }; }
+  }
+  function writeTicket(o){ LS.set(TICKET_KEY, JSON.stringify(o)); }
+  function takeTicket(){
+    var today = todayKey();
+    var old = readTicket();
+    var n = (old.d === today) ? old.n + 1 : 1;
+    writeTicket({ d: today, n: n });
+    return n;
+  }
+  function todayTicketNo(){
+    var old = readTicket();
+    return old.d === todayKey() ? old.n : 0;
+  }
+  function ticketLabel(n){
+    return ('00' + (Number(n) || 0)).slice(-3);
+  }
+  function paintTicketNow(){
+    var el = $('#ticketNow');
+    if (!el) return;
+    var n = todayTicketNo();
+    el.textContent = n
+      ? '오늘 ' + ticketLabel(n) + '번까지 발행했어요'
+      : '오늘 발행한 접수표가 없어요 (001부터 시작)';
+  }
+
+  function rcRows(plan){
+    var rows = [
+      ['주 증상', plan.tags.join(' · ') || '-'],
+      ['기간', plan.durationLabel || '미확인'],
+      ['생활', plan.patternLabels.join(' · ') || '-']
+    ];
+    return rows.map(function (r){
+      return '<div class="rc-row"><span class="rc-row__k">' + esc(r[0]) + '</span>' +
+        '<span class="rc-row__v">' + esc(r[1]) + '</span></div>';
+    }).join('');
+  }
+
+  function rcSafety(plan){
+    if (plan.flagItems.length){
+      return '<div class="rc-flags">' + plan.flagItems.map(function (f){
+        return '<span class="rc-flag' + (f.level === 'strong' ? ' rc-flag--strong' : '') + '">' + esc(f.label) + '</span>';
+      }).join('') + '</div>';
+    }
+    if (plan.safetyUnknown) return '<div class="rc-flags"><span class="rc-flag rc-flag--strong">확인 미응답</span></div>';
+    return '<div class="rc-safe">해당 사항 없음</div>';
+  }
+
+  function rcNotes(plan){
+    if (!plan.notes.length) return '';
+    return '<div class="rc-warns">' + plan.notes.map(function (n){
+      return '<div class="rc-warn' + (n.level === 'strong' ? ' rc-warn--strong' : '') + '">' +
+        '<span class="rc-warn__h">' + (n.level === 'strong' ? '■ 복용·조제 전 필수 확인 — ' : '■ 주의 — ') + esc(n.title) + '</span>' +
+        esc(n.text) + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function renderReceipt(plan){
+    var p = plan.primary, s = plan.secondary;
+    var comps = p.components.length ? p.components.join(' · ') : '제한 성분 제외 후 원장님 상담';
+    var removed = p.removed.length ? '<div class="rc-ing rc-ing--off">' + esc(p.removed.join(' · ')) + ' 제외</div>' : '';
+    var badges = p.badges.length ? '<div class="rc-ing rc-ing--off">' + esc(p.badges.join(' · ')) + '</div>' : '';
+    var sLine = s.components.length ? s.components.join(' · ') : '제한 성분 제외 후 원장님 상담';
+    var sOff = s.removed.length ? ' (' + s.removed.join(' · ') + ' 제외)' : '';
+
+    return '' +
+      '<div class="rc-clinic">' + esc(cfg.clinic) + '</div>' +
+      '<h1 class="rc-title">수액 사전 상담 접수표</h1>' +
+      '<p class="rc-when">' + esc(plan.atFull || plan.at) + '</p>' +
+      '<div class="rc-no"><span class="rc-no__k">접수번호</span><span class="rc-no__v">' + ticketLabel(st.ticket) + '</span></div>' +
+      '<div class="rc-rows">' + rcRows(plan) + '</div>' +
+      '<div class="rc-sec"><div class="rc-k">안전 확인</div>' + rcSafety(plan) + '</div>' +
+      rcNotes(plan) +
+      '<div class="rc-sec"><div class="rc-k">1순위 추천 코스</div>' +
+        '<div class="rc-course">' + esc(p.name) + '</div>' +
+        '<div class="rc-ing">' + esc(comps) + '</div>' + removed + badges +
+        '<div class="rc-ing rc-ing--sub">' + esc(p.base) + ' · ' + esc(p.time) + '</div>' +
+      '</div>' +
+      '<div class="rc-sec"><div class="rc-k">함께 볼 코스</div>' +
+        '<div class="rc-course rc-course--sm">' + esc(s.name) + '</div>' +
+        '<div class="rc-ing">' + esc(sLine + sOff) + '</div>' +
+      '</div>' +
+      '<div class="rc-foot">※ 원장님 진찰 후 최종 확인이 필요합니다.</div>' +
+      '<div class="rc-foot2">진단이 아닌 사전 상담 정리 · 접수처에서 원장님께 전달</div>';
+  }
+
+  function printReceipt(){
+    if (!st.plan) return;
+    if (!st.ticket) st.ticket = takeTicket();
+    var host = $('#receiptOut');
+    if (!host) return;
+    host.innerHTML = renderReceipt(st.plan);
+    if (typeof window.print !== 'function'){
+      toast('이 화면에서는 인쇄 창을 열 수 없어요 · 크롬에서 열어 주세요');
+      return;
+    }
+    try {
+      window.print();
+    } catch (e){
+      toast('인쇄 창을 열지 못했어요 · 크롬에서 열어 주세요');
+    }
   }
 
   /* ---------------- gemini (optional) ---------------- */
@@ -1666,6 +1848,7 @@
     st.safetyUnknown = false;
     st.intensity = null;
     st.plan = null;
+    st.ticket = 0;
     st.gemini = null;
     thread.innerHTML = '';
     $('#resultInner').innerHTML = '';
@@ -1719,6 +1902,7 @@
       return;
     }
     if (t.closest('#copySummary')){ openSummary(); return; }
+    if (t.closest('#printReceipt')){ printReceipt(); return; }
   });
 
   /* ---------------- summary modal ---------------- */
@@ -1774,6 +1958,7 @@
     $('#cfgKey').value = cfg.key || '';
     $('#cfgStatus').textContent = '';
     $('#cfgStatus').className = 'cfg-status';
+    paintTicketNow();
     renderCourseFields();
     modal.hidden = false;
   }
@@ -1835,6 +2020,12 @@
     $('#clinicLabel').textContent = cfg.clinic;
     if (!resultView.hidden && st.plan) paintResult();
     toast('샘플 기본값으로 되돌렸어요');
+  });
+
+  $('#cfgTicketReset').addEventListener('click', function (){
+    writeTicket({ d: todayKey(), n: 0 });
+    paintTicketNow();
+    toast('오늘 접수번호를 001부터로 돌렸어요');
   });
 
   $('#cfgTest').addEventListener('click', function (){
