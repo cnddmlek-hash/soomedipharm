@@ -349,6 +349,15 @@
   .cfg-status.is-err{color:var(--rose)}
   .cfg-sep{margin:18px 0 12px;border:0;border-top:1px dashed var(--line)}
 
+  /* summary modal */
+  #sumText{
+    width:100%;min-height:230px;resize:vertical;background:#FFFDFB;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;
+    font-family:inherit;font-size:13.2px;line-height:1.65;
+    -webkit-user-select:text;user-select:text;white-space:pre-wrap;
+  }
+  #sumText:focus{outline:none;border-color:var(--coral)}
+
   .toast{
     position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:80;
     background:#2E2A26;color:#fff;font-size:13px;font-weight:600;padding:11px 17px;border-radius:99px;
@@ -467,6 +476,23 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
+
+<!-- ================= summary (copy) modal ================= -->
+<div class="modal" id="summaryModal" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <div class="modal__head">
+      <div><h2 id="sumTitle">상담 요약</h2></div>
+      <button class="x-btn" id="sumClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal__lead">접수처·원장님께 전달할 요약이에요. 글자를 꾸욱 눌러 직접 복사하셔도 돼요.</p>
+    <textarea id="sumText" readonly aria-label="상담 요약 글"></textarea>
+    <div class="modal__foot">
+      <span class="spacer"></span>
+      <button class="btn btn--ghost" id="sumCopy" type="button">복사</button>
+      <button class="btn btn--primary" id="sumDone" type="button" style="flex:none;min-width:86px">닫기</button>
+    </div>
+  </div>
+</div>
 
 <!-- ================= core engine (data + pure logic, no DOM) ================= -->
 <script id="iv-core">
@@ -1692,27 +1718,36 @@
       scrollDown();
       return;
     }
-    if (t.closest('#copySummary')){
-      var text = plainSummary(st.plan);
-      var done = function (){ toast('요약을 복사했어요'); };
-      var fail = function (){ toast('복사가 막혔어요. 화면을 직접 보여 주세요.'); };
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done).catch(function (){
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); done(); } catch (err) { fail(); }
-          document.body.removeChild(ta);
-        });
-      } else {
-        var ta2 = document.createElement('textarea');
-        ta2.value = text;
-        document.body.appendChild(ta2);
-        ta2.select();
-        try { document.execCommand('copy'); done(); } catch (err) { fail(); }
-        document.body.removeChild(ta2);
-      }
+    if (t.closest('#copySummary')){ openSummary(); return; }
+  });
+
+  /* ---------------- summary modal ---------------- */
+  var sumModal = $('#summaryModal');
+
+  function openSummary(){
+    if (!st.plan) return;
+    var el = $('#sumText');
+    el.value = plainSummary(st.plan);
+    sumModal.hidden = false;
+    try { el.focus(); el.select(); } catch (e) {}
+  }
+  function closeSummary(){ sumModal.hidden = true; }
+
+  $('#sumClose').addEventListener('click', closeSummary);
+  $('#sumDone').addEventListener('click', closeSummary);
+  sumModal.addEventListener('click', function (e){ if (e.target === sumModal) closeSummary(); });
+  $('#sumCopy').addEventListener('click', function (){
+    var el = $('#sumText');
+    var text = el.value;
+    var done = function (){ toast('요약을 복사했어요'); };
+    var fallback = function (){
+      try { el.focus(); el.select(); document.execCommand('copy'); done(); }
+      catch (err) { toast('글자를 눌러 직접 복사해 주세요'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
     }
   });
 
@@ -1750,6 +1785,7 @@
   modal.addEventListener('click', function (e){ if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e){
     if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (e.key === 'Escape' && !sumModal.hidden) closeSummary();
   });
 
   $('#cfgSave').addEventListener('click', function (){
