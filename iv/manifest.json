@@ -1,0 +1,21 @@
+{
+  "name": "수액 AI 사전 상담",
+  "short_name": "수액상담",
+  "description": "병의원 대기실용 AI 사전 컨디션 상담 · 원장님·간호사 확인용 요약",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FBF7F2",
+  "theme_color": "#FBF7F2",
+  "categories": ["medical", "health", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

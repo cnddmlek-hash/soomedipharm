@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수액상담">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="병의원 대기실용 AI 사전 컨디션 상담 · 원장님·간호사 확인용 요약">
+<meta name="robots" content="noindex,nofollow">
+<title>수액 AI 사전 상담</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root{
+    --bg:#FBF7F2;
+    --bg-2:#F4ECE3;
+    --card:#FFFFFF;
+    --ink:#2E2A26;
+    --ink-2:#6E655D;
+    --ink-3:#9C928A;
+    --line:#EDE3D8;
+    --coral:#E8766A;
+    --coral-d:#D35F53;
+    --coral-1:#FDEDE8;
+    --peach:#F9D2C2;
+    --mint:#59B7A2;
+    --mint-d:#23735F;
+    --mint-1:#E7F5F0;
+    --amber:#B8781F;
+    --amber-1:#FBF1DF;
+    --rose:#B8483F;
+    --rose-1:#FBEAE7;
+    --shadow:0 12px 28px rgba(120,98,76,.10);
+    --shadow-s:0 2px 8px rgba(120,98,76,.07);
+    --r-l:24px;
+    --r-m:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{color-scheme:light;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(900px 420px at 8% -12%, rgba(232,118,106,.13), transparent 62%),
+      radial-gradient(760px 420px at 100% 0%, rgba(89,183,162,.12), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+  .shell{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;gap:11px;padding:12px 16px 8px;flex:none}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .logo{
+    width:38px;height:38px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(150deg,#F59A88,#D9604F);
+    box-shadow:0 6px 14px rgba(211,95,83,.26);
+  }
+  .logo svg{width:21px;height:21px;display:block}
+  .brand__txt{min-width:0}
+  .clinic{
+    margin:0 0 1px;font-size:11.5px;font-weight:800;color:var(--mint-d);
+    display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .clinic::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--mint);flex:none}
+  .brand h1{margin:0;font-size:clamp(16px,3.4vw,19px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .topbar__act{display:flex;gap:7px;flex:none}
+  .ghost-btn{
+    font-size:12px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.9);
+    border:1px solid var(--line);border-radius:99px;padding:9px 12px;cursor:pointer;
+    white-space:nowrap;box-shadow:var(--shadow-s);transition:transform .12s,color .15s;
+  }
+  .ghost-btn:active{transform:scale(.95)}
+  .ghost-btn:hover{color:var(--ink)}
+  .ghost-btn--icon{padding:9px 11px}
+
+  /* ---------- rail ---------- */
+  .rail{padding:2px 16px 10px;flex:none}
+  .rail__track{height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+  .rail__fill{
+    display:block;height:100%;width:6%;border-radius:99px;
+    background:linear-gradient(90deg,var(--coral),#F5A793);
+    transition:width .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .rail__steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 0;padding:0}
+  .rail__steps li{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-3);min-width:0}
+  .rail__steps b{
+    display:grid;place-items:center;width:18px;height:18px;border-radius:50%;flex:none;
+    background:var(--bg-2);color:var(--ink-3);font-size:10.5px;font-weight:800;transition:.2s;
+  }
+  .rail__steps span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rail__steps li.is-active{color:var(--ink)}
+  .rail__steps li.is-active b{background:var(--coral);color:#fff;box-shadow:0 3px 8px rgba(232,118,106,.36)}
+  .rail__steps li.is-done b{background:var(--mint-1);color:var(--mint-d)}
+
+  /* ---------- chat ---------- */
+  .chat{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 10px;scroll-behavior:smooth}
+  .thread{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:11px;padding-bottom:6px}
+
+  .msg{display:flex;gap:9px;align-items:flex-end;animation:pop .3s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+  .msg--me{flex-direction:row-reverse}
+  .av{
+    width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+    background:linear-gradient(150deg,#F7A08F,#E06B5C);box-shadow:0 5px 12px rgba(232,118,106,.28);
+  }
+  .av svg{width:19px;height:19px;display:block}
+  .av::after{
+    content:'';position:absolute;inset:-3px;border-radius:50%;
+    border:2px solid rgba(232,118,106,.26);animation:ring 2.6s ease-out infinite;
+  }
+  @keyframes ring{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+  .bubble{
+    max-width:min(84%,580px);background:var(--card);border:1px solid rgba(237,227,216,.95);
+    border-radius:18px 18px 18px 6px;padding:12px 15px;font-size:14.8px;line-height:1.62;
+    box-shadow:var(--shadow-s);word-break:keep-all;white-space:pre-line;
+  }
+  .bubble b.hl{color:var(--coral-d);font-weight:800}
+  .msg--me .bubble{
+    background:linear-gradient(135deg,#EE8779,#D9604F);color:#fff;border:0;
+    border-radius:18px 18px 6px 18px;box-shadow:0 8px 18px rgba(217,96,79,.24);
+  }
+  .msg--me .bubble b.hl{color:#FFF3EF}
+  .bubble--hint{
+    background:#FFFDFA;border-style:dashed;color:var(--ink-3);font-size:13.4px;
+    box-shadow:none;line-height:1.55;
+  }
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--coral);opacity:.45;animation:td .95s infinite ease-in-out}
+  .typing i:nth-child(2){animation-delay:.15s}
+  .typing i:nth-child(3){animation-delay:.3s}
+  @keyframes td{0%,100%{transform:translateY(2px);opacity:.35}45%{transform:translateY(-3px);opacity:1}}
+
+  /* analysis card inside thread */
+  .ana{
+    background:linear-gradient(180deg,#FFF9F6,#FFFFFF 58%);
+    border:1.5px solid rgba(232,118,106,.26);border-radius:var(--r-l);
+    padding:16px 16px 13px;box-shadow:var(--shadow);max-width:560px;
+  }
+  .ana__head{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--coral-d)}
+  .spin{
+    width:15px;height:15px;border-radius:50%;flex:none;
+    border:2px solid rgba(232,118,106,.28);border-top-color:var(--coral);
+    animation:sp .8s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .ana__list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+  .ana__list li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;opacity:.38;transition:opacity .3s}
+  .ana__list li.is-on{opacity:1}
+  .ana__dot{
+    width:18px;height:18px;border-radius:50%;margin-top:1px;
+    border:2px solid var(--bg-2);background:var(--bg-2);
+    display:grid;place-items:center;font-size:10px;color:transparent;font-weight:900;
+  }
+  .ana__list li.is-on .ana__dot{border-color:var(--coral);background:#fff;animation:sp .9s linear infinite;border-top-color:transparent}
+  .ana__list li.is-done .ana__dot{background:var(--mint);border:2px solid var(--mint);color:#fff;animation:none}
+  .ana__k{font-size:13.6px;font-weight:700;color:var(--ink);line-height:1.4}
+  .ana__d{display:block;font-size:12.4px;color:var(--ink-2);margin-top:2px;line-height:1.5}
+
+  /* ---------- composer ---------- */
+  .composer{flex:none;padding:6px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 76%,rgba(251,247,242,0))}
+  .composer__inner{max-width:820px;margin:0 auto}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 9px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1.5px solid var(--line);border-radius:99px;
+    padding:9px 14px;font-size:13.4px;font-weight:700;color:var(--ink);cursor:pointer;
+    box-shadow:var(--shadow-s);transition:transform .12s,border-color .15s,background .15s,color .15s;
+  }
+  .chip span{font-size:15px;line-height:1}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--coral);background:var(--coral-1);color:var(--coral-d)}
+  .chip[data-flag="none"][aria-pressed="true"]{border-color:var(--mint);background:var(--mint-1);color:var(--mint-d)}
+
+  .bundle{
+    width:100%;margin:0 0 9px;border:0;border-radius:16px;padding:13px;cursor:pointer;
+    background:linear-gradient(135deg,#EE8779,var(--coral-d));color:#fff;
+    font-size:14.5px;font-weight:800;box-shadow:0 10px 22px rgba(211,95,83,.24);
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .bundle:active{transform:scale(.99)}
+  .inputrow{
+    display:flex;gap:8px;align-items:flex-end;background:#fff;border:1.5px solid var(--line);
+    border-radius:20px;padding:7px 7px 7px 15px;box-shadow:var(--shadow);
+  }
+  .inputrow:focus-within{border-color:var(--coral);box-shadow:0 0 0 4px rgba(232,118,106,.12),var(--shadow)}
+  #inp{
+    flex:1;border:0;outline:none;resize:none;background:transparent;color:var(--ink);
+    font-family:inherit;font-size:15px;line-height:1.5;max-height:104px;padding:8px 0;min-height:20px;
+  }
+  #inp::placeholder{color:var(--ink-3)}
+  .send{
+    width:42px;height:42px;flex:none;border:0;border-radius:15px;cursor:pointer;
+    background:linear-gradient(135deg,#EE8779,var(--coral-d));color:#fff;font-size:17px;
+    display:grid;place-items:center;box-shadow:0 6px 14px rgba(211,95,83,.3);
+    transition:transform .12s,opacity .15s;
+  }
+  .send:active{transform:scale(.94)}
+  .send:disabled{opacity:.4;box-shadow:none}
+  .priv{margin:8px 2px 0;font-size:11.4px;color:var(--ink-3);text-align:center}
+
+  /* ---------- back bar ---------- */
+  .backbar{flex:none;display:flex;justify-content:center;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}
+  .backbar .btn{flex:none;font-size:13.6px;padding:12px 18px}
+
+  /* ---------- result ---------- */
+  .result{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(22px + env(safe-area-inset-bottom))}
+  .result__inner{max-width:1020px;margin:0 auto;padding-top:2px}
+  .rhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:2px 0 14px}
+  .rbadge{
+    display:inline-flex;align-items:center;gap:6px;background:var(--mint-1);color:var(--mint-d);
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:99px;
+  }
+  .rat{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+  .rgrid{display:grid;gap:15px}
+  @media (min-width:900px){.rgrid{grid-template-columns:1.04fr .96fr;align-items:start;gap:18px}}
+
+  .card{background:var(--card);border-radius:var(--r-l);padding:19px;box-shadow:var(--shadow);border:1px solid rgba(237,227,216,.85)}
+  .card + .card{margin-top:13px}
+
+  .op{display:flex;gap:11px;align-items:flex-start}
+  .op__body{min-width:0}
+  .op__k{margin:0 0 5px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--coral-d)}
+  .op__t{margin:0;font-size:14.6px;line-height:1.68;color:var(--ink)}
+  .op__ai{margin:11px 0 0;padding:11px 13px;border-radius:14px;background:#FFFDFA;border:1px dashed var(--line);font-size:13.2px;color:var(--ink-2);line-height:1.6}
+
+  .card--primary{
+    border:1.5px solid rgba(232,118,106,.3);
+    background:linear-gradient(180deg,#FFF9F6 0%,#FFFFFF 46%);
+    position:relative;overflow:hidden;
+  }
+  .card--primary::after{
+    content:'';position:absolute;right:-44px;top:-44px;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,118,106,.14),transparent 68%);
+  }
+  .badge-1{
+    display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;
+    font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:99px;
+  }
+  .course-name{margin:12px 0 0;font-size:clamp(20px,4.2vw,25px);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+  .course-blurb{margin:7px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.6}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .pill{display:inline-flex;align-items:center;gap:4px;background:var(--mint-1);color:#2C7C69;font-size:12.4px;font-weight:700;padding:6px 10px;border-radius:99px;line-height:1.3}
+  .pill--off{background:var(--bg-2);color:var(--ink-3);text-decoration:line-through;font-weight:600}
+  .pill--soft{background:#F6F1EA;color:var(--ink-2);font-weight:600}
+  .pill--warn{background:var(--amber-1);color:var(--amber)}
+  .pill--strong{background:var(--rose-1);color:var(--rose)}
+  .meta-line{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:12.6px;color:var(--ink-2);flex-wrap:wrap}
+  .base-tag{background:#F4F7F5;color:#3E6B5F;border:1px dashed rgba(89,183,162,.5);border-radius:8px;padding:4px 8px;font-size:11.6px;font-weight:600}
+  .price-row{display:flex;align-items:baseline;gap:9px;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .price-label{font-size:12px;font-weight:800;color:var(--ink-3)}
+  .price{font-size:18px;font-weight:800;color:var(--coral-d)}
+
+  .sec__k{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--mint-d)}
+  .sec__n{margin:0 0 6px;font-size:18px;font-weight:800;line-height:1.3}
+  .sec__c{margin:0;font-size:13.2px;color:var(--ink-2);line-height:1.55}
+
+  .note{display:flex;gap:9px;padding:12px 13px;border-radius:14px;font-size:13.2px;line-height:1.55;margin-top:9px}
+  .note b{display:block;font-size:13.2px;font-weight:800;margin-bottom:2px}
+  .note--caution{background:var(--amber-1);color:#7A5312}
+  .note--strong{background:var(--rose-1);color:#8A3A32}
+  .notes__k{margin:14px 0 2px;font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--ink-3)}
+  .notice{margin-top:14px;background:#FFFDF9;border:1px solid var(--line);border-radius:var(--r-m);padding:13px 15px;font-size:13.2px;color:var(--ink-2);line-height:1.62}
+  .notice b{color:var(--ink)}
+
+  /* handover */
+  .hv{background:#FBFFFD;border:1.5px dashed rgba(89,183,162,.55);border-radius:var(--r-l);padding:17px 17px 14px;box-shadow:0 10px 24px rgba(89,183,162,.09)}
+  @media (min-width:900px){.hv{position:sticky;top:12px}}
+  .hv__head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid rgba(89,183,162,.24)}
+  .hv__title{margin:0;font-size:12.2px;font-weight:800;color:var(--mint-d)}
+  .hv__at{font-size:11.2px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hv__row{display:grid;grid-template-columns:58px 1fr;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(89,183,162,.18)}
+  .hv__row:last-of-type{border-bottom:0}
+  .hv__k{font-size:11.6px;font-weight:800;color:#4E8E7E;padding-top:3px}
+  .hv__v{font-size:13.4px;line-height:1.5;color:var(--ink);min-width:0;word-break:keep-all}
+  .hv__v b{font-weight:800}
+  .hv__sub{font-size:12.2px;color:var(--ink-2)}
+  .hv__chips{display:flex;flex-wrap:wrap;gap:5px}
+  .hv__foot{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(89,183,162,.24);font-size:11.4px;color:var(--ink-3);line-height:1.55}
+  .hv__ok{color:var(--mint-d);font-weight:700}
+  .hv__empty{color:var(--ink-3);font-size:12.6px}
+
+  .ractions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    font-size:15px;font-weight:800;border-radius:16px;border:1.5px solid transparent;padding:15px 19px;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .12s,box-shadow .15s,background .15s,color .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn--primary{background:linear-gradient(135deg,#EE8779,var(--coral-d));color:#fff;box-shadow:0 12px 24px rgba(211,95,83,.26);flex:1 1 220px}
+  .btn--ghost{background:#fff;border-color:var(--line);color:var(--ink-2);box-shadow:var(--shadow-s);flex:none}
+  .legal{margin:16px 2px 0;font-size:11.4px;line-height:1.65;color:var(--ink-3)}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(46,42,38,.42)}
+  .modal__panel{
+    width:min(640px,100%);max-height:min(88vh,800px);overflow:auto;background:#fff;
+    border-radius:26px;padding:22px 20px;box-shadow:0 24px 60px rgba(50,38,30,.28);
+  }
+  .modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .modal__head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .x-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:15px;cursor:pointer;display:grid;place-items:center}
+  .modal__lead{margin:0 0 15px;font-size:12.8px;color:var(--ink-2);line-height:1.6}
+  .field{display:block;margin:0 0 13px}
+  .field__k{display:block;font-size:12.2px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+  .field__d{display:block;font-size:11.4px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+  input[type="text"],input[type="password"]{
+    width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#FFFDFB;
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+  }
+  input[type="text"]:focus,input[type="password"]:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(232,118,106,.13)}
+  .switch{display:flex;align-items:center;gap:11px;background:#FFFDFB;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 0 10px;cursor:pointer}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch__ui{flex:none;width:44px;height:26px;border-radius:99px;background:#E3DAD0;position:relative;transition:background .18s}
+  .switch__ui::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s}
+  .switch input:checked + .switch__ui{background:var(--mint)}
+  .switch input:checked + .switch__ui::after{transform:translateX(18px)}
+  .switch__t{font-size:13.6px;font-weight:700;color:var(--ink)}
+  .switch__d{display:block;font-size:11.4px;font-weight:500;color:var(--ink-3);margin-top:2px;line-height:1.45}
+  .cfg-course{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 9px;background:#FFFDFB}
+  .cfg-course__h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .cfg-num{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--coral-1);color:var(--coral-d);font-size:11px;font-weight:800;flex:none}
+  .cfg-course__t{font-size:12.2px;font-weight:800;color:var(--ink-2)}
+  .cfg-row{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center;margin-top:6px}
+  .cfg-row span{font-size:11.6px;font-weight:600;color:var(--ink-3)}
+  .cfg-row input{font-size:13.6px;padding:9px 11px}
+  .modal__foot{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .modal__foot .btn{font-size:13.8px;padding:12px 15px}
+  .modal__foot .spacer{flex:1}
+  .cfg-status{margin:6px 0 0;font-size:12px;line-height:1.5;min-height:1em}
+  .cfg-status.is-ok{color:var(--mint-d)}
+  .cfg-status.is-err{color:var(--rose)}
+  .cfg-sep{margin:18px 0 12px;border:0;border-top:1px dashed var(--line)}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:80;
+    background:#2E2A26;color:#fff;font-size:13px;font-weight:600;padding:11px 17px;border-radius:99px;
+    box-shadow:0 12px 28px rgba(0,0,0,.24);animation:toastIn .22s ease;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  @media (min-width:860px){
+    body{font-size:16.5px}
+    .bubble{font-size:15.4px}
+    .chat,.composer,.result,.topbar,.rail{padding-left:26px;padding-right:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .chat,.result{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.6c3.4 4.3 5.7 7 5.7 9.8A5.7 5.7 0 1 1 6.3 12.4c0-2.8 2.3-5.5 5.7-9.8z" fill="#fff"/><path d="M9.4 14.6a2.9 2.9 0 0 0 2.6 3" stroke="#E8766A" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".75"/></svg>
+      </span>
+      <div class="brand__txt">
+        <p class="clinic" id="clinicLabel">수메디 클리닉 (샘플)</p>
+        <h1>수액 AI 사전 상담</h1>
+      </div>
+    </div>
+    <div class="topbar__act">
+      <button class="ghost-btn" id="resetTop" type="button">↺ 다음 환자</button>
+      <button class="ghost-btn ghost-btn--icon" id="openSettings" type="button" aria-label="병원 설정">⚙️</button>
+    </div>
+  </header>
+
+  <div class="rail">
+    <div class="rail__track"><span class="rail__fill" id="railFill"></span></div>
+    <ol class="rail__steps" id="railSteps">
+      <li data-p="1"><b>1</b><span>증상</span></li>
+      <li data-p="2"><b>2</b><span>기간</span></li>
+      <li data-p="3"><b>3</b><span>생활</span></li>
+      <li data-p="4"><b>4</b><span>안전</span></li>
+    </ol>
+  </div>
+
+  <main class="chat" id="chat">
+    <div class="thread" id="thread"></div>
+  </main>
+
+  <main class="result" id="resultView" hidden>
+    <div class="result__inner" id="resultInner"></div>
+  </main>
+
+  <div class="backbar" id="backBar" hidden>
+    <button class="btn btn--ghost" id="backToResult" type="button">← 정리 결과로 돌아가기</button>
+  </div>
+
+  <div class="composer" id="composer">
+    <div class="composer__inner">
+      <div class="chips" id="chips"></div>
+      <button class="bundle" id="bundleBtn" type="button" hidden></button>
+      <div class="inputrow">
+        <textarea id="inp" rows="1" placeholder="편하게 말씀해 주세요" autocomplete="off" aria-label="상담 내용 입력"></textarea>
+        <button class="send" id="sendBtn" type="button" aria-label="보내기">↑</button>
+      </div>
+      <p class="priv">입력하신 내용은 태블릿에 저장되지 않아요 · 진단이 아닌 사전 상담이에요</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= settings modal ================= -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+    <div class="modal__head">
+      <div><h2 id="cfgTitle">병원 설정</h2></div>
+      <button class="x-btn" id="cfgClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal__lead">병원명과 코스명·가격을 바꿀 수 있어요. 바꾼 내용은 이 태블릿에만 저장되고, 원래 화면은 그대로 남아 있어요.</p>
+
+    <label class="field">
+      <span class="field__k">병원명 (상단에 표시)</span>
+      <input type="text" id="cfgClinic" maxlength="40" placeholder="예: 수메디 클리닉 (샘플)">
+    </label>
+
+    <label class="switch">
+      <input type="checkbox" id="cfgShowPrice">
+      <span class="switch__ui" aria-hidden="true"></span>
+      <span>
+        <span class="switch__t">코스 가격 표시</span>
+        <span class="switch__d">끄면 결과 화면에 금액이 나오지 않아요. (기본: 표시 안 함)</span>
+      </span>
+    </label>
+
+    <div id="courseFields"></div>
+
+    <hr class="cfg-sep">
+    <label class="field">
+      <span class="field__k">Gemini API 키 (선택)</span>
+      <input type="password" id="cfgKey" placeholder="비워 두면 기본 상담 엔진으로만 동작해요" autocomplete="off">
+      <span class="field__d">키를 넣으면 결과 화면의 AI 소견 문장을 한 번 더 다듬어요. 키는 이 태블릿 브라우저(localStorage)에만 저장되고 홈페이지 소스에는 들어가지 않아요. 대신 상담 내용 일부가 구글 서버로 전송돼요.</span>
+    </label>
+    <div class="modal__foot" style="margin-top:2px">
+      <button class="btn btn--ghost" id="cfgTest" type="button">연결 테스트</button>
+      <span class="cfg-status" id="cfgStatus"></span>
+    </div>
+
+    <div class="modal__foot">
+      <button class="btn btn--ghost" id="cfgReset" type="button">기본값으로</button>
+      <span class="spacer"></span>
+      <button class="btn btn--ghost" id="cfgCancel" type="button">닫기</button>
+      <button class="btn btn--primary" id="cfgSave" type="button" style="flex:none;min-width:96px">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- ================= core engine (data + pure logic, no DOM) ================= -->
+<script id="iv-core">
+(function (root) {
+  'use strict';
+
+  /* ---------------- symptom conditions ---------------- */
+  var CONDITIONS = [
+    { id:'fatigue', emoji:'😴', chip:'피곤·무기력', label:'자도 자도 피곤하고 무기력해요', tag:'만성피로', weights:{1:3},
+      kw:[['피곤',2],['피로',2],['무기력',2],['나른',2],['졸리',1],['졸려',1],['지쳐',2],['지침',2],['지친',2],
+          ['힘들',1],['힘드',1],['체력',2],['번아웃',2],['의욕',1],['축처',2],['처지',1],['쓰러',1],['기운',1],['기력',2]] },
+    { id:'cold', emoji:'🤧', chip:'감기 기운', label:'으슬으슬하고 감기 기운이 있어요', tag:'면역·회복', weights:{2:3},
+      kw:[['감기',2],['으슬',2],['오한',2],['콧물',2],['코막',2],['칼칼',2],['목아파',2],['목이아파',2],['몸살',2],
+          ['미열',2],['기침',2],['재채기',2],['열이',1],['환절기',1],['코감기',2]] },
+    { id:'hangover', emoji:'🍷', chip:'숙취·두통', label:'어제 과음해서 속이 울렁이고 머리가 아파요', tag:'숙취·간해독', weights:{3:3},
+      kw:[['술',2],['음주',2],['과음',2],['숙취',2],['해장',2],['울렁',2],['메스꺼',2],['두통',2],['머리아',2],['머리가아',2],
+          ['지끈',2],['회식',1],['알코올',2],['폭음',2],['어제마셨',2],['한잔',1],['소주',2],['맥주',2],['술자리',2]] },
+    { id:'skin', emoji:'✨', chip:'피부 칙칙', label:'피부 톤이 칙칙하고 푸석해요', tag:'미백·항산화', weights:{4:3},
+      kw:[['피부',2],['칙칙',2],['탄력',2],['푸석',2],['건조',1],['잡티',2],['얼굴',1],['광채',2],['미백',2],['안색',2],
+          ['주름',1],['모공',1],['칙칙해',2],['톤',1]] },
+    { id:'muscle', emoji:'💪', chip:'근육 뻐근', label:'운동·야근 후 근육이 뻐근하고 기력이 떨어졌어요', tag:'에너지·활력', weights:{1:2,5:1},
+      kw:[['근육',2],['뻐근',2],['결림',2],['결려',2],['운동',2],['야근',1],['어깨',2],['허리',1],['뭉치',2],['뭉침',2],
+          ['뻣뻣',2],['담이',1],['헬스',2],['몸살근육',2],['저리',1]] },
+    { id:'wellness', emoji:'🌿', chip:'특별한 증상 없음', label:'특별한 증상은 없지만 컨디션 관리를 받고 싶어요', tag:'기본 웰니스', weights:{5:3},
+      kw:[['특별',1],['괜찮',1],['그냥',1],['관리',1],['컨디션',1],['건강',1],['예방',1],['보충',1],['없어요',1],['없습니다',1]] }
+  ];
+
+  /* ---------------- lifestyle patterns ---------------- */
+  var PATTERNS = [
+    { id:'sleep', emoji:'🌙', label:'수면 부족', weights:{1:2}, kw:[['잠을못',2],['못잤',2],['못자',2],['수면',2],['불면',2],['새벽',1],['잠이부족',2],['잠부족',2],['잠을',1]] },
+    { id:'overwork', emoji:'💻', label:'잦은 야근·스트레스', weights:{1:2,2:1}, kw:[['야근',2],['스트레스',2],['회사',1],['업무',1],['일이많',2],['과로',2],['바빠',1],['마감',1]] },
+    { id:'season', emoji:'🍂', label:'환절기 체력 저하', weights:{2:2}, kw:[['환절기',2],['날씨',1],['추워',1],['쌀쌀',2],['계절',1],['일교차',2]] },
+    { id:'drink', emoji:'🍻', label:'잦은 회식·음주', weights:{3:2}, kw:[['회식',2],['음주',1],['술자리',2],['자주마',2],['매일마',2],['술을많',2]] },
+    { id:'dry', emoji:'☀️', label:'피부 건조·자외선', weights:{4:2}, kw:[['자외선',2],['햇빛',2],['야외',1],['건조',1],['선크림',1],['피부가건',2]] },
+    { id:'none', emoji:'🙂', label:'딱히 없어요', weights:{5:1}, kw:[['딱히',1],['없어요',1],['없습니다',1],['그냥',1]] }
+  ];
+
+  /* ---------------- safety flags ---------------- */
+  var FLAGS = [
+    { id:'diabetes', label:'당뇨·혈당 관리 중', short:'당뇨', kw:['당뇨','혈당','인슐린','혈당관리'] },
+    { id:'pregnant', label:'임신 중 또는 수유 중', short:'임신·수유', kw:['임신','수유','임신중','출산','태아'] },
+    { id:'heart', label:'신장·심장 질환', short:'신장·심장', kw:['신장','콩팥','심장','혈압','부정맥','심부전','투석'] },
+    { id:'allergy', label:'약물 알레르기 있음', short:'알레르기', kw:['알레르기','알러지','두드러기','아나필락시','쇼크'] },
+    { id:'none', label:'해당 사항 없음', short:'해당 없음', hint:'대부분의 경우', kw:['해당없','아무것도없','없어요','없습니다','없음','다없'] }
+  ];
+
+  /* ---------------- durations ---------------- */
+  var DURATIONS = [
+    { id:'today', emoji:'🌤', label:'오늘 아침부터', short:'오늘부터',
+      say:'오늘부터 시작됐다면 오늘 한 번 컨디션을 챙기는 걸로 충분해요.',
+      kw:[['오늘',2],['아침부터',2],['방금',2],['지금',1],['막시작',2]] },
+    { id:'days', emoji:'📅', label:'2~3일 됐어요', short:'2~3일',
+      say:'며칠 이어지셨으면 몸이 회복할 틈을 못 얻었다는 신호예요. 수분·전해질을 든든히 채우는 편이 좋아요.',
+      kw:[['이틀',2],['사흘',2],['3일',2],['2일',2],['며칠',2],['어제부터',2],['그저께',2],['이삼일',2]] },
+    { id:'week', emoji:'🗓', label:'일주일 넘었어요', short:'1주일 이상',
+      say:'일주일 넘게 이어지고 있다면 짧은 휴식만으로는 부족할 수 있어요. 오늘 원장님 진찰과 함께 보시는 걸 권해요.',
+      kw:[['일주일',2],['1주',2],['7일',2],['열흘',2],['보름',2],['2주',2],['몇주',2]] },
+    { id:'month', emoji:'🌙', label:'한 달 넘게 계속', short:'한 달 이상',
+      say:'한 달 넘게 이어지는 피로감은 원인을 한 번 짚어보시는 게 좋아요. 오늘 상담 때 원장님께 꼭 말씀해 보세요.',
+      kw:[['한달',2],['1개월',2],['오래',2],['만성',2],['몇달',2],['석달',2],['두달',2]] },
+    { id:'unknown', emoji:'🤔', label:'잘 모르겠어요', short:'기간 미확인',
+      say:'기간이 기억나지 않으시면 오늘 컨디션 기준으로 정리할게요.',
+      kw:[['모르',2],['글쎄',2],['기억',1],['얼마나',1]] }
+  ];
+
+  /* ---------------- 5 IV courses ---------------- */
+  var COURSES = [
+    { id:1, name:'활력·피로 회복 코스',
+      components:['마이어스 칵테일','비타민 B·C','마그네슘'],
+      base:'생리식염수 0.9% 기반', sugar:true, time:'약 40분',
+      mood:'피로·기력 보충',
+      blurb:'피로가 쌓였을 때 원내에서 가장 많이 찾는 기본 조합이에요.' },
+    { id:2, name:'면역·감기 회복 코스',
+      components:['고용량 비타민 C','아미노산'],
+      base:'생리식염수 0.9% 기반', sugar:false, time:'약 35분',
+      mood:'면역·회복',
+      blurb:'으슬으슬한 시기에 자주 찾는 회복 조합이에요.' },
+    { id:3, name:'숙취·간 기능 케어 코스',
+      components:['글루타치온','타우린','수분·전해질'],
+      base:'생리식염수 0.9% 기반', sugar:false, time:'약 40분',
+      mood:'숙취·간 부담 케어',
+      blurb:'음주 다음 날 수분과 전해질을 채우는 조합이에요.' },
+    { id:4, name:'광채·항산화 케어 코스',
+      components:['글루타치온 [백옥]','티옥트산 [신데렐라]','비타민 C'],
+      base:'생리식염수 0.9% (티옥트산 단독 희석)', sugar:false, time:'약 45분',
+      mood:'피부 톤·항산화',
+      blurb:'피부 톤과 항산화를 함께 보는 조합이에요.' },
+    { id:5, name:'데일리 웰니스 베이직 코스',
+      components:['수분·전해질','비타민 B군'],
+      base:'생리식염수 0.9% 기반', sugar:false, time:'약 30분',
+      mood:'수분·기본 컨디션',
+      blurb:'특별한 증상이 없어도 컨디션 관리로 가볍게 찾는 조합이에요.' }
+  ];
+
+  var SECONDARY_FALLBACK = { 1:5, 2:5, 3:5, 4:1, 5:1 };
+
+  var NOTES = {
+    diabetes:{ level:'caution', title:'당뇨·혈당 관리 중',
+      text:'고농도 포도당 수액은 피하고 생리식염수 기반으로 조제해요. 조제 전 원장님 확인이 필요해요.' },
+    pregnant:{ level:'strong', title:'임신·수유 중',
+      text:'티옥트산(신데렐라)·고용량 비타민 등 제한 성분은 빼고 조제하며, 원장님 상담 후 진행해요.' },
+    heart:{ level:'strong', title:'신장·심장 질환',
+      text:'주입 속도와 용량 조절이 필요해요. 원장님 확인 전에는 진행하지 않아요.' },
+    allergy:{ level:'caution', title:'약물 알레르기',
+      text:'조제 전 성분을 한 번 더 확인해요. 접수처·수액실 선생님께 꼭 알려 주세요.' }
+  };
+
+  var FLAG_SAY = {
+    diabetes:'당뇨가 있으시면 포도당 수액은 빼고 조제해야 해요. 조제 전 원장님이 한 번 더 확인하십니다.',
+    pregnant:'임신·수유 중이시면 티옥트산(신데렐라)은 빼고 조제해요. 이 부분은 원장님 확인 후에 진행합니다.',
+    heart:'신장·심장 질환이 있으시면 주입 속도와 용량을 조절해야 해요. 원장님 확인 전에는 시작하지 않아요.',
+    allergy:'약물 알레르기가 있으시면 조제 전에 성분을 한 번 더 확인해요. 접수처 선생님께도 꼭 말씀해 주세요.',
+    none:'해당 사항 없음으로 확인했어요. 그럼 안전한 기본 조합으로 정리할게요.'
+  };
+
+  var TOP_SAY = {
+    fatigue:'기운이 바닥난 날엔 수분과 비타민으로 기력을 채우는 조합을 원내에서 많이 찾으세요.',
+    cold:'으슬으슬할 땐 면역과 회복을 먼저 챙기는 조합이 잘 맞아요.',
+    hangover:'음주 다음 날엔 수분·전해질을 먼저 채우고 간 부담을 덜어 주는 조합이 좋아요.',
+    skin:'피부 톤과 항산화를 함께 보는 조합이 잘 맞아요.',
+    muscle:'근육이 뻐근할 땐 마그네슘과 비타민 B군을 함께 보는 조합이 좋아요.',
+    wellness:'특별한 증상이 없어도 컨디션 관리로 가볍게 찾으시는 분이 많아요.'
+  };
+
+  var NEGATIONS = ['없','아니','않','아닙','금주','안마시','안마셔','안먹'];
+
+  function compact(s){ return String(s == null ? '' : s).replace(/\s+/g,''); }
+
+  function negatedAt(txt, idx, len){
+    var tail = txt.slice(idx + len, idx + len + 9);
+    for (var i=0;i<NEGATIONS.length;i++){
+      if (tail.indexOf(NEGATIONS[i]) > -1) return true;
+    }
+    return false;
+  }
+
+  /* match keyword list -> hits with negation awareness */
+  function matchWords(txt, list){
+    var hits = [];
+    for (var i=0;i<list.length;i++){
+      var w = list[i];
+      var from = 0;
+      while (true){
+        var idx = txt.indexOf(w, from);
+        if (idx < 0) break;
+        hits.push({ idx: idx, len: w.length, neg: negatedAt(txt, idx, w.length) });
+        from = idx + w.length;
+        if (hits.length > 40) break;
+      }
+    }
+    return hits;
+  }
+
+  function uniq(arr){
+    var out = [];
+    for (var i=0;i<arr.length;i++){ if (out.indexOf(arr[i]) === -1) out.push(arr[i]); }
+    return out;
+  }
+
+  function byId(list, id){
+    for (var i=0;i<list.length;i++){ if (list[i].id === id) return list[i]; }
+    return null;
+  }
+  function courseById(id){ return byId(COURSES, id); }
+  function conditionById(id){ return byId(CONDITIONS, id); }
+  function durationById(id){ return byId(DURATIONS, id); }
+  function patternById(id){ return byId(PATTERNS, id); }
+  function flagById(id){ return byId(FLAGS, id); }
+
+  /* ---------------- free text understanding ---------------- */
+  function parseInput(raw){
+    var txt = compact(raw);
+    var out = {
+      conds: [], condHits: {}, duration: null, intensity: null,
+      patterns: [], flags: [], negFlags: [], noneFlag: false, safetyAnswered: false
+    };
+
+    /* conditions */
+    CONDITIONS.forEach(function (c){
+      var strong = 0, soft = 0;
+      (c.kw || []).forEach(function (pair){
+        var hits = matchWords(txt, [pair[0]]);
+        hits.forEach(function (h){ if (h.neg) return; if (pair[1] >= 2) strong += pair[1]; else soft += 1; });
+      });
+      var score = strong + soft;
+      if (score >= 2){ out.conds.push(c.id); out.condHits[c.id] = score; }
+    });
+
+    /* intensity */
+    if (/너무|심해|심한|극심|견디|죽겠|엄청|쓰러질|너무힘/.test(txt)) out.intensity = 'high';
+    else if (/조금|약간|살짝|쪼끔|가끔/.test(txt)) out.intensity = 'low';
+
+    /* durations — longer keywords first */
+    var dOrder = ['month','week','days','today','unknown'];
+    for (var i=0;i<dOrder.length;i++){
+      var d = durationById(dOrder[i]);
+      var hit = false;
+      for (var k=0;k<d.kw.length;k++){
+        var m = matchWords(txt, [d.kw[k][0]]);
+        for (var j=0;j<m.length;j++){ if (!m[j].neg){ hit = true; break; } }
+        if (hit) break;
+      }
+      if (hit){ out.duration = d.id; break; }
+    }
+
+    /* patterns */
+    PATTERNS.forEach(function (p){
+      if (p.id === 'none') return;
+      for (var k=0;k<p.kw.length;k++){
+        var m = matchWords(txt, [p.kw[k][0]]);
+        for (var j=0;j<m.length;j++){ if (!m[j].neg){ out.patterns.push(p.id); return; } }
+      }
+    });
+
+    /* flags */
+    FLAGS.forEach(function (f){
+      if (f.id === 'none') return;
+      for (var k=0;k<f.kw.length;k++){
+        var m = matchWords(txt, [f.kw[k]]);
+        for (var j=0;j<m.length;j++){
+          if (m[j].neg){ if (out.negFlags.indexOf(f.id) === -1) out.negFlags.push(f.id); }
+          else if (out.flags.indexOf(f.id) === -1) out.flags.push(f.id);
+        }
+      }
+    });
+    var none = matchWords(txt, ['해당없','아무것도없','없어요','없습니다','없음','다없','특별히없','아무문제없']);
+    for (var n=0;n<none.length;n++){ if (!none[n].neg){ out.noneFlag = true; break; } }
+    if (out.flags.length) out.noneFlag = false;
+    if (out.flags.length || out.noneFlag || out.negFlags.length) out.safetyAnswered = true;
+
+    return out;
+  }
+
+  /* ---------------- scoring / ranking ---------------- */
+  function scoreCourses(condIds, patternIds, durationId){
+    var scores = {};
+    COURSES.forEach(function (c){ scores[c.id] = 0; });
+    (condIds || []).forEach(function (cid){
+      var c = conditionById(cid);
+      if (!c) return;
+      Object.keys(c.weights).forEach(function (k){ scores[k] += c.weights[k]; });
+    });
+    (patternIds || []).forEach(function (pid){
+      var p = patternById(pid);
+      if (!p) return;
+      Object.keys(p.weights).forEach(function (k){ scores[k] += p.weights[k]; });
+    });
+    if (durationId === 'month') scores[1] += 1;
+    return scores;
+  }
+
+  function rank(condIds, patternIds, durationId){
+    var scores = scoreCourses(condIds, patternIds, durationId);
+    return COURSES.map(function (c){ return { id:c.id, score:scores[c.id] }; })
+      .sort(function (a,b){ return (b.score - a.score) || (a.id - b.id); });
+  }
+
+  function adaptCourse(id, flags, nameOf){
+    var c = courseById(id);
+    var comps = c.components.slice();
+    var removed = [];
+    var badges = [];
+    var base = c.base;
+
+    if (flags.indexOf('pregnant') > -1 && c.id === 4){
+      for (var i=comps.length-1;i>=0;i--){
+        if (comps[i].indexOf('티옥트산') > -1){ removed.push(comps.splice(i,1)[0]); }
+      }
+      badges.push('임신·수유로 티옥트산 제외');
+      base = '생리식염수 0.9% 단독 희석';
+    }
+    if (flags.indexOf('diabetes') > -1){
+      base = c.sugar ? '생리식염수 0.9% 기반 (포도당 수액 제외)'
+                     : '생리식염수 0.9% 기반 · 포도당 수액 제외';
+      badges.push('당뇨 — 포도당 수액 제외');
+    }
+    if (flags.indexOf('heart') > -1) badges.push('주입 속도·용량 조절 (원장님 확인)');
+    if (flags.indexOf('allergy') > -1) badges.push('성분 알레르기 확인 필요');
+
+    return {
+      id: c.id,
+      name: nameOf ? nameOf(c.id) : c.name,
+      components: comps,
+      removed: removed,
+      badges: badges,
+      base: base,
+      time: c.time,
+      mood: c.mood,
+      blurb: c.blurb
+    };
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function nowLabel(){
+    var d = new Date();
+    return pad2(d.getMonth()+1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ---------------- plan builder ---------------- */
+  function buildPlan(sel, cfg){
+    sel = sel || {};
+    var condIds = uniq((sel.conds || []).slice());
+    if (!condIds.length) condIds = ['wellness'];
+    var patternIds = uniq((sel.patterns || []).slice());
+    var flags = (sel.flags || []).filter(function (f){ return f !== 'none'; });
+    var durationId = sel.duration || null;
+    var nameOf = (cfg && cfg.courses) ? function (id){
+      var row = cfg.courses[id];
+      return (row && row.name) ? row.name : courseById(id).name;
+    } : null;
+
+    var ranked = rank(condIds, patternIds, durationId);
+    var primaryId = ranked[0].score > 0 ? ranked[0].id : 5;
+    var secondaryId = null;
+    for (var i=1;i<ranked.length;i++){
+      if (ranked[i].score > 0 && ranked[i].id !== primaryId){ secondaryId = ranked[i].id; break; }
+    }
+    if (secondaryId === null || secondaryId === primaryId) secondaryId = SECONDARY_FALLBACK[primaryId] || 5;
+
+    var tags = [];
+    condIds.forEach(function (cid){
+      var c = conditionById(cid);
+      if (c && tags.indexOf(c.tag) === -1) tags.push(c.tag);
+    });
+
+    var notes = flags.map(function (f){ return Object.assign({ id:f }, NOTES[f]); })
+      .filter(function (n){ return !!n.title; });
+    if (sel.intensity === 'high'){
+      notes.push({ id:'intensity', level:'caution', title:'증상이 심하다고 하심',
+        text:'증상 정도가 심하다고 하셨어요. 접수할 때 원장님께 먼저 알려 주세요.' });
+    }
+    if (sel.safetyUnknown){
+      notes.push({ id:'unknown', level:'caution', title:'안전 확인 미응답',
+        text:'건강 상태 확인에 답하지 않으셨어요. 조제 전 원장님이 직접 확인해 주세요.' });
+    }
+
+    var flagItems = flags.map(function (f){
+      var row = flagById(f);
+      var n = NOTES[f];
+      return { id:f, label: row ? row.label : f, level: (n && n.level) ? n.level : 'caution' };
+    });
+
+    var duration = durationId ? durationById(durationId) : null;
+    var patternLabels = patternIds.map(function (pid){
+      var p = patternById(pid);
+      return p ? p.label : pid;
+    });
+
+    var safetyLabel = flagItems.length
+      ? flagItems.map(function (f){ return f.label; }).join(' · ')
+      : (sel.safetyUnknown ? '확인 미응답' : '해당 사항 없음');
+
+    var primary = adaptCourse(primaryId, flags, nameOf);
+    var secondary = adaptCourse(secondaryId, flags, nameOf);
+
+    var opinion = '말씀하신 내용을 정리하면 「' + tags.join(' · ') + '」이(가) 오늘 가장 크게 겹쳐요.';
+    if (duration && duration.id !== 'unknown') opinion += ' ' + duration.say;
+    if (patternLabels.length) opinion += ' 생활 패턴으로는 「' + patternLabels.join(' · ') + '」을(를) 말씀하셨어요.';
+    if (flagItems.length){
+      opinion += ' 안전 확인에서 ' + safetyLabel + ' 항목이 있어서, 그 부분은 조제 전에 원장님이 꼭 확인합니다.';
+    } else if (!sel.safetyUnknown){
+      opinion += ' 안전 확인에서는 특이사항이 없었어요.';
+    }
+    opinion += ' 이럴 때 원내에서 많이 찾는 조합이 「' + primary.name + '」이에요.';
+
+    return {
+      conds: condIds,
+      condLabels: condIds.map(function (cid){ var c = conditionById(cid); return c ? c.label : cid; }),
+      patterns: patternIds,
+      patternLabels: patternLabels,
+      duration: durationId,
+      durationLabel: duration ? duration.label : null,
+      flags: flags,
+      flagItems: flagItems,
+      safetyLabel: safetyLabel,
+      safetyUnknown: !!sel.safetyUnknown,
+      intensity: sel.intensity || null,
+      tags: tags,
+      ranked: ranked,
+      primary: primary,
+      secondary: secondary,
+      notes: notes,
+      hasStrong: notes.some(function (n){ return n.level === 'strong'; }),
+      opinion: opinion,
+      at: nowLabel()
+    };
+  }
+
+  root.IVCORE = {
+    CONDITIONS: CONDITIONS,
+    PATTERNS: PATTERNS,
+    FLAGS: FLAGS,
+    DURATIONS: DURATIONS,
+    COURSES: COURSES,
+    NOTES: NOTES,
+    FLAG_SAY: FLAG_SAY,
+    TOP_SAY: TOP_SAY,
+    parseInput: parseInput,
+    rank: rank,
+    scoreCourses: scoreCourses,
+    buildPlan: buildPlan,
+    courseById: courseById,
+    conditionById: conditionById,
+    durationById: durationById,
+    patternById: patternById,
+    flagById: flagById,
+    uniq: uniq,
+    compact: compact
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<!-- ================= chat UI ================= -->
+<script id="iv-ui">
+(function () {
+  'use strict';
+
+  if (typeof document === 'undefined') return;
+  var CORE = window.IVCORE;
+
+  var $ = function (s, r){ return (r || document).querySelector(s); };
+  var $$ = function (s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+
+  var REDUCE = false;
+  try { REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function wait(ms){ return new Promise(function (r){ setTimeout(r, REDUCE ? 0 : ms); }); }
+
+  /* ---------------- storage ---------------- */
+  var LS = {
+    get: function (k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k){ try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  var DEFAULT_CLINIC = '수메디 클리닉 (샘플)';
+
+  function defaultCfg(){
+    var courses = {};
+    CORE.COURSES.forEach(function (c){ courses[c.id] = { name: c.name, price: '별도 문의' }; });
+    return { clinic: DEFAULT_CLINIC, showPrice: false, key: '', courses: courses };
+  }
+
+  function loadCfg(){
+    var base = defaultCfg();
+    var clinic = LS.get('ivc.clinic');
+    base.clinic = (clinic && clinic.trim()) ? clinic : DEFAULT_CLINIC;
+    base.showPrice = LS.get('ivc.showPrice') === '1';
+    base.key = LS.get('ivc.geminiKey') || '';
+    CORE.COURSES.forEach(function (c){
+      var n = LS.get('ivc.c' + c.id + '.name');
+      var p = LS.get('ivc.c' + c.id + '.price');
+      if (n && n.trim()) base.courses[c.id].name = n;
+      if (p && p.trim()) base.courses[c.id].price = p;
+    });
+    return base;
+  }
+
+  var cfg = loadCfg();
+
+  /* ---------------- state ---------------- */
+  var st = {
+    stage: 0,
+    busy: false,
+    conds: [],
+    selConds: [],
+    selFlags: [],
+    duration: null,
+    patterns: [],
+    flags: [],
+    safetyUnknown: false,
+    intensity: null,
+    plan: null,
+    gemini: null
+  };
+
+  var thread = $('#thread');
+  var chatEl = $('#chat');
+  var resultView = $('#resultView');
+  var composer = $('#composer');
+  var chipsEl = $('#chips');
+  var bundleBtn = $('#bundleBtn');
+  var inp = $('#inp');
+  var sendBtn = $('#sendBtn');
+  var toastTimer = null;
+  var backBar = $('#backBar');
+
+  var AVATAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 3.9 5 6.4 5 8.9A5 5 0 1 1 7 11.9C7 9.4 9 6.9 12 3z" fill="#fff"/></svg>';
+
+  /* ---------------- rendering helpers ---------------- */
+  function scrollDown(){
+    try { chatEl.scrollTop = chatEl.scrollHeight + 40; } catch (e) {}
+  }
+  function formatText(t){
+    return esc(t).replace(/「([^」]*)」/g, '<b class="hl">「$1」</b>');
+  }
+  function addMsg(role, text, opts){
+    opts = opts || {};
+    var el = document.createElement('div');
+    el.className = 'msg msg--' + (role === 'me' ? 'me' : 'ai');
+    var inner = '';
+    if (role !== 'me') inner += '<span class="av" aria-hidden="true">' + AVATAR + '</span>';
+    inner += '<div class="bubble' + (opts.hint ? ' bubble--hint' : '') + '">' + formatText(text) + '</div>';
+    el.innerHTML = inner;
+    thread.appendChild(el);
+    scrollDown();
+    return el;
+  }
+  function showTyping(){
+    var el = document.createElement('div');
+    el.className = 'msg msg--ai';
+    el.innerHTML = '<span class="av" aria-hidden="true">' + AVATAR + '</span>' +
+      '<div class="bubble typing"><i></i><i></i><i></i></div>';
+    thread.appendChild(el);
+    scrollDown();
+    return el;
+  }
+  function say(text, opts){
+    opts = opts || {};
+    var typing = showTyping();
+    return wait(opts.delay || 520).then(function (){
+      typing.parentNode && typing.parentNode.removeChild(typing);
+      addMsg('ai', text, opts);
+      return wait(160);
+    });
+  }
+  async function sayAll(lines){
+    for (var i=0;i<lines.length;i++){
+      await say(lines[i], i === lines.length - 1 ? { hint:false } : {});
+    }
+  }
+
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function (){ el.hidden = true; }, 2100);
+  }
+
+  /* ---------------- rail ---------------- */
+  function setRail(step){
+    var fills = { 0:6, 1:14, 2:42, 3:68, 4:92, 5:100, 6:100 };
+    $('#railFill').style.width = (fills[step] || 6) + '%';
+    $$('#railSteps li').forEach(function (li){
+      var p = Number(li.dataset.p);
+      li.classList.toggle('is-active', p === step);
+      li.classList.toggle('is-done', p < step);
+    });
+  }
+
+  /* ---------------- composer / chips ---------------- */
+  var PLACEHOLDERS = {
+    0:'편하게 말씀해 주세요',
+    1:'예: 어제 술을 많이 마셨어요',
+    2:'예: 사흘째 이어져요',
+    3:'예: 요즘 야근이 많아요',
+    4:'예: 당뇨는 없어요',
+    5:'정리하고 있어요…',
+    6:'정리하고 있어요…'
+  };
+
+  function setChips(items, multi){
+    chipsEl.innerHTML = '';
+    if (!items || !items.length){ chipsEl.hidden = true; }
+    else {
+      chipsEl.hidden = false;
+      items.forEach(function (it){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.setAttribute('aria-pressed', 'false');
+        b.dataset.chip = it.id;
+        b.dataset.label = it.label;
+        if (it.flag) b.dataset.flag = it.id;
+        b.innerHTML = (it.emoji ? '<span aria-hidden="true">' + it.emoji + '</span>' : '') + esc(it.chip || it.label);
+        chipsEl.appendChild(b);
+      });
+    }
+    chipsEl.dataset.multi = multi ? '1' : '0';
+    updateBundle();
+  }
+
+  function selectedLabels(){
+    var list = st.stage === 4 ? st.selFlags : st.selConds;
+    var labels = [];
+    var pool = st.stage === 4 ? CORE.FLAGS : CORE.CONDITIONS;
+    list.forEach(function (id){
+      var row = null;
+      pool.forEach(function (r){ if (r.id === id) row = r; });
+      if (row) labels.push(row.chip || row.short || row.label);
+    });
+    return labels;
+  }
+
+  function updateBundle(){
+    var multi = chipsEl.dataset.multi === '1';
+    var list = st.stage === 4 ? st.selFlags : st.selConds;
+    if (!multi || !list.length){ bundleBtn.hidden = true; return; }
+    bundleBtn.hidden = false;
+    var labels = selectedLabels();
+    bundleBtn.textContent = st.stage === 4
+      ? (labels.length + '개 확인하고 정리하기 →')
+      : (labels.length + '개 증상으로 상담 시작 →');
+  }
+
+  function setComposerForStage(step){
+    inp.value = '';
+    inp.placeholder = PLACEHOLDERS[step] || '편하게 말씀해 주세요';
+    inp.disabled = st.busy;
+    sendBtn.disabled = st.busy;
+    autoGrow();
+  }
+
+  function autoGrow(){
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(inp.scrollHeight, 104) + 'px';
+  }
+
+  /* ---------------- questions ---------------- */
+  function askSymptom(){
+    st.stage = 1;
+    setRail(1);
+    setChips(CORE.CONDITIONS.map(function (c){ return { id:c.id, emoji:c.emoji, chip:c.chip, label:c.label }; }), true);
+    setComposerForStage(1);
+    return say('오늘 어디가 가장 힘드신가요? 편하게 말씀해 주세요.', { force:true })
+      .then(function (){ return say('예: 어제 술을 많이 마셨어요 · 감기 몸살 기운이 있어요 · 피부 탄력이 떨어졌어요', { force:true, hint:true, delay:300 }); })
+      .then(function (){ scrollDown(); });
+  }
+
+  function askDuration(){
+    st.stage = 2;
+    setRail(2);
+    setChips(CORE.DURATIONS.map(function (d){ return { id:d.id, emoji:d.emoji, chip:d.label, label:d.label }; }), false);
+    setComposerForStage(2);
+    return say('이게 언제부터 그러셨어요? 기간에 따라 접근을 조금 다르게 봐요.');
+  }
+
+  function askPattern(){
+    st.stage = 3;
+    setRail(3);
+    setChips(CORE.PATTERNS.map(function (p){ return { id:p.id, emoji:p.emoji, chip:p.label, label:p.label }; }), false);
+    setComposerForStage(3);
+    return say('요즘 생활은 어떠세요? 수액 조합을 고를 때 회복 속도를 좌우하는 부분이라 여쭤봐요.');
+  }
+
+  function askSafety(){
+    st.stage = 4;
+    setRail(4);
+    setChips(CORE.FLAGS.map(function (f){ return { id:f.id, chip:f.label, label:f.label, flag:true }; }), true);
+    st.selFlags = st.flags.slice();
+    $$('#chips .chip').forEach(function (b){
+      b.setAttribute('aria-pressed', st.selFlags.indexOf(b.dataset.chip) > -1 ? 'true' : 'false');
+    });
+    updateBundle();
+    setComposerForStage(4);
+    return say('마지막으로 꼭 확인할 게 하나 있어요. 조제 전에 안전을 확인하는 절차예요. 해당되는 게 있으실까요?');
+  }
+
+  /* ---------------- answers ---------------- */
+  function symptomAck(conds, res){
+    var tags = CORE.uniq(conds.map(function (id){
+      var c = CORE.conditionById(id);
+      return c ? c.tag : id;
+    }));
+    var lines = [];
+    if (conds.length === 1 && conds[0] === 'wellness'){
+      lines.push('말씀 잘 들었어요. 딱 짚어 말하기 어려운 날도 많죠. 그럼 오늘은 기본 컨디션을 차분히 챙기는 쪽으로 볼게요.');
+    } else {
+      lines.push(tags.length > 1
+        ? '말씀하신 결 보면 「' + tags.join(' · ') + '」이 함께 보여요.'
+        : '말씀하신 결 보면 「' + tags[0] + '」 쪽이 제일 크게 보여요.');
+      lines.push(CORE.TOP_SAY[conds[0]] || CORE.TOP_SAY.wellness);
+    }
+    if (res && res.intensity === 'high') lines.push('많이 힘드시다고 하셨으니, 오늘은 무리하지 마시고 편하게 계시는 게 좋아요.');
+    return lines;
+  }
+
+  async function handleSymptom(text, forced){
+    var res = CORE.parseInput(text);
+    var conds = (forced && forced.length) ? forced.slice() : res.conds.slice();
+    if (!conds.length) conds = ['wellness'];
+    st.conds = conds;
+    if (res.intensity) st.intensity = res.intensity;
+    if (res.flags.length) st.flags = CORE.uniq(st.flags.concat(res.flags));
+    if (res.patterns.length) st.patterns = CORE.uniq(st.patterns.concat(res.patterns));
+    if (res.duration) st.duration = res.duration;
+
+    setChips(null, false);
+    await sayAll(symptomAck(conds, res));
+
+    if (st.duration){
+      var d = CORE.durationById(st.duration);
+      await say('말씀 중에 「' + d.label + '」이라고 하셨으니 기간은 넘어갈게요. ' + d.say);
+      return continueAfterDuration();
+    }
+    await askDuration();
+  }
+
+  async function continueAfterDuration(){
+    if (st.patterns.length){
+      var pl = st.patterns.map(function (id){ var p = CORE.patternById(id); return p ? p.label : id; });
+      await say('생활 패턴은 「' + pl.join(' · ') + '」으로 이해했어요. 그대로 반영할게요.');
+      return askSafety();
+    }
+    await askPattern();
+  }
+
+  async function handleDuration(text, id){
+    var res = CORE.parseInput(text);
+    var dur = id || res.duration;
+    if (!dur){
+      dur = 'unknown';
+    }
+    st.duration = dur;
+    if (res.patterns.length) st.patterns = CORE.uniq(st.patterns.concat(res.patterns));
+    if (res.flags.length) st.flags = CORE.uniq(st.flags.concat(res.flags));
+    setChips(null, false);
+    var d = CORE.durationById(dur);
+    await say(d.id === 'unknown'
+      ? '기간은 기억나지 않으신다고 하셨으니, 오늘 컨디션 기준으로 정리할게요.'
+      : '「' + d.label + '」이라고 하셨군요. ' + d.say);
+    await continueAfterDuration();
+  }
+
+  async function handlePattern(text, id){
+    var res = CORE.parseInput(text);
+    var pats = id ? [id] : res.patterns.slice();
+    if (!pats.length) pats = ['none'];
+    st.patterns = pats;
+    if (res.flags.length) st.flags = CORE.uniq(st.flags.concat(res.flags));
+    setChips(null, false);
+    var lines = [];
+    var first = pats[0];
+    if (first === 'none'){
+      lines.push('생활 패턴에 특별한 무리는 없으시다니, 기본 컨디션 관리로 충분해요.');
+    } else {
+      var p = CORE.patternById(first);
+      lines.push('「' + (p ? p.label : first) + '」이라고 하셨군요.');
+      var sayMap = {
+        sleep:'잠이 부족하면 회복 속도가 느려져서, 수분과 비타민 B군을 조금 더 챙기는 조합이 잘 맞아요.',
+        overwork:'일이 몰리는 시기엔 기력 소모가 커서, 마그네슘까지 함께 보는 조합을 많이 찾으세요.',
+        season:'환절기엔 체력이 먼저 떨어져요. 면역 쪽을 함께 챙기는 조합이 어울려요.',
+        drink:'음주가 잦으시면 수분·전해질과 간 부담을 함께 봐야 해요.',
+        dry:'건조하거나 자외선을 많이 받으시면 항산화 쪽을 함께 보는 게 좋아요.'
+      };
+      if (sayMap[first]) lines.push(sayMap[first]);
+    }
+    await sayAll(lines);
+    await askSafety();
+  }
+
+  async function handleSafety(text, forced){
+    var res = CORE.parseInput(text);
+    var picked = (forced && forced.length) ? forced.slice() : [];
+    if (!picked.length){
+      picked = res.flags.slice();
+      if (!picked.length && (res.noneFlag || !res.safetyAnswered)) st.safetyUnknown = !res.noneFlag && !res.safetyAnswered;
+      if (res.noneFlag) picked = [];
+    }
+    st.flags = picked.filter(function (f){ return f !== 'none'; });
+    if (st.flags.length) st.safetyUnknown = false;
+    setChips(null, false);
+
+    if (st.flags.length){
+      var lines = st.flags.map(function (f){ return CORE.FLAG_SAY[f]; }).filter(Boolean);
+      await sayAll(lines);
+    } else if (st.safetyUnknown){
+      await say('확인하지 못한 항목이 있으면 조제 전에 원장님이 직접 확인하셔야 해요. 그렇게 표시해 둘게요.');
+    } else {
+      await say(CORE.FLAG_SAY.none);
+    }
+    await runAnalysis();
+  }
+
+  /* ---------------- analysis animation ---------------- */
+  function analysisSteps(){
+    var tags = CORE.uniq(st.conds.map(function (id){ var c = CORE.conditionById(id); return c ? c.tag : id; }));
+    var flagTxt = st.flags.length
+      ? st.flags.map(function (f){ var r = CORE.flagById(f); return r ? r.short : f; }).join(' · ') + ' — 제한 성분 제외 처리'
+      : (st.safetyUnknown ? '안전 확인 미응답 — 원장님 확인 필요' : '금기 성분 없음');
+    return [
+      { k:'증상 패턴 분석', d:'「' + tags.join(' · ') + '」 ' + tags.length + '가지 신호를 확인했어요' },
+      { k:'안전·금기 성분 필터링', d:flagTxt },
+      { k:'맞춤 수액 조합 도출', d:'5개 코스 중 적합도 1·2순위를 정리했어요' }
+    ];
+  }
+
+  async function runAnalysis(){
+    st.stage = 5;
+    setRail(5);
+    setComposerForStage(5);
+    var steps = analysisSteps();
+    var card = document.createElement('div');
+    card.className = 'msg msg--ai';
+    card.innerHTML = '<span class="av" aria-hidden="true">' + AVATAR + '</span>' +
+      '<div class="ana">' +
+        '<div class="ana__head"><span class="spin" aria-hidden="true"></span>AI가 상담 내용을 정리하고 있어요</div>' +
+        '<ul class="ana__list">' + steps.map(function (s, i){
+          return '<li data-i="' + i + '"><span class="ana__dot">✓</span><span><span class="ana__k">' + (i+1) + '. ' + esc(s.k) + '</span>' +
+            '<span class="ana__d">' + esc(s.d) + '</span></span></li>';
+        }).join('') + '</ul>' +
+      '</div>';
+    thread.appendChild(card);
+    scrollDown();
+
+    var rows = $$('.ana__list li', card);
+    for (var i=0;i<rows.length;i++){
+      rows[i].classList.add('is-on');
+      await wait(780);
+      rows[i].classList.remove('is-on');
+      rows[i].classList.add('is-done');
+      scrollDown();
+    }
+    await wait(360);
+    st.plan = CORE.buildPlan({
+      conds: st.conds,
+      patterns: st.patterns,
+      duration: st.duration,
+      flags: st.flags,
+      intensity: st.intensity,
+      safetyUnknown: st.safetyUnknown
+    }, cfg);
+
+    await say('정리됐어요. 원장님께 보여 드릴 요약과 함께 아래에 정리해 두었어요.', { force:true });
+    await wait(300);
+    showResult();
+  }
+
+  /* ---------------- result ---------------- */
+  function pillList(items, cls){
+    return (items || []).map(function (t){ return '<span class="pill ' + (cls || '') + '">' + esc(t) + '</span>'; }).join('');
+  }
+
+  function renderResult(plan){
+    var p = plan.primary;
+    var s = plan.secondary;
+
+    var primaryPrice = '';
+    if (cfg.showPrice){
+      var price = (cfg.courses[p.id] && cfg.courses[p.id].price) || '별도 문의';
+      primaryPrice = '<div class="price-row"><span class="price-label">비용</span><span class="price">' + esc(price) + '</span></div>';
+    }
+
+    var removedPills = p.removed.length
+      ? p.removed.map(function (r){ return '<span class="pill pill--off">' + esc(r) + ' 제외</span>'; }).join('')
+      : '';
+    var badgePills = p.badges.map(function (b){ return '<span class="pill pill--warn">' + esc(b) + '</span>'; }).join('');
+    var secBadges = s.badges.length ? '<div class="pills">' + pillList(s.badges, 'pill--soft') + '</div>' : '';
+
+    var notes = plan.notes.length
+      ? '<p class="notes__k">확인해 주세요</p>' + plan.notes.map(function (n){
+          return '<div class="note note--' + n.level + '"><span aria-hidden="true">' + (n.level === 'strong' ? '🛑' : '⚠️') + '</span>' +
+            '<span><b>' + esc(n.title) + '</b>' + esc(n.text) + '</span></div>';
+        }).join('')
+      : '';
+
+    var condChips = plan.tags.length
+      ? '<div class="hv__chips">' + pillList(plan.tags, 'pill--soft') + '</div>'
+      : '<span class="hv__empty">선택 없음</span>';
+
+    var flagTxt = plan.flagItems.length
+      ? '<div class="hv__chips">' + plan.flagItems.map(function (f){
+          return '<span class="pill ' + (f.level === 'strong' ? 'pill--strong' : 'pill--warn') + '">' + esc(f.label) + '</span>';
+        }).join('') + '</div>'
+      : (plan.safetyUnknown ? '<span class="pill pill--warn">확인 미응답</span>' : '<span class="hv__ok">✓ 해당 사항 없음</span>');
+
+    var noteTxt = plan.notes.length
+      ? '<div class="hv__chips">' + plan.notes.map(function (n){
+          return '<span class="pill ' + (n.level === 'strong' ? 'pill--strong' : 'pill--warn') + '">' + esc(n.title) + '</span>';
+        }).join('') + '</div>'
+      : '<span class="hv__empty">특이사항 없음</span>';
+
+    var primaryLine = p.components.length ? p.components.join(' · ') : '(제한 성분 제외 후 원장님 상담)';
+    var removedLine = p.removed.length ? ' <span class="hv__sub">(' + esc(p.removed.join(', ')) + ' 제외)</span>' : '';
+
+    var aiExtra = st.gemini
+      ? '<p class="op__ai">💬 ' + esc(st.gemini) + '</p>'
+      : (cfg.key ? '<p class="op__ai">💬 AI 문장 다듬기는 지금 연결되지 않아 기본 소견으로 보여 드려요.</p>' : '');
+
+    return '' +
+      '<div class="rhead">' +
+        '<span class="rbadge">✓ 사전 상담 완료</span>' +
+        '<span class="rat">' + esc(cfg.clinic) + ' · ' + esc(plan.at) + '</span>' +
+      '</div>' +
+      '<div class="rgrid">' +
+        '<div>' +
+          '<div class="card">' +
+            '<div class="op">' +
+              '<span class="av" aria-hidden="true">' + AVATAR + '</span>' +
+              '<div class="op__body">' +
+                '<p class="op__k">AI 상담 소견</p>' +
+                '<p class="op__t">' + esc(plan.opinion) + '</p>' +
+                aiExtra +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card card--primary">' +
+            '<span class="badge-1">1순위 추천 코스</span>' +
+            '<h2 class="course-name">' + esc(p.name) + '</h2>' +
+            '<p class="course-blurb">' + esc(p.blurb) + '</p>' +
+            '<div class="pills">' + pillList(p.components) + removedPills + '</div>' +
+            (badgePills ? '<div class="pills">' + badgePills + '</div>' : '') +
+            '<div class="meta-line"><span class="base-tag">' + esc(p.base) + '</span><span class="base-tag">' + esc(p.time) + '</span></div>' +
+            primaryPrice +
+          '</div>' +
+
+          '<div class="card">' +
+            '<p class="sec__k">함께 고려해 볼 코스</p>' +
+            '<p class="sec__n">' + esc(s.name) + '</p>' +
+            '<p class="sec__c">' + esc(s.components.join(' · ')) +
+              (s.removed.length ? ' <span style="text-decoration:line-through;color:var(--ink-3)">' + esc(s.removed.join(', ')) + '</span>' : '') +
+            '</p>' + secBadges +
+          '</div>' +
+
+          '<div class="card">' + notes +
+            '<div class="notice"><b>이 화면은 진단이 아니라 원장님 확인용 사전 정리예요.</b><br>' +
+            '접수처에서 이 화면을 확인하고, 원장님 진찰 후 수액실로 안내해 드려요.</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div>' +
+          '<aside class="hv">' +
+            '<div class="hv__head">' +
+              '<p class="hv__title">접수처 · 원장님 확인용 요약</p>' +
+              '<span class="hv__at">' + esc(plan.at) + '</span>' +
+            '</div>' +
+            '<div class="hv__row"><span class="hv__k">주 증상</span><div class="hv__v">' + condChips + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">기간</span><div class="hv__v">' + (plan.durationLabel ? esc(plan.durationLabel) : '<span class="hv__empty">선택 없음</span>') + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">생활</span><div class="hv__v">' + (plan.patternLabels.length ? esc(plan.patternLabels.join(' · ')) : '<span class="hv__empty">선택 없음</span>') + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">안전 확인</span><div class="hv__v">' + flagTxt + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">주의 사항</span><div class="hv__v">' + noteTxt + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">1순위</span><div class="hv__v"><b>' + esc(p.name) + '</b><br>' +
+              '<span class="hv__sub">' + esc(primaryLine) + '</span>' + removedLine + '</div></div>' +
+            '<div class="hv__row"><span class="hv__k">보조</span><div class="hv__v">' + esc(s.name) + '</div></div>' +
+            '<p class="hv__foot">원장님 진찰 후 최종 확인이 필요합니다 · ' + esc(cfg.clinic) +
+              '<br>이 화면을 접수처에 보여 주세요.</p>' +
+          '</aside>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ractions">' +
+        '<button class="btn btn--primary" type="button" id="nextPatient">다음 환자분 · 처음으로</button>' +
+        '<button class="btn btn--ghost" type="button" id="seeChat">상담 다시 보기</button>' +
+        '<button class="btn btn--ghost" type="button" id="copySummary">요약 복사</button>' +
+      '</div>' +
+      '<p class="legal">이 화면은 진찰을 대신하지 않아요. AI는 상담 내용을 정리만 하고, 코스 결정과 시술은 원장님이 합니다. 입력하신 내용은 저장되지 않아요.</p>';
+  }
+
+  function paintResult(){
+    $('#resultInner').innerHTML = renderResult(st.plan);
+  }
+
+  async function showResult(){
+    st.busy = false;
+    resultView.hidden = false;
+    chatEl.hidden = true;
+    composer.hidden = true;
+    backBar.hidden = true;
+    setRail(6);
+    paintResult();
+    try { resultView.scrollTop = 0; } catch (e) {}
+
+    if (cfg.key){
+      var line = await geminiLine(st.plan);
+      if (line){
+        st.gemini = line;
+        if (!resultView.hidden){ paintResult(); }
+      }
+    }
+  }
+
+  function plainSummary(plan){
+    var p = plan.primary, s = plan.secondary;
+    var lines = [];
+    lines.push('[사전 컨디션 상담 요약] ' + cfg.clinic + ' · ' + plan.at);
+    lines.push('주 증상: ' + (plan.tags.join(' · ') || '-'));
+    lines.push('기간: ' + (plan.durationLabel || '-'));
+    lines.push('생활 패턴: ' + (plan.patternLabels.join(' · ') || '-'));
+    lines.push('안전 확인: ' + plan.safetyLabel);
+    if (plan.notes.length) lines.push('주의: ' + plan.notes.map(function (n){ return n.title; }).join(' / '));
+    lines.push('1순위: ' + p.name + ' (' + p.components.join(', ') + ') · ' + p.base);
+    lines.push('보조: ' + s.name);
+    lines.push('※ 원장님 진찰 후 최종 확인 필요');
+    return lines.join('\n');
+  }
+
+  /* ---------------- gemini (optional) ---------------- */
+  function geminiLine(plan){
+    var key = cfg.key;
+    if (!key) return Promise.resolve(null);
+    var prompt = '너는 병원 대기실에서 환자의 사전 컨디션을 정리하는 한국어 상담 도우미야. '
+      + '아래 상담 내용을 15~25자 정도의 다정한 한 문장으로만 요약해. 진단·처방·효과 보장 표현은 쓰지 말고, '
+      + '"원장님이 확인합니다" 같은 안내 톤을 유지해.\n'
+      + '증상: ' + plan.tags.join(', ') + '\n'
+      + '기간: ' + (plan.durationLabel || '미확인') + '\n'
+      + '생활: ' + (plan.patternLabels.join(', ') || '없음') + '\n'
+      + '안전: ' + plan.safetyLabel;
+
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
+    var body = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.6, maxOutputTokens: 200 }
+    };
+    var timed = new Promise(function (resolve){
+      setTimeout(function (){ resolve(null); }, 6000);
+    });
+    var call = fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r){
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (j){
+      if (!j || !j.candidates || !j.candidates[0]) return null;
+      var c = j.candidates[0];
+      if (!c.content || !c.content.parts || !c.content.parts[0]) return null;
+      var t = String(c.content.parts[0].text || '').trim();
+      if (!t) return null;
+      return t.replace(/\s+/g, ' ').slice(0, 120);
+    }).catch(function (){ return null; });
+
+    return Promise.race([call, timed]);
+  }
+
+  /* ---------------- interaction ---------------- */
+  function lockBusy(){
+    st.busy = true;
+    inp.disabled = true;
+    sendBtn.disabled = true;
+  }
+  function unlockBusy(){
+    st.busy = false;
+    if (st.stage <= 4){
+      inp.disabled = false;
+      sendBtn.disabled = false;
+    }
+  }
+
+  async function submitText(){
+    var text = inp.value.trim();
+    if (!text || st.busy) return;
+    inp.value = '';
+    autoGrow();
+    addMsg('me', text);
+    lockBusy();
+    try {
+      if (st.stage === 1) await handleSymptom(text, null);
+      else if (st.stage === 2) await handleDuration(text, null);
+      else if (st.stage === 3) await handlePattern(text, null);
+      else if (st.stage === 4) await handleSafety(text, null);
+    } catch (err){
+      say('잠시 연결이 흔들렸어요. 다시 한 번만 말씀해 주세요.', { force:true });
+    } finally {
+      unlockBusy();
+    }
+  }
+
+  async function submitBundle(){
+    if (st.busy) return;
+    var list = st.stage === 4 ? st.selFlags.slice() : st.selConds.slice();
+    if (!list.length) return;
+    var labels = selectedLabels();
+    addMsg('me', labels.join(' · '));
+    lockBusy();
+    try {
+      if (st.stage === 4) await handleSafety(labels.join(' '), list);
+      else await handleSymptom(labels.join(' '), list);
+    } catch (err){
+      say('잠시 연결이 흔들렸어요. 다시 한 번만 말씀해 주세요.', { force:true });
+    } finally {
+      unlockBusy();
+    }
+  }
+
+  async function pickSingle(id, label){
+    if (st.busy) return;
+    addMsg('me', label);
+    lockBusy();
+    try {
+      if (st.stage === 2) await handleDuration(label, id);
+      else if (st.stage === 3) await handlePattern(label, id);
+    } catch (err){
+      say('잠시 연결이 흔들렸어요. 다시 한 번만 말씀해 주세요.', { force:true });
+    } finally {
+      unlockBusy();
+    }
+  }
+
+  function toggleChip(btn){
+    var id = btn.dataset.chip;
+    var isSafety = st.stage === 4;
+    var list = (isSafety ? st.selFlags : st.selConds).slice();
+    var i = list.indexOf(id);
+    if (isSafety && id === 'none'){
+      list = i > -1 ? [] : ['none'];
+    } else {
+      if (isSafety) list = list.filter(function (f){ return f !== 'none'; });
+      var j = list.indexOf(id);
+      if (j > -1) list.splice(j, 1); else list.push(id);
+    }
+    if (isSafety) st.selFlags = list; else st.selConds = list;
+    $$('#chips .chip').forEach(function (b){
+      b.setAttribute('aria-pressed', list.indexOf(b.dataset.chip) > -1 ? 'true' : 'false');
+    });
+    updateBundle();
+  }
+
+  chipsEl.addEventListener('click', function (e){
+    var btn = e.target.closest('.chip');
+    if (!btn || st.busy) return;
+    if (chipsEl.dataset.multi === '1') toggleChip(btn);
+    else pickSingle(btn.dataset.chip, btn.dataset.label);
+  });
+
+  bundleBtn.addEventListener('click', submitBundle);
+
+  sendBtn.addEventListener('click', submitText);
+  inp.addEventListener('input', autoGrow);
+  inp.addEventListener('keydown', function (e){
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){
+      e.preventDefault();
+      submitText();
+    }
+  });
+
+  /* ---------------- reset / boot ---------------- */
+  function resetState(){
+    st.stage = 0;
+    st.busy = false;
+    st.conds = [];
+    st.selConds = [];
+    st.selFlags = [];
+    st.duration = null;
+    st.patterns = [];
+    st.flags = [];
+    st.safetyUnknown = false;
+    st.intensity = null;
+    st.plan = null;
+    st.gemini = null;
+    thread.innerHTML = '';
+    $('#resultInner').innerHTML = '';
+    resultView.hidden = true;
+    chatEl.hidden = false;
+    composer.hidden = false;
+    backBar.hidden = true;
+    setChips(null, false);
+    setRail(0);
+  }
+
+  async function boot(){
+    resetState();
+    st.busy = true;
+    inp.disabled = true;
+    sendBtn.disabled = true;
+    await say('안녕하세요 :) 오늘 컨디션을 함께 살펴볼게요.', { force:true, delay:260 });
+    await say('원장님 진찰 전에 미리 정리해 두는 사전 상담이에요. 어떤 이야기든 편하게 해 주시면 돼요.', { force:true });
+    await askSymptom();
+    st.busy = false;
+    inp.disabled = false;
+    sendBtn.disabled = false;
+    inp.focus();
+  }
+
+  function nextPatient(){
+    resetState();
+    boot();
+  }
+
+  $('#resetTop').addEventListener('click', nextPatient);
+
+  backBar.addEventListener('click', function (e){
+    if (!e.target.closest('#backToResult')) return;
+    backBar.hidden = true;
+    chatEl.hidden = true;
+    resultView.hidden = false;
+    setRail(6);
+  });
+
+  resultView.addEventListener('click', function (e){
+    var t = e.target;
+    if (t.closest('#nextPatient')){ nextPatient(); return; }
+    if (t.closest('#seeChat')){
+      resultView.hidden = true;
+      chatEl.hidden = false;
+      composer.hidden = true;
+      backBar.hidden = false;
+      setRail(6);
+      scrollDown();
+      return;
+    }
+    if (t.closest('#copySummary')){
+      var text = plainSummary(st.plan);
+      var done = function (){ toast('요약을 복사했어요'); };
+      var fail = function (){ toast('복사가 막혔어요. 화면을 직접 보여 주세요.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function (){
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) { fail(); }
+          document.body.removeChild(ta);
+        });
+      } else {
+        var ta2 = document.createElement('textarea');
+        ta2.value = text;
+        document.body.appendChild(ta2);
+        ta2.select();
+        try { document.execCommand('copy'); done(); } catch (err) { fail(); }
+        document.body.removeChild(ta2);
+      }
+    }
+  });
+
+  /* ---------------- settings ---------------- */
+  var modal = $('#settingsModal');
+
+  function renderCourseFields(){
+    $('#courseFields').innerHTML = CORE.COURSES.map(function (c){
+      var row = cfg.courses[c.id] || { name: c.name, price: '별도 문의' };
+      return '<div class="cfg-course">' +
+        '<div class="cfg-course__h"><span class="cfg-num">' + c.id + '</span>' +
+          '<span class="cfg-course__t">' + c.id + '번 코스</span></div>' +
+        '<div class="cfg-row"><span>코스명</span>' +
+          '<input type="text" data-cfg="name" data-id="' + c.id + '" maxlength="30" value="' + esc(row.name) + '"></div>' +
+        '<div class="cfg-row"><span>가격 문구</span>' +
+          '<input type="text" data-cfg="price" data-id="' + c.id + '" maxlength="20" value="' + esc(row.price) + '" placeholder="예: 120,000원 / 별도 문의"></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function openModal(){
+    $('#cfgClinic').value = cfg.clinic;
+    $('#cfgShowPrice').checked = !!cfg.showPrice;
+    $('#cfgKey').value = cfg.key || '';
+    $('#cfgStatus').textContent = '';
+    $('#cfgStatus').className = 'cfg-status';
+    renderCourseFields();
+    modal.hidden = false;
+  }
+  function closeModal(){ modal.hidden = true; }
+
+  $('#openSettings').addEventListener('click', openModal);
+  $('#cfgClose').addEventListener('click', closeModal);
+  $('#cfgCancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e){
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  $('#cfgSave').addEventListener('click', function (){
+    var clinic = $('#cfgClinic').value.trim() || DEFAULT_CLINIC;
+    var showPrice = $('#cfgShowPrice').checked ? '1' : '0';
+    var key = $('#cfgKey').value.trim();
+    LS.set('ivc.clinic', clinic);
+    LS.set('ivc.showPrice', showPrice);
+    if (key) LS.set('ivc.geminiKey', key); else LS.del('ivc.geminiKey');
+    cfg.clinic = clinic;
+    cfg.showPrice = showPrice === '1';
+    cfg.key = key;
+
+    $$('#courseFields input[data-cfg="name"]').forEach(function (inpEl){
+      var id = inpEl.dataset.id;
+      var val = inpEl.value.trim() || CORE.courseById(Number(id)).name;
+      LS.set('ivc.c' + id + '.name', val);
+      cfg.courses[id].name = val;
+    });
+    $$('#courseFields input[data-cfg="price"]').forEach(function (inpEl){
+      var id = inpEl.dataset.id;
+      var val = inpEl.value.trim() || '별도 문의';
+      LS.set('ivc.c' + id + '.price', val);
+      cfg.courses[id].price = val;
+    });
+
+    $('#clinicLabel').textContent = cfg.clinic;
+    closeModal();
+    toast('병원 설정을 저장했어요');
+    if (!resultView.hidden && st.plan){
+      $('#resultInner').innerHTML = renderResult(st.plan);
+    }
+  });
+
+  $('#cfgReset').addEventListener('click', function (){
+    CORE.COURSES.forEach(function (c){
+      LS.del('ivc.c' + c.id + '.name');
+      LS.del('ivc.c' + c.id + '.price');
+    });
+    LS.del('ivc.clinic');
+    LS.del('ivc.showPrice');
+    cfg = defaultCfg();
+    $('#cfgClinic').value = cfg.clinic;
+    $('#cfgShowPrice').checked = false;
+    renderCourseFields();
+    $('#clinicLabel').textContent = cfg.clinic;
+    toast('샘플 기본값으로 되돌렸어요');
+  });
+
+  $('#cfgTest').addEventListener('click', function (){
+    var key = $('#cfgKey').value.trim();
+    var status = $('#cfgStatus');
+    if (!key){
+      status.className = 'cfg-status is-err';
+      status.textContent = '키를 먼저 입력해 주세요.';
+      return;
+    }
+    status.className = 'cfg-status';
+    status.textContent = '연결 확인 중…';
+    var fake = { tags:['만성피로'], durationLabel:'2~3일', patternLabels:['수면 부족'], safetyLabel:'해당 사항 없음' };
+    var oldKey = cfg.key;
+    cfg.key = key;
+    geminiLine(fake).then(function (line){
+      cfg.key = oldKey;
+      if (line){
+        status.className = 'cfg-status is-ok';
+        status.textContent = '연결됐어요: “' + line + '”';
+      } else {
+        status.className = 'cfg-status is-err';
+        status.textContent = '연결되지 않았어요. 키를 확인하거나 비워 두세요. (기본 엔진은 그대로 동작해요)';
+      }
+    });
+  });
+
+  /* ---------------- PWA ---------------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    window.addEventListener('load', function (){
+      navigator.serviceWorker.register('sw.js').catch(function (){});
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  $('#clinicLabel').textContent = cfg.clinic;
+  setRail(0);
+  boot();
+})();
+</script>
+</body>
+</html>
