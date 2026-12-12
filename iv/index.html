@@ -377,6 +377,7 @@
 
   /* ---------- 접수표(80mm 감열지) 출력 ---------- */
   .btn--print{background:#fff;border-color:#2E2A26;color:var(--ink);box-shadow:var(--shadow-s);flex:none}
+  .btn--print svg{width:17px;height:17px;flex:none}
   .btn--print:active{background:#F4ECE3}
   .cfg-ticket{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#FFFDFB;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 10px}
   .cfg-ticket__now{flex:1 1 150px;font-size:12.4px;font-weight:700;color:var(--ink-2);line-height:1.45}
@@ -1069,6 +1070,13 @@
 
   var AVATAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 3.9 5 6.4 5 8.9A5 5 0 1 1 7 11.9C7 9.4 9 6.9 12 3z" fill="#fff"/></svg>';
 
+  var PRINT_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M7 8.5V4h10v4.5"/>' +
+    '<path d="M7 17H5.6A1.6 1.6 0 0 1 4 15.4v-5A1.6 1.6 0 0 1 5.6 8.8h12.8A1.6 1.6 0 0 1 20 10.4v5a1.6 1.6 0 0 1-1.6 1.6H17"/>' +
+    '<rect x="7" y="13.6" width="10" height="6.4" rx="1"/>' +
+    '<circle cx="8.3" cy="11.6" r=".7" fill="currentColor" stroke="none"/>' +
+    '</svg>';
+
   /* ---------------- rendering helpers ---------------- */
   function scrollDown(){
     try { chatEl.scrollTop = chatEl.scrollHeight + 40; } catch (e) {}
@@ -1536,7 +1544,7 @@
 
       '<div class="ractions">' +
         '<button class="btn btn--primary" type="button" id="nextPatient">다음 환자분 · 처음으로</button>' +
-        '<button class="btn btn--ghost btn--print" type="button" id="printReceipt">🖨️ 접수표 출력</button>' +
+        '<button class="btn btn--ghost btn--print" type="button" id="printReceipt">' + PRINT_ICO + '접수표 출력</button>' +
         '<button class="btn btn--ghost" type="button" id="seeChat">상담 다시 보기</button>' +
         '<button class="btn btn--ghost" type="button" id="copySummary">요약 복사</button>' +
       '</div>' +
