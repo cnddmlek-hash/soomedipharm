@@ -141,13 +141,18 @@
   .typing i:nth-child(3){animation-delay:.3s}
   @keyframes td{0%,100%{transform:translateY(2px);opacity:.35}45%{transform:translateY(-3px);opacity:1}}
 
-  /* analysis card inside thread */
+/* analysis card inside thread */
+  .msg--ai .ana{flex:1 1 auto;min-width:0;max-width:600px}
   .ana{
     background:linear-gradient(180deg,#FFF9F6,#FFFFFF 58%);
     border:1.5px solid rgba(232,118,106,.26);border-radius:var(--r-l);
     padding:16px 16px 13px;box-shadow:var(--shadow);max-width:560px;
   }
   .ana__head{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--coral-d)}
+  .done-ico{
+    width:16px;height:16px;border-radius:50%;flex:none;background:var(--mint);color:#fff;
+    display:grid;place-items:center;font-size:10px;font-weight:900;
+  }
   .spin{
     width:15px;height:15px;border-radius:50%;flex:none;
     border:2px solid rgba(232,118,106,.28);border-top-color:var(--coral);
@@ -1176,7 +1181,11 @@
 
     if (st.duration){
       var d = CORE.durationById(st.duration);
-      await say('말씀 중에 「' + d.label + '」' + CORE.josa(d.label, '이라고', '라고') + ' 하셨으니 기간은 넘어갈게요. ' + d.say);
+      if (d.id === 'unknown'){
+        await say('기간은 잘 모르신다고 하셨으니, 오늘 컨디션 기준으로 볼게요.');
+      } else {
+        await say('말씀 중에 「' + d.label + '」' + CORE.josa(d.label, '이라고', '라고') + ' 하셨으니 기간은 넘어갈게요. ' + d.say);
+      }
       return continueAfterDuration();
     }
     await askDuration();
@@ -1302,6 +1311,8 @@
       rows[i].classList.add('is-done');
       scrollDown();
     }
+    var head = card.querySelector('.ana__head');
+    if (head) head.innerHTML = '<span class="done-ico">✓</span>상담 정리 완료';
     await wait(360);
     st.plan = CORE.buildPlan({
       conds: st.conds,
