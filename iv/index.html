@@ -401,6 +401,7 @@
     .rc-no__v{font-size:26px;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums}
     .rc-rows{margin:6px 0 0;padding:0}
     .rc-row{display:grid;grid-template-columns:13mm 1fr;gap:2mm;padding:1.6mm 0;border-bottom:1px solid #000}
+    .rc-row:last-child{border-bottom:0}
     .rc-row__k{font-size:9.5px;font-weight:800;letter-spacing:.1em}
     .rc-row__v{font-size:11px;font-weight:600;line-height:1.35}
     .rc-sec{margin:2.6mm 0 0;padding-top:2mm;border-top:1px solid #000}
@@ -1652,8 +1653,13 @@
   function renderReceipt(plan){
     var p = plan.primary, s = plan.secondary;
     var comps = p.components.length ? p.components.join(' · ') : '제한 성분 제외 후 원장님 상담';
-    var removed = p.removed.length ? '<div class="rc-ing rc-ing--off">' + esc(p.removed.join(' · ')) + ' 제외</div>' : '';
-    var badges = p.badges.length ? '<div class="rc-ing rc-ing--off">' + esc(p.badges.join(' · ')) + '</div>' : '';
+    var removed = p.removed.length ? '<div class="rc-ing rc-ing--off">제외: ' + esc(p.removed.join(' · ')) + '</div>' : '';
+    var removedTokens = p.removed.map(function (r){ return String(r).split(' ')[0]; });
+    var badgeList = (p.badges || []).filter(function (b){
+      if (!removedTokens.length || String(b).indexOf('제외') === -1) return true;
+      return !removedTokens.some(function (t){ return String(b).indexOf(t) > -1; });
+    });
+    var badges = badgeList.length ? '<div class="rc-ing rc-ing--off">' + esc(badgeList.join(' · ')) + '</div>' : '';
     var sLine = s.components.length ? s.components.join(' · ') : '제한 성분 제외 후 원장님 상담';
     var sOff = s.removed.length ? ' (' + s.removed.join(' · ') + ' 제외)' : '';
 
