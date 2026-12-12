@@ -1794,8 +1794,10 @@
     cfg = defaultCfg();
     $('#cfgClinic').value = cfg.clinic;
     $('#cfgShowPrice').checked = false;
+    $('#cfgKey').value = '';
     renderCourseFields();
     $('#clinicLabel').textContent = cfg.clinic;
+    if (!resultView.hidden && st.plan) paintResult();
     toast('샘플 기본값으로 되돌렸어요');
   });
 
