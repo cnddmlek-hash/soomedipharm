@@ -1,0 +1,17 @@
+{
+  "name": "수메디팜 방명록",
+  "short_name": "수메디팜 방명록",
+  "description": "개별요양기관 제품설명회 모바일 방명록 — 원장님 서명 후 서명 완료 이미지로 저장",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8fa",
+  "theme_color": "#08192a",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
