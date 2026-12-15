@@ -172,7 +172,7 @@ main[hidden]{display:none}
 .rec .top{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
 .rec .no{font-size:12px;font-weight:700;color:#0b6b5f;background:rgba(46,196,182,.1);border-radius:6px;padding:2px 6px}
 .rec .cl{font-size:15px;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rec .meta{font-size:12px;color:var(--muted);line-height:1.5;word-break:break-all}
+.rec .meta{font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
 .rec .acts{display:flex;gap:7px;margin-top:9px}
 .rec .acts button{flex:1;padding:9px;border-radius:9px;font-size:12.5px;font-weight:700;
   border:1px solid var(--line-2);background:#fbfdfe;color:var(--ink-soft)}
@@ -185,6 +185,9 @@ main[hidden]{display:none}
   background:rgba(9,26,42,.94);color:#fff;font-size:13.5px;font-weight:600;padding:11px 16px;border-radius:11px;
   z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* 기록 시트가 열려 있을 때는 토스트가 목록 버튼을 가리지 않도록 위로 올린다 */
+.sheet.open ~ .toast{bottom:auto;top:calc(14px + var(--safe-t));transform:translate(-50%,-14px)}
+.sheet.open ~ .toast.show{transform:translate(-50%,0)}
 .err-msg{margin:10px 2px 0;font-size:12.5px;font-weight:700;color:var(--danger);display:none}
 .err-msg.show{display:block}
 </style>
