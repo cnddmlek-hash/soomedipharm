@@ -28,7 +28,7 @@
   "name": "수메디팜",
   "alternateName": "Soomedipharm",
   "telephone": "+82-10-2227-8668",
-  "email": "cnddmlek@gmail.com",
+  "email": "soomedicare27@gmail.com",
   "contactPoint": [
     {
       "@type": "ContactPoint",
@@ -2647,7 +2647,7 @@
               </div>
               <div>
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 6.5 4.6L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>이메일 <a href="mailto:cnddmlek@gmail.com">cnddmlek@gmail.com</a></span>
+                <span>이메일 <a href="mailto:soomedicare27@gmail.com">soomedicare27@gmail.com</a></span>
               </div>
               <div>
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.6" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.6v4.8l3 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -2687,7 +2687,7 @@
         <div><b>신고</b> 의약품 판촉영업자 신고 완료 · 제 경자청 2026-8 호</div>
         <div><b>대표번호</b> <a href="tel:01067440855">010-6744-0855</a></div>
         <div><b>문의</b> <a href="tel:010-2227-8668">010-2227-8668</a></div>
-        <div><b>이메일</b> <a href="mailto:cnddmlek@gmail.com">cnddmlek@gmail.com</a></div>
+        <div><b>이메일</b> <a href="mailto:soomedicare27@gmail.com">soomedicare27@gmail.com</a></div>
       </div>
     </div>
 
@@ -2772,7 +2772,7 @@
       <span id="medDlGetLabel">PDF 내려받기</span>
     </a>
     <a class="meddl-help" href="#contact" id="medDlAsk">코드가 없으신가요? 문의 폼으로 코드 요청하기</a>
-    <p class="meddl-foot">자료 문의 010-2227-8668 · cnddmlek@gmail.com</p>
+    <p class="meddl-foot">자료 문의 010-2227-8668 · soomedicare27@gmail.com</p>
   </div>
 </div>
 <div class="print-sheet" id="printSheet" aria-hidden="true">
@@ -2795,7 +2795,7 @@
           <tr><th>신고</th><td colspan="3">의약품 판촉영업자 신고 완료 · 제 경자청 2026-8 호</td></tr>
           <tr><th>활동 지역</th><td colspan="3">부산광역시(동래·연제·서구·해운대·수영 등) · 경상남도 협의 지역 · 전국 파트너십 협의</td></tr>
           <tr><th>사업장</th><td colspan="3">부산광역시 강서구 신호이로 29</td></tr>
-          <tr><th>문의</th><td colspan="3">010-2227-8668 · cnddmlek@gmail.com</td></tr>
+          <tr><th>문의</th><td colspan="3">010-2227-8668 · soomedicare27@gmail.com</td></tr>
           <tr><th>대표번호</th><td colspan="3">010-6744-0855</td></tr>
           <tr id="psRepRow" hidden><th>담당자</th><td colspan="3" id="psRepValue"></td></tr>
         </tbody>
@@ -2846,7 +2846,7 @@
 
     <footer class="ps-foot">
       <span>부산·경남 거점 · 전국 파트너십</span>
-      <span>010-2227-8668 · 010-6744-0855 · cnddmlek@gmail.com</span>
+      <span>010-2227-8668 · 010-6744-0855 · soomedicare27@gmail.com</span>
       <span>https://soomedipharm.co.kr/</span>
     </footer>
   </div>
@@ -2903,32 +2903,32 @@
     var form = document.getElementById('inquiryForm');
     var status = document.getElementById('formStatus');
     var submitBtn = form.querySelector('button[type="submit"]');
-    var CONTACT_EMAIL = 'cnddmlek@gmail.com';
+    var CONTACT_EMAIL = 'soomedicare27@gmail.com';
     var CONTACT_PHONE = '010-2227-8668';
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     // ---- 명함 QR 담당자 인식 ----
-    // 기본값은 반드시 '수메디팜 대표 문의'(010-2227-8668 / cnddmlek@gmail.com)입니다.
+    // 기본값은 반드시 '수메디팜 대표 문의'(010-2227-8668 / soomedicare27@gmail.com)입니다.
     // 담당자별로 명함 QR을 만들 때는 아래 REP_MAP에 코드를 하나씩만 추가하면
     // 상단 배너·문의 직통란·문의 유입 태그·모바일 하단 상담 바가 그 담당자로 바뀝니다.
-    //   jeong:  { name: '정아름', title: '이사', phone: '010-6844-0478', email: 'cnddmlek@gmail.com' }
+    //   jeong:  { name: '정아름', title: '이사', phone: '010-6844-0478', email: 'soomedicare27@gmail.com' }
     //   → 명함 QR 주소: https://soomedipharm.co.kr/?rep=jeong
     //   ※ phone을 비워 두면 전화·문자 버튼이 대표 번호로 연결됩니다.
     //   ※ REP_MAP에 없는 코드로 들어오면 담당자를 지어내지 않고 대표 문의로 표시합니다.
     //   ※ phones 배열을 넣으면 그 담당자 화면에 번호가 모두 표시되고, 모바일 하단 바는 번호 선택 시트가 뜹니다.
     var REP_MAP = {
-      jeong: { name: '정아름', title: '이사', phone: '010-6844-0478', email: 'cnddmlek@gmail.com' },
+      jeong: { name: '정아름', title: '이사', phone: '010-6844-0478', email: 'soomedicare27@gmail.com' },
       choichungui: {
-        name: '최충의', title: '대표', phone: '010-2227-8668', email: 'cnddmlek@gmail.com',
+        name: '최충의', title: '대표', phone: '010-2227-8668', email: 'soomedicare27@gmail.com',
         phones: [
           { label: '대표번호', phone: '010-6744-0855' },
           { label: '문의 전화', phone: '010-2227-8668' }
         ]
       },
-      choijiu: { name: '최지우', title: '이사', phone: '010-8302-0855', email: 'cnddmlek@gmail.com' },
-      choijiung: { name: '최지웅', title: '이사', phone: '010-5663-9024', email: 'cnddmlek@gmail.com' },
-      kimsangjun: { name: '김상준', title: '이사', phone: '010-5668-5004', email: 'cnddmlek@gmail.com' },
-      parkjaehee: { name: '박재희', title: '과장', phone: '010-3944-8129', email: 'cnddmlek@gmail.com' }
+      choijiu: { name: '최지우', title: '이사', phone: '010-8302-0855', email: 'soomedicare27@gmail.com' },
+      choijiung: { name: '최지웅', title: '이사', phone: '010-5663-9024', email: 'soomedicare27@gmail.com' },
+      kimsangjun: { name: '김상준', title: '이사', phone: '010-5668-5004', email: 'soomedicare27@gmail.com' },
+      parkjaehee: { name: '박재희', title: '과장', phone: '010-3944-8129', email: 'soomedicare27@gmail.com' }
     };
 
     function repClean(value, max) {
