@@ -15,7 +15,20 @@
 <meta property="og:title" content="수메디팜 | 부산·경남 거점 전문 의약품 CSO 파트너">
 <meta property="og:description" content="부산·경남 거점의 병의원 네트워크와 전국 제약사를 잇는 전문 의약품 판촉영업 파트너, 수메디팜. 수액 클리닉 세팅·메디컬 에스테틱·개원의 고시 브리핑까지.">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308192a'/%3E%3Cpath d='M9 20.5c0-3 2.4-5.4 5.4-5.4h8.2M23 11.5c0 3-2.4 5.4-5.4 5.4H9.4' stroke='%2334d3b0' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://soomedipharm.co.kr/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="수메디팜 SOOMEDIPHARM — 부산·경남 거점 전문 의약품 CSO 파트너">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="수메디팜 | 부산·경남 거점 전문 의약품 CSO 파트너">
+<meta name="twitter:description" content="부산·경남 거점의 병의원 네트워크와 전국 제약사를 잇는 전문 의약품 판촉영업 파트너, 수메디팜. 수액 클리닉 세팅·메디컬 에스테틱·개원의 고시 브리핑까지.">
+<meta name="twitter:image" content="https://soomedipharm.co.kr/assets/brand/og-image.png">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +42,7 @@
   "alternateName": "Soomedipharm",
   "telephone": "+82-10-2227-8668",
   "email": "soomedicare27@gmail.com",
+  "logo": "https://soomedipharm.co.kr/assets/brand/smp-icon-512.png",
   "contactPoint": [
     {
       "@type": "ContactPoint",
@@ -152,11 +166,11 @@
   }
   .brand{display:flex;align-items:center;gap:11px;color:#fff}
   .brand-mark{
-    width:38px;height:38px;border-radius:11px;flex:none;
-    background:linear-gradient(140deg,rgba(46,196,182,.24),rgba(34,197,139,.08));
-    border:1px solid rgba(143,240,212,.35);
-    display:grid;place-items:center;
+    height:40px;padding:0 10px;border-radius:10px;flex:none;
+    background:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.65);
+    display:flex;align-items:center;justify-content:center;
   }
+  .brand-mark img{display:block;height:20px;width:auto}
   .brand-text{display:flex;flex-direction:column;line-height:1}
   .brand-text strong{font-size:19px;letter-spacing:-.02em;font-weight:700}
   .brand-text span{font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.55);margin-top:6px;font-weight:500}
@@ -907,7 +921,7 @@
   }
   .footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
   .footer .brand{color:#fff}
-  .footer .brand-mark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+  .footer .brand-mark{background:#fff;box-shadow:none}
   .footer-tag{margin-top:14px;font-size:12.5px;line-height:1.7;max-width:300px;color:rgba(232,242,250,.5)}
   .footer-info{display:grid;gap:6px;font-size:12.5px;line-height:1.8}
   .footer-info b{color:rgba(232,242,250,.85);font-weight:600;margin-right:8px;display:inline-block;min-width:44px}
@@ -1025,6 +1039,18 @@
     .nav{gap:2px}
     .nav a{padding:9px 9px;font-size:13.5px}
     .header-cta{padding:10px 14px;font-size:13px}
+  }
+  /* SMP 브랜드 마크가 넓어진 만큼 861~960px 구간에서 한 줄 폭을 맞춘다 */
+  @media (min-width:861px) and (max-width:960px){
+    .brand{gap:9px}
+    .brand-mark{height:36px;padding:0 8px}
+    .brand-mark img{height:18px}
+    .nav a{padding:9px 7px}
+  }
+  /* 1301px 이상에서도 브랜드 마크가 넓어진 만큼 내비 좌우 여백만 살짝 줄인다 */
+  @media (min-width:1301px){
+    .nav a{padding-left:8px;padding-right:8px}
+    .nav a::after{left:8px;right:8px}
   }
 
   /* ---------- coverage ---------- */
@@ -1400,10 +1426,7 @@
     <div class="bar">
       <a class="brand" href="#top" aria-label="수메디팜 홈으로">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-            <path d="M8 21.2c0-3.4 2.8-6.2 6.2-6.2h9.6M24 10.8c0 3.4-2.8 6.2-6.2 6.2H8.2" stroke="#8ff0d4" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="24" cy="8" r="2.2" fill="#22c58b"/>
-          </svg>
+          <img src="assets/brand/smp-symbol.png" alt="" width="600" height="205">
         </span>
         <span class="brand-text">
           <strong>수메디팜</strong>
@@ -2809,10 +2832,7 @@
       <div>
         <a class="brand" href="#top" aria-label="수메디팜 홈으로">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-              <path d="M8 21.2c0-3.4 2.8-6.2 6.2-6.2h9.6M24 10.8c0 3.4-2.8 6.2-6.2 6.2H8.2" stroke="#8ff0d4" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="24" cy="8" r="2.2" fill="#22c58b"/>
-            </svg>
+            <img src="assets/brand/smp-symbol.png" alt="" width="600" height="205">
           </span>
           <span class="brand-text">
             <strong>수메디팜</strong>
