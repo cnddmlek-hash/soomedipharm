@@ -43,9 +43,9 @@ button{cursor:pointer;border:0;background:none}
   display:flex;align-items:center;gap:10px;
   box-shadow:0 8px 24px -14px rgba(8,25,42,.6);
 }
-.mark{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(140deg,rgba(46,196,182,.26),rgba(34,197,139,.08));
-  border:1px solid rgba(143,240,212,.35)}
+.mark{height:32px;padding:0 8px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:#fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.mark img{display:block;height:15px;width:auto}
 .brand-txt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .brand-txt strong{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .brand-txt em{font-style:normal;font-size:10px;letter-spacing:.26em;color:rgba(255,255,255,.5);margin-top:5px}
@@ -107,7 +107,8 @@ main[hidden]{display:none}
 .doc-head{padding:14px 4px 16px;text-align:center}
 .doc-head .mark{margin:0 auto 10px;width:44px;height:44px;border-radius:13px}
 .doc-title{display:flex;align-items:center;justify-content:center;gap:8px}
-.doc-title .mark.sm{width:27px;height:27px;border-radius:8px;margin:0;flex:none}
+.doc-title .mark.sm{width:auto;height:auto;border-radius:0;margin:0;padding:0;flex:none;background:none;box-shadow:none}
+.doc-title .mark.sm img{height:17px}
 .doc-head h1{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#08192a}
 .doc-head .doc-brand{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
 .doc-head .doc-brand span{font-size:8.5px;letter-spacing:.24em;color:var(--muted);margin-left:6px}
@@ -196,10 +197,7 @@ main[hidden]{display:none}
 
 <header class="appbar">
   <span class="mark" aria-hidden="true">
-    <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
-      <path d="M8 21.2c0-3.4 2.8-6.2 6.2-6.2h9.6M24 10.8c0 3.4-2.8 6.2-6.2 6.2H8.2" stroke="#8ff0d4" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="24" cy="8" r="2.2" fill="#22c58b"/>
-    </svg>
+    <img src="../assets/brand/smp-symbol.png" alt="" width="600" height="205">
   </span>
   <span class="brand-txt"><strong>수메디팜</strong><em>SOOMEDIPHARM</em></span>
   <span class="spacer"></span>
@@ -244,10 +242,7 @@ main[hidden]{display:none}
     <div class="doc-rule"></div>
     <div class="doc-title">
       <span class="mark sm" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 32 32" fill="none">
-          <path d="M8 21.2c0-3.4 2.8-6.2 6.2-6.2h9.6M24 10.8c0 3.4-2.8 6.2-6.2 6.2H8.2" stroke="#8ff0d4" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="24" cy="8" r="2.2" fill="#22c58b"/>
-        </svg>
+        <img src="../assets/brand/smp-symbol.png" alt="" width="600" height="205">
       </span>
       <h1>개별요양기관 제품설명회 방명록</h1>
     </div>
