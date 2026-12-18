@@ -166,11 +166,10 @@
   }
   .brand{display:flex;align-items:center;gap:11px;color:#fff}
   .brand-mark{
-    height:40px;padding:0 10px;border-radius:10px;flex:none;
-    background:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.65);
+    height:auto;padding:0;flex:none;background:none;box-shadow:none;
     display:flex;align-items:center;justify-content:center;
   }
-  .brand-mark img{display:block;height:20px;width:auto}
+  .brand-mark img{display:block;height:26px;width:auto}
   .brand-text{display:flex;flex-direction:column;line-height:1}
   .brand-text strong{font-size:19px;letter-spacing:-.02em;font-weight:700}
   .brand-text span{font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.55);margin-top:6px;font-weight:500}
@@ -921,7 +920,7 @@
   }
   .footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
   .footer .brand{color:#fff}
-  .footer .brand-mark{background:#fff;box-shadow:none}
+  .footer .brand-mark{background:none;box-shadow:none}
   .footer-tag{margin-top:14px;font-size:12.5px;line-height:1.7;max-width:300px;color:rgba(232,242,250,.5)}
   .footer-info{display:grid;gap:6px;font-size:12.5px;line-height:1.8}
   .footer-info b{color:rgba(232,242,250,.85);font-weight:600;margin-right:8px;display:inline-block;min-width:44px}
@@ -1043,8 +1042,7 @@
   /* SMP 브랜드 마크가 넓어진 만큼 861~960px 구간에서 한 줄 폭을 맞춘다 */
   @media (min-width:861px) and (max-width:960px){
     .brand{gap:9px}
-    .brand-mark{height:36px;padding:0 8px}
-    .brand-mark img{height:18px}
+    .brand-mark img{height:23px}
     .nav a{padding:9px 7px}
   }
   /* 1301px 이상에서도 브랜드 마크가 넓어진 만큼 내비 좌우 여백만 살짝 줄인다 */
@@ -1427,7 +1425,7 @@
     <div class="bar">
       <a class="brand" href="#top" aria-label="수메디팜 홈으로">
         <span class="brand-mark" aria-hidden="true">
-          <img src="assets/brand/smp-symbol.png" alt="" width="600" height="205">
+          <img src="assets/brand/smp-symbol-white.png" alt="" width="600" height="205">
         </span>
         <span class="brand-text">
           <strong>수메디팜</strong>
@@ -1861,7 +1859,7 @@
           <article class="cov-dl-card">
             <div class="cov-dl-top">
               <span class="cov-dl-badge">2026.12 · PDF 24쪽</span>
-              <span class="cov-dl-size">0.9MB</span>
+              <span class="cov-dl-size">0.7MB</span>
             </div>
             <h4>주사제 라인업 브로셔</h4>
             <p>원내 주사제·수액 품목을 효능별 10개 카테고리로 묶어 규격·용법·급여 구분까지 한 번에 확인하실 수 있는 카탈로그입니다.</p>
@@ -1885,7 +1883,7 @@
           <article class="cov-dl-card">
             <div class="cov-dl-top">
               <span class="cov-dl-badge">2026.12 · PDF 4쪽 · 252종</span>
-              <span class="cov-dl-size">0.3MB</span>
+              <span class="cov-dl-size">0.2MB</span>
             </div>
             <h4>성분명 한눈 브로셔</h4>
             <p>CRM·페이서써플라이·팜서스·의료기기 전체 1,336개 품목에서 중복을 합친 252종 성분을 파트별로 한눈에 정리한 요약본입니다.</p>
@@ -2850,7 +2848,7 @@
       <div>
         <a class="brand" href="#top" aria-label="수메디팜 홈으로">
           <span class="brand-mark" aria-hidden="true">
-            <img src="assets/brand/smp-symbol.png" alt="" width="600" height="205">
+            <img src="assets/brand/smp-symbol-white.png" alt="" width="600" height="205">
           </span>
           <span class="brand-text">
             <strong>수메디팜</strong>
