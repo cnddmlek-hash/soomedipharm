@@ -1086,7 +1086,7 @@
   .cov-dl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin-bottom:14px}
   .cov-dl-head h3{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .cov-dl-head span{font-size:12.5px;color:var(--muted)}
-  .cov-dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cov-dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .cov-dl-card{
     display:flex;flex-direction:column;align-items:flex-start;
     background:#fff;border:1px solid #d6e2ec;border-radius:16px;
@@ -1372,6 +1372,7 @@
     .govlinks-list a{font-size:12px;padding:5.5px 11px}
   }
   @media (max-width:560px){
+    .hero-files .hf-sep{display:none}
     .edu-cards{grid-template-columns:1fr}
     .edu-head{gap:8px}
     .edu-stamp{font-size:10.8px;padding:5px 10px}
@@ -1525,6 +1526,11 @@
             <button type="button" class="hf-link" data-med-dl="pricelist" aria-haspopup="dialog">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               거래처용 단가표 <b>217품목</b>
+            </button>
+            <span class="hf-sep" aria-hidden="true"></span>
+            <button type="button" class="hf-link" data-med-dl="ingredients" aria-haspopup="dialog">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              성분명 브로셔 <b>4쪽</b>
             </button>
           </div>
         </div>
@@ -1841,7 +1847,7 @@
         <span class="cov-cta-note">A4 한 장으로 인쇄되며, 인쇄 창에서 ‘PDF로 저장’을 선택하시면 파일로 보관하실 수 있습니다.</span>
       </div>
 
-      <!-- 의료인 전용 자료실: 주사제 브로셔·단가표 (인증 코드 확인 후 다운로드) -->
+      <!-- 의료인 전용 자료실: 주사제 브로셔·단가표·성분명 브로셔 (인증 코드 확인 후 다운로드) -->
       <div class="cov-dl reveal" id="medroom">
         <div class="cov-dl-head">
           <h3>의료인 전용 자료실</h3>
@@ -1874,6 +1880,18 @@
             <button type="button" class="btn btn-outline" data-med-dl="pricelist" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               인증 후 단가표 받기
+            </button>
+          </article>
+          <article class="cov-dl-card">
+            <div class="cov-dl-top">
+              <span class="cov-dl-badge">2026.12 · PDF 4쪽 · 252종</span>
+              <span class="cov-dl-size">0.3MB</span>
+            </div>
+            <h4>성분명 한눈 브로셔</h4>
+            <p>CRM·페이서써플라이·팜서스·의료기기 전체 1,336개 품목에서 중복을 합친 252종 성분을 파트별로 한눈에 정리한 요약본입니다.</p>
+            <button type="button" class="btn btn-outline" data-med-dl="ingredients" aria-haspopup="dialog">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.1" y="7" width="9.8" height="6.9" rx="1.7" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 7V5.3a2.4 2.4 0 0 1 4.8 0V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              인증 후 성분명 브로셔 받기
             </button>
           </article>
         </div>
@@ -4780,6 +4798,12 @@
           getLabel: '단가표 PDF 내려받기',
           name: '수메디팜_주사제_단가표_202612.pdf',
           blob: '6A51WOcrG/YrIiCbkwV2/6W415HcYm0DYpRAPTAV1wK7SzcPvShQ4w=='
+        },
+        ingredients: {
+          label: '성분명 한눈 브로셔 · 4쪽 PDF (252종)',
+          getLabel: '성분명 브로셔 PDF 내려받기',
+          name: '수메디팜_성분명_한눈브로셔_202612.pdf',
+          blob: '6A51WOcrG/YrIiCbkwV2/6W415HFfmMSYpxAKypMlh+7TTQLomoa9SAr'
         }
       };
 
@@ -4918,7 +4942,7 @@
         }
         var textarea = document.getElementById('f-msg');
         if (textarea && !textarea.value.trim()) {
-          textarea.value = '의료인 전용 자료(주사제 브로셔·거래처용 단가표) 인증 코드를 요청드립니다.\n소속 의료기관: \n직역(의사·약사·기타): ';
+          textarea.value = '의료인 전용 자료(주사제 브로셔·성분명 브로셔·거래처용 단가표) 인증 코드를 요청드립니다.\n소속 의료기관: \n직역(의사·약사·기타): ';
         }
       });
     })();
