@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=https://cnddmlek-hash.github.io/iv-care-pwa/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://cnddmlek-hash.github.io/iv-care-pwa/">
+<title>수액 AI 사전 상담 — 새 주소로 이동합니다</title>
+<!--
+  수액 AI 사전 상담 PWA는 새 저장소(cnddmlek-hash/iv-care-pwa)로 옮겼습니다.
+  이 경로(/iv/)는 옛 주소로 들어오는 방문자를 새 주소로 넘기는 안내 페이지만 남깁니다.
+-->
+<style>
+  :root{--bg:#FBF7F2;--card:#fff;--ink:#2E2A26;--ink-2:#6E655D;--line:#EDE3D8;--coral:#E8766A}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+       -webkit-text-size-adjust:100%}
+  .card{width:100%;max-width:340px;padding:28px 24px;background:var(--card);border:1px solid var(--line);
+        border-radius:24px;box-shadow:0 12px 28px rgba(120,98,76,.10);text-align:center}
+  h1{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+  p{margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+  a{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--coral);color:#fff;
+    font-size:15px;font-weight:700;text-decoration:none}
+  .url{margin-top:14px;font-size:12px;color:#9C8F84;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>수액 AI 사전 상담</h1>
+  <p>새 주소로 이동하고 있어요.<br>자동으로 넘어가지 않으면 아래 버튼을 눌러 주세요.</p>
+  <a href="https://cnddmlek-hash.github.io/iv-care-pwa/">수액 상담 열기</a>
+  <div class="url">cnddmlek-hash.github.io/iv-care-pwa/</div>
+</main>
+<script>
+(function () {
+  var to = 'https://cnddmlek-hash.github.io/iv-care-pwa/';
+  /* 옛 /iv/ 서비스 워커·캐시가 남아 있으면 정리 (넘어가는 데 영향 없음) */
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (list) {
+        list.forEach(function (reg) {
+          if (reg.scope.indexOf('/iv/') > -1) { reg.unregister(); }
+        });
+      }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) {
+        keys.forEach(function (k) {
+          if (k.indexOf('iv-care') === 0) { caches.delete(k); }
+        });
+      }).catch(function () {});
+    }
+  } catch (e) {}
+  window.location.replace(to);
+})();
+</script>
+</body>
+</html>
