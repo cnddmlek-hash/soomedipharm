@@ -612,7 +612,7 @@
   .tm-src a:hover,.tm-src a:focus-visible{color:#08695f;border-bottom-color:#08695f}
   .tm-more{display:inline-flex;align-items:center;gap:6px;font-size:12.6px;font-weight:700;color:#0b7f6c;padding:8px 14px;border-radius:999px;border:1px solid #bfeadd;background:#ecfbf6;transition:background .2s,border-color .2s}
   .tm-more:hover,.tm-more:focus-visible{background:#dcf6ee;border-color:#96ddc9}
-  #notice-telemedicine,#notice-weekly5{scroll-margin-top:96px}
+  #notice-telemedicine,#notice-weekly5,#notice-lab-referral{scroll-margin-top:96px}
   @media (max-width:860px){
     .tm-keys{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
@@ -2443,6 +2443,59 @@
         </div>
       </div>
 
+      <article class="tm-card reveal" id="lab-referral" aria-labelledby="lrTitle">
+        <span class="tm-kicker"><i aria-hidden="true"></i>2026. 12. 24. 발령 · 2027. 1. 1. 시행 고시 안내</span>
+        <h3 id="lrTitle">[고시 제2026-272호] 검체검사 위·수탁 계약 현황 신고 및 구분지급 기준 안내</h3>
+        <p class="tm-lead">
+          보건복지부 <b>고시 제2026-272호(2026. 12. 24. 발령)</b>에 따라 <b>2027. 1. 1.(금)</b>부터 검체검사 위·수탁 보상체계 개편과 구분지급 기준이 시행됩니다.
+          검체검사를 외부 기관에 의뢰하는 <b>위탁기관(병·의원)</b>은 수탁기관과의 계약 현황을 <b>청구하려는 날 전날까지</b> 신고해야 합니다.
+          청구방법은 관련 고시 <b>제2026-273호</b>를 따릅니다.
+        </p>
+
+        <div class="tm-keys">
+          <div class="tm-key"><span>구분지급 기준 시행</span><b>2027. 1. 1.</b><em>보상체계 개편 · 계약 현황 통보 의무(제2조의3)</em></div>
+          <div class="tm-key"><span>재위탁 제한 시행</span><b>2027. 4. 1.</b><em>원칙 금지 · 예외 84개 항목만 1회 허용(제2조의2)</em></div>
+          <div class="tm-key"><span>신고 대상</span><b>위탁기관</b><em>검체검사를 외부 기관에 의뢰하는 병·의원</em></div>
+          <div class="tm-key"><span>신고 기한</span><b>청구 전날까지</b><em>예) 2027. 2. 1. 청구 → 1. 31.까지</em></div>
+        </div>
+
+        <h4 class="tm-h">신고 방법 · 유의사항</h4>
+        <div class="tm-tw">
+          <table class="tm-table">
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">신고 경로</th><td data-label="내용"><b>보건의료자원통합신고포털 → 현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고</b><br>여러 건이면 <b>엑셀 일괄 등록</b>이 가능합니다.</td></tr>
+              <tr><th scope="row">신고 대상</th><td data-label="내용">검체검사를 외부 기관에 의뢰하는 <b>위탁기관(병·의원)</b> — 수탁기관·재수탁기관은 직접 신고하지 않습니다.</td></tr>
+              <tr><th scope="row">신고 기한</th><td data-label="내용"><b>청구하려는 날 전날까지</b> 신고 완료 필수 (예: 2027년 2월 1일 청구 → 1월 31일까지). 2026년 11월 23일~12월 18일 집중 접수 기간은 종료됐으나 <b>상시 신고</b>할 수 있습니다.</td></tr>
+              <tr><th scope="row">미신고 · 불일치</th><td data-label="내용">청구 명세서 특정내역(<code>JS005</code>)의 수탁기관 기호·검사의뢰일·재위탁 여부가 신고 정보와 다르면 <b>심사불능</b> 처리될 수 있습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="tm-h">원장님 체크리스트 4가지</h4>
+        <div class="tm-tw">
+          <table class="tm-table">
+            <tbody>
+              <tr><th scope="row">1. 수탁기관 확인</th><td data-label="확인 내용">거래 수탁기관의 <b>요양기관기호</b>와 <b>진단검사·병리·핵의학 분야별 인증 보유 여부</b>를 확인합니다.</td></tr>
+              <tr><th scope="row">2. 계약 기간</th><td data-label="확인 내용">계약서상 계약 적용 기간과 <b>신고 기간의 일치 여부</b>를 확인합니다(종료일 미정 시 <code>9999-12-31</code>).</td></tr>
+              <tr><th scope="row">3. 재위탁 여부</th><td data-label="확인 내용"><b>재위탁 여부</b>를 확인합니다(재위탁 통지 시 재수탁기관 정보를 추가 신고).</td></tr>
+              <tr><th scope="row">4. 청구 프로그램</th><td data-label="확인 내용"><b>청구 프로그램의 신규 수가코드 업데이트 일정</b>을 확인합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tm-foot">
+          <div class="tm-src">
+            <span>출처</span>
+            <a href="https://kha.or.kr/kha_home/notice_list.do?articleNo=47927&amp;mode=view&amp;title=%5B%EA%B3%A0%EC%8B%9C+%EC%A0%9C2026-272%2C+273%2C+278%ED%98%B8%5D+%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EB%B6%80+%EA%B3%A0%EC%8B%9C+%EC%9D%BC%EB%B6%80+%EA%B0%9C%EC%A0%95+%EC%95%88%EB%82%B4%28%EA%B2%80%EC%B2%B4%EA%B2%80%EC%82%AC+%EA%B4%80%EB%A0%A8%2C+%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC+%EC%84%B8%EB%B6%80%EC%82%AC%ED%95%AD%29" target="_blank" rel="noopener noreferrer">대한병원협회 공지 원문 ↗</a>
+          </div>
+          <a class="tm-more" href="#notice-lab-referral">공지 게시판에서 상세 보기 →</a>
+        </div>
+        <p class="tm-lead" style="margin-top:12px;font-size:11.8px;line-height:1.6;color:var(--muted)">본 안내는 참고용이며, 실제 청구·신고는 보건복지부 고시 및 건강보험심사평가원 공지를 따라 주세요.</p>
+      </article>
+
       <article class="tm-card reveal" id="telemedicine" aria-labelledby="tmTitle">
         <span class="tm-kicker"><i aria-hidden="true"></i>2026. 12. 24. 확정 시행 안내 · LATEST</span>
         <h3 id="tmTitle">비대면진료 제도화, 12. 24.부터 본격 시행</h3>
@@ -2570,8 +2623,8 @@
         </div>
 
         <div class="board-meta">
-          <span id="noticeCount" aria-live="polite">전체 9건</span>
-          <span>최근 확인 <b>2026. 12. 28.</b></span>
+          <span id="noticeCount" aria-live="polite">전체 10건</span>
+          <span>최근 확인 <b>2026. 12. 31.</b></span>
         </div>
 
         <div class="notice-list" id="noticeList"></div>
@@ -2735,8 +2788,8 @@
         </div>
 
         <div class="board-meta">
-          <span id="newsCount" aria-live="polite">전체 23건</span>
-          <span>최근 확인 <b>2026. 12. 28.</b></span>
+          <span id="newsCount" aria-live="polite">전체 24건</span>
+          <span>최근 확인 <b>2026. 12. 31.</b></span>
         </div>
 
         <div class="notice-list" id="newsList"></div>
@@ -3917,6 +3970,29 @@
     var NOTICE_CATEGORIES = ['전체', '청구·신고', '고시·행정예고', '약제·수가'];
     var NOTICES = [
       {
+        id: 'notice-lab-referral',
+        pin: true,
+        cats: ['고시·행정예고', '청구·신고'],
+        title: '[고시 제2026-272호] 검체검사 위·수탁 계약 현황 신고 및 구분지급 기준 안내 (2027.1.1. 시행)',
+        issuer: '보건복지부 고시 제2026-272호(2026. 12. 24. 발령) · 관련 고시 제2026-273호(청구방법)',
+        date: '2026-12-31',
+        badge: { text: '2027. 1. 1. 시행', tone: 'soon' },
+        summary: '보건복지부 고시 제2026-272호(2026. 12. 24. 발령)에 따라 2027년 1월 1일(금)부터 검체검사 위·수탁 보상체계 개편과 구분지급 기준이 시행됩니다. 검체검사를 외부 기관에 의뢰하는 위탁기관(병·의원)은 계약 현황을 청구하려는 날 전날까지 보건의료자원통합신고포털에 신고해야 하며, 2027년 4월 1일부터는 재위탁이 원칙적으로 제한됩니다.',
+        rows: [
+          ['발령·개정', '<b>2026. 12. 24. 보건복지부 고시 제2026-272호</b> 발령 (관련: 고시 제2026-273호 청구방법)'],
+          ['시행일', '<b>2027. 1. 1.(금)</b>: 검체검사 위·수탁 보상체계 개편·구분지급 기준, 계약 현황 통보 의무(제2조의3)<br><b>2027. 4. 1.</b>: 검체검사 재위탁 제한 — 원칙 금지, 예외 허용 84개 항목만 1회 허용(제2조의2)'],
+          ['신고 대상', '검체검사를 외부 기관에 의뢰하는 <b>위탁기관(병·의원)</b> — 수탁기관·재수탁기관은 직접 신고하지 않습니다.'],
+          ['신고 경로', '<b>보건의료자원통합신고포털 → 현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고</b><br>여러 건이면 <b>엑셀 일괄 등록</b>이 가능합니다.'],
+          ['신고 기한', '<b>청구하려는 날 전날까지</b> 신고 완료 필수 (예: 2027년 2월 1일 청구 → 1월 31일까지).<br>2026년 11월 23일~12월 18일 집중 접수 기간은 종료됐으나 <b>상시 신고</b>할 수 있습니다.'],
+          ['미신고·불일치 주의', '청구 명세서 특정내역(<code>JS005</code>)의 수탁기관 기호·검사의뢰일·재위탁 여부가 신고 정보와 다르면 <b>심사불능</b> 처리될 수 있습니다.'],
+          ['원장님 체크리스트 4가지', '① 거래 수탁기관 요양기관기호 및 진단검사·병리·핵의학 분야별 인증 보유 여부 확인<br>② 계약서상 계약 적용 기간과 신고 기간 일치 여부(종료일 미정 시 <code>9999-12-31</code>)<br>③ 재위탁 여부 확인(재위탁 통지 시 재수탁기관 정보 추가 신고)<br>④ 청구 프로그램 신규 수가코드 업데이트 일정 확인'],
+          ['출처', '<a href="https://kha.or.kr/kha_home/notice_list.do?articleNo=47927&amp;mode=view&amp;title=%5B%EA%B3%A0%EC%8B%9C+%EC%A0%9C2026-272%2C+273%2C+278%ED%98%B8%5D+%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EB%B6%80+%EA%B3%A0%EC%8B%9C+%EC%9D%BC%EB%B6%80+%EA%B0%9C%EC%A0%95+%EC%95%88%EB%82%B4%28%EA%B2%80%EC%B2%B4%EA%B2%80%EC%82%AC+%EA%B4%80%EB%A0%A8%2C+%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC+%EC%84%B8%EB%B6%80%EC%82%AC%ED%95%AD%29" target="_blank" rel="noopener noreferrer">대한병원협회 공지</a>']
+        ],
+        alert: '본 안내는 참고용이며, 실제 청구·신고는 보건복지부 고시 및 건강보험심사평가원 공지를 따라 주세요.',
+        link: 'https://kha.or.kr/kha_home/notice_list.do?articleNo=47927&mode=view&title=%5B%EA%B3%A0%EC%8B%9C+%EC%A0%9C2026-272%2C+273%2C+278%ED%98%B8%5D+%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EB%B6%80+%EA%B3%A0%EC%8B%9C+%EC%9D%BC%EB%B6%80+%EA%B0%9C%EC%A0%95+%EC%95%88%EB%82%B4%28%EA%B2%80%EC%B2%B4%EA%B2%80%EC%82%AC+%EA%B4%80%EB%A0%A8%2C+%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC+%EC%84%B8%EB%B6%80%EC%82%AC%ED%95%AD%29',
+        linkLabel: '대한병원협회 공지 원문'
+      },
+      {
         id: 'notice-weekly5',
         pin: true,
         cats: ['고시·행정예고', '청구·신고', '약제·수가'],
@@ -4242,6 +4318,25 @@
     //  link  : 기사 원문, linkLabel: 링크명
     var NEWS_CATEGORIES = ['전체', '급여·수가', '약가·제품', '비대면진료', '유통·현장', '개원·운영'];
     var NEWS = [
+      {
+        cats: ['급여·수가', '개원·운영'],
+        title: '[고시 제2026-272호] 검체검사 위·수탁 구분지급 2027. 1. 1. 시행…위탁기관 계약 현황은 청구 전날까지 신고',
+        media: '보건복지부 고시 제2026-272·273호(12. 24.) · 대한병원협회 공지',
+        date: '2026-12-31',
+        badge: { text: '2027. 1. 1. 시행', tone: 'soon' },
+        summary: '보건복지부 고시 제2026-272호(2026. 12. 24. 발령)로 2027년 1월 1일부터 검체검사 위·수탁 보상체계 개편과 구분지급 기준이 시행됩니다. 검체검사를 외부 기관에 의뢰하는 위탁기관(병·의원)이 수탁기관과의 계약 현황을 청구하려는 날 전날까지 보건의료자원통합신고포털에 신고해야 하고, 2027년 4월 1일부터는 재위탁이 원칙적으로 제한됩니다(예외 84개 항목만 1회 허용).',
+        rows: [
+          ['핵심 일정', '<b>2026. 12. 24. 보건복지부 고시 제2026-272호 발령</b>(관련: 제2026-273호 청구방법)<br><b>2027. 1. 1.(금)</b> 검체검사 위·수탁 보상체계 개편·구분지급 기준 시행, 계약 현황 통보 의무(제2조의3)<br><b>2027. 4. 1.</b> 재위탁 제한 시행 — 원칙 금지, 예외 허용 84개 항목만 1회 허용(제2조의2)'],
+          ['신고 대상·경로', '<b>대상</b>: 검체검사를 외부 기관에 의뢰하는 <b>위탁기관(병·의원)</b> — 수탁기관·재수탁기관은 직접 신고하지 않습니다.<br><b>경로</b>: 보건의료자원통합신고포털 → 현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고(여러 건이면 엑셀 일괄 등록 가능)'],
+          ['신고 기한', '<b>청구하려는 날 전날까지</b> 신고 완료 필수 (예: 2027년 2월 1일 청구 → 1월 31일까지). 2026년 11월 23일~12월 18일 집중 접수 기간은 종료됐으나 <b>상시 신고</b>할 수 있습니다.'],
+          ['미신고·불일치 주의', '청구 명세서 특정내역(<code>JS005</code>)의 수탁기관 기호·검사의뢰일·재위탁 여부가 신고 정보와 다르면 <b>심사불능</b> 처리될 수 있습니다.'],
+          ['원장님 체크리스트', '① 거래 수탁기관 요양기관기호 및 진단검사·병리·핵의학 분야별 인증 보유 여부 확인<br>② 계약서상 계약 적용 기간과 신고 기간 일치 여부(종료일 미정 시 <code>9999-12-31</code>)<br>③ 재위탁 여부 확인(재위탁 통지 시 재수탁기관 정보 추가 신고)<br>④ 청구 프로그램 신규 수가코드 업데이트 일정 확인'],
+          ['출처', '<a href="https://kha.or.kr/kha_home/notice_list.do?articleNo=47927&amp;mode=view&amp;title=%5B%EA%B3%A0%EC%8B%9C+%EC%A0%9C2026-272%2C+273%2C+278%ED%98%B8%5D+%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EB%B6%80+%EA%B3%A0%EC%8B%9C+%EC%9D%BC%EB%B6%80+%EA%B0%9C%EC%A0%95+%EC%95%88%EB%82%B4%28%EA%B2%80%EC%B2%B4%EA%B2%80%EC%82%AC+%EA%B4%80%EB%A0%A8%2C+%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC+%EC%84%B8%EB%B6%80%EC%82%AC%ED%95%AD%29" target="_blank" rel="noopener noreferrer">대한병원협회 공지 — 고시 제2026-272·273·278호</a>']
+        ],
+        alert: '본 안내는 참고용이며, 실제 청구·신고는 보건복지부 고시 및 건강보험심사평가원 공지를 따라 주세요.',
+        link: 'https://kha.or.kr/kha_home/notice_list.do?articleNo=47927&mode=view&title=%5B%EA%B3%A0%EC%8B%9C+%EC%A0%9C2026-272%2C+273%2C+278%ED%98%B8%5D+%EB%B3%B4%EA%B1%B4%EB%B3%B5%EC%A7%80%EB%B6%80+%EA%B3%A0%EC%8B%9C+%EC%9D%BC%EB%B6%80+%EA%B0%9C%EC%A0%95+%EC%95%88%EB%82%B4%28%EA%B2%80%EC%B2%B4%EA%B2%80%EC%82%AC+%EA%B4%80%EB%A0%A8%2C+%EC%9A%94%EC%96%91%EA%B8%89%EC%97%AC+%EC%84%B8%EB%B6%80%EC%82%AC%ED%95%AD%29',
+        linkLabel: '대한병원협회 공지 원문'
+      },
       {
         cats: ['약가·제품', '유통·현장'],
         title: '타이가실 30%·오페브 16.7% 인하…퇴장방지의약품 14품목 최대 60.5% 인상',
