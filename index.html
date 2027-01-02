@@ -612,9 +612,31 @@
   .tm-src a:hover,.tm-src a:focus-visible{color:#08695f;border-bottom-color:#08695f}
   .tm-more{display:inline-flex;align-items:center;gap:6px;font-size:12.6px;font-weight:700;color:#0b7f6c;padding:8px 14px;border-radius:999px;border:1px solid #bfeadd;background:#ecfbf6;transition:background .2s,border-color .2s}
   .tm-more:hover,.tm-more:focus-visible{background:#dcf6ee;border-color:#96ddc9}
-  #notice-telemedicine,#notice-weekly5,#notice-lab-referral{scroll-margin-top:96px}
+  /* 비대면진료 본수가 1장 요약 카드 (2027. 1. 1. 시행) */
+  .tm-defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .tm-def{padding:12px 14px;border-radius:13px;background:#fff;border:1px solid #dcebe6;box-shadow:0 10px 22px -22px rgba(11,45,70,.35)}
+  .tm-def>span{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:13.6px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .tm-def em{font-style:normal;font-size:10.8px;font-weight:700;letter-spacing:.02em;color:#0b7f6c;background:#e9faf5;border:1px solid #bfeadd;border-radius:999px;padding:2px 8px}
+  .tm-def p{margin-top:6px;font-size:12.6px;line-height:1.62;color:var(--ink-soft)}
+  .tm-warn-tag{display:inline-block;margin:0 2px;padding:1px 7px;border-radius:999px;background:#fff1d6;border:1px solid #f0d99a;color:#7a4d00;font-size:10.6px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  .tm-pdf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:14px;border-radius:15px;background:#fff;border:1px solid #dcebe6;box-shadow:0 12px 26px -26px rgba(11,45,70,.5)}
+  .tm-pdf-shot{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid #d7e6ee;background:#fff;box-shadow:0 12px 22px -16px rgba(11,45,70,.5)}
+  .tm-pdf-shot img{display:block;width:100%;height:auto}
+  .tm-pdf-shot span{position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(7,32,50,.84);color:#eafaf5;font-size:10px;font-weight:700;letter-spacing:.02em}
+  .tm-pdf-title{display:block;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+  .tm-pdf-meta{display:block;margin-top:3px;font-size:11.4px;line-height:1.5;color:var(--muted)}
+  .tm-pdf-list{margin:8px 0 0;display:grid;gap:4px;font-size:12.3px;line-height:1.55;color:var(--ink-soft)}
+  .tm-pdf-list li{display:flex;gap:7px}
+  .tm-pdf-list li::before{content:"";flex:none;width:5px;height:5px;margin-top:7px;border-radius:50%;background:#12a583}
+  .tm-pdf .cp-letter-actions{margin-top:12px}
+  #notice-telemedicine,#notice-telemedicine-fee,#notice-weekly5,#notice-lab-referral{scroll-margin-top:96px}
   @media (max-width:860px){
     .tm-keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .tm-defs{grid-template-columns:1fr}
+    .tm-pdf{grid-template-columns:1fr;gap:12px}
+    .tm-pdf-shot{width:150px;margin:0 auto}
   }
   @media (max-width:720px){
     .hero-latest{border-radius:16px;padding:10px 13px;gap:6px 10px;font-size:12.3px;margin-bottom:22px}
@@ -1584,6 +1606,11 @@
       </aside>
 
       <div class="hero-latest-row">
+        <a class="hero-latest" href="#telemedicine-fee" aria-label="최신 안내: 비대면진료 본수가 신설 1장 요약 — 2027년 1월 1일 시행">
+          <span class="hl-tag"><i aria-hidden="true"></i>1. 1. 시행 · 1장 요약</span>
+          <span class="hl-txt"><b>비대면진료 본수가 신설</b> 2027. 1. 1.(금) 시행 — 의원 초진 <b>BB154</b> 21,210원 · 재진 <b>BB254</b> 14,030원 · 월 2회 급여</span>
+          <span class="hl-go">1장 요약 보기<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
         <a class="hero-latest" href="#notice-weekly5" aria-label="최신 안내: 주간 브리핑 5호 — 검체검사 위·수탁 개편, 2027년 1월 1일 시행 급여기준">
           <span class="hl-tag"><i aria-hidden="true"></i>12. 28. 주간 브리핑 5호</span>
           <span class="hl-txt"><b>검체검사 위·수탁 개편</b> 2027. 1. 1. 의뢰분부터 구분지급 — 위탁 25%·수탁 45% · <b>12. 31.</b>까지 계약현황 신고 · 연 300회 초과 외래 본인부담 90%</span>
@@ -2443,6 +2470,141 @@
         </div>
       </div>
 
+      <article class="tm-card reveal" id="telemedicine-fee" aria-labelledby="tfTitle">
+        <span class="tm-kicker"><i aria-hidden="true"></i>2027. 1. 1.(금) 시행 · 원장님 1장 요약 · LATEST</span>
+        <h3 id="tfTitle">비대면진료 본수가 신설 — BB154 21,210원 · BB254 14,030원</h3>
+        <p class="tm-lead">
+          원장님, <b>2027년 1월 1일(금)</b>부터 비대면진찰료 본수가(<b>BB154</b>·<b>BB254</b>)가 신설됩니다.
+          <b>보건복지부 고시 제2026-262호(2026. 12. 17. 발령)</b> · <b>심평원 공지 12427</b>(사전 안내) · <b>2027년 의원 환산지수 96.5원</b> 기준으로,
+          12월 31일까지와 달라지는 청구 코드·가산·급여 한도를 한 장으로 정리해 드립니다.
+        </p>
+
+        <div class="tm-keys">
+          <div class="tm-key"><span>시행일</span><b>2027. 1. 1.(금)</b><em>12/31까지는 기존 시범사업 수가</em></div>
+          <div class="tm-key"><span>의원 초진 · BB154</span><b>21,210원</b><em>219.82점 · 야간/공휴 26,060원</em></div>
+          <div class="tm-key"><span>의원 재진 · BB254</span><b>14,030원</b><em>145.44점 · 야간/공휴 17,040원</em></div>
+          <div class="tm-key"><span>급여 한도</span><b>월 2회</b><em>3회차부터 구분코드 U · 100/100</em></div>
+        </div>
+
+        <div class="tm-fees">
+          <div class="tm-fee">
+            <span class="tm-fee-tag">의원 초진 비대면진찰료 <b>BB154</b></span>
+            <strong>21,210<span>원</span></strong>
+            <em>219.82점 · 야간/공휴 26,060원</em>
+          </div>
+          <div class="tm-fee">
+            <span class="tm-fee-tag">의원 재진 비대면진찰료 <b>BB254</b></span>
+            <strong>14,030<span>원</span></strong>
+            <em>145.44점 · 야간/공휴 17,040원</em>
+          </div>
+          <p class="tm-fee-note">
+            의원급 기준 · 보건복지부 고시 제2026-262호(2026. 12. 17. 발령) · 심평원 공지 12427(사전 안내) · 2027년 의원 환산지수 96.5원 기준 —
+            심평원 최종 전체 수가파일 공개 후 변동 여부를 <b>재확인</b>해 주세요.
+          </p>
+        </div>
+
+        <div class="tm-pdf">
+          <a class="tm-pdf-shot" href="assets/soomedipharm-telemedicine-fee-202701.pdf" target="_blank" rel="noopener" aria-label="비대면진료 본수가 신설 1장 요약 PDF 새 창에서 열기">
+            <img src="assets/soomedipharm-telemedicine-fee-202701_thumb.jpg" alt="수메디팜 비대면진료 본수가 신설 1장 요약 — 2027. 1. 1.(금) 시행" width="480" height="679" loading="lazy" decoding="async">
+            <span>1쪽 미리보기</span>
+          </a>
+          <div class="tm-pdf-body">
+            <b class="tm-pdf-title">원장님 1장 요약 PDF (A4 1쪽)</b>
+            <span class="tm-pdf-meta">원장님 참고용 · 2026. 12. 31. 기준 · 고시 제2026-262호 · 심평원 공지 12427</span>
+            <ul class="tm-pdf-list">
+              <li>12/31까지 vs 1/1부터 — 청구 코드·가산·급여 한도·3회차 비교</li>
+              <li>제도 초진(처방 기준) vs 진찰료 초진(청구 기준) — 진료 상황별 예시 3건</li>
+              <li>주요 가산·시간 기준 주의 — 야간·토요·공휴, 소아 가산, 특례</li>
+              <li>원장님·접수실 체크리스트 4건</li>
+            </ul>
+            <div class="cp-letter-actions">
+              <a class="btn btn-primary" href="assets/soomedipharm-telemedicine-fee-202701.pdf" target="_blank" rel="noopener">
+                PDF 열기
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-outline" href="assets/soomedipharm-telemedicine-fee-202701.pdf" download="수메디팜_비대면진료본수가_1장요약_20270101.pdf">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v7.2M4.8 6.4 8 9.6l3.2-3.2M3 11.6v1.6h10v-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                PDF 다운로드
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="tm-h">01 · 12/31까지 vs 1/1부터 한눈 비교</h4>
+        <div class="tm-tw">
+          <table class="tm-table">
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">2026. 12. 31.까지 (현행 시범사업)</th><th scope="col">2027. 1. 1.부터 (비대면 본수가)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">청구 코드</th><td data-label="2026. 12. 31.까지 (현행 시범사업)">AA154·AA254 + 시범사업 관리료</td><td data-label="2027. 1. 1.부터 (비대면 본수가)"><b>BB154·BB254</b> (시범사업 관리료 삭제)</td></tr>
+              <tr><th scope="row">가산 적용</th><td data-label="2026. 12. 31.까지 (현행 시범사업)">야간·공휴·소아 가산 없음</td><td data-label="2027. 1. 1.부터 (비대면 본수가)"><b>대면과 동일 가산 적용</b> (야간·공휴·토요 30%, 6세 미만 심야 200%, 소아 정액)</td></tr>
+              <tr><th scope="row">급여 한도</th><td data-label="2026. 12. 31.까지 (현행 시범사업)">동일 기관·동일 환자 월 2회</td><td data-label="2027. 1. 1.부터 (비대면 본수가)">동일 (무처방 진찰 포함)</td></tr>
+              <tr><th scope="row">3회차 이상</th><td data-label="2026. 12. 31.까지 (현행 시범사업)">전액 본인부담</td><td data-label="2027. 1. 1.부터 (비대면 본수가)">전액 본인부담 + 처방전 <code>U</code> 기재</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="tm-h">02 · 가장 헷갈리는 ‘초진’ 2가지 구분</h4>
+        <div class="tm-defs">
+          <div class="tm-def">
+            <span>제도 초진 <em>처방 기준</em></span>
+            <p>지역 제한(환자 주소지·실거주지 동일 시·도) · 7일 이내 처방</p>
+          </div>
+          <div class="tm-def">
+            <span>진찰료 초진 <em>청구 기준</em></span>
+            <p>청구 코드 <code>BB154</code>(초진) / <code>BB254</code>(재진)</p>
+          </div>
+        </div>
+        <div class="tm-tw">
+          <table class="tm-table">
+            <thead>
+              <tr><th scope="col">진료 상황</th><th scope="col">청구 (진찰료)</th><th scope="col">처방 (제도 초진)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">대면 0회 · 만성질환 계속 진료</th><td data-label="청구 (진찰료)"><code>BB254</code> (재진)</td><td data-label="처방 (제도 초진)">초진 (7일)</td></tr>
+              <tr><th scope="row">4개월 전 대면 완치 후 동일 증상 재발</th><td data-label="청구 (진찰료)"><code>BB154</code> (초진)</td><td data-label="처방 (제도 초진)">재진</td></tr>
+              <tr><th scope="row">3개월 전 대면 고혈압 동일 처방</th><td data-label="청구 (진찰료)"><code>BB254</code> (재진)</td><td data-label="처방 (제도 초진)">재진</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="tm-h">03 · 주요 가산 · 시간 기준 주의</h4>
+        <div class="tm-tw">
+          <table class="tm-table">
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">야간 가산</th><td data-label="기준">기본진찰료 <b>30%</b> — 평일 18시~ / 토 13시~</td></tr>
+              <tr><th scope="row">토요일 오전</th><td data-label="기준">별도 <b>30%</b> — 09~13시</td></tr>
+              <tr><th scope="row">반기 30% 비율 제외 시간</th><td data-label="기준">평일 20시~ · 토 18시~ · 공휴일 <span class="tm-warn-tag">혼동 주의</span><br>야간 가산(평일 18시~ / 토 13시~)과 시간 기준이 다릅니다.</td></tr>
+              <tr><th scope="row">소아 가산</th><td data-label="기준">1세 미만 / 1~6세 미만 / 6~8세 미만</td></tr>
+              <tr><th scope="row">사회복지시설 계약·협약의사 특례</th><td data-label="기준"><code>BB254080</code> <b>4,040원</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="tm-h">04 · 원장님 · 접수실 체크리스트</h4>
+        <ol class="tm-trap-list">
+          <li><span>1</span><p><b>12/31 진료분은 <code>BB154</code>·<code>BB254</code> 미리 청구 금지</b></p></li>
+          <li><span>2</span><p><b>월 3회차 환자 진료 전 안내 + 처방전 <code>U</code> 기재 확인</b></p></li>
+          <li><span>3</span><p><b>차트의 비대면 초진 표시만 보고 <code>BB154</code> 누르지 않기</b></p></li>
+          <li><span>4</span><p><b>심평원 최종 전체 수가파일(2027.1.1. 이후 공개) 및 만성질환관리료·특정내역 최종 확인</b></p></li>
+        </ol>
+
+        <div class="tm-foot">
+          <div class="tm-src">
+            <span>근거</span>
+            <a href="https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&amp;brdScnBltNo=4&amp;brdBltNo=12427" target="_blank" rel="noopener noreferrer">심평원 공지 12427(사전 안내) ↗</a>
+            <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000289858" target="_blank" rel="noopener noreferrer">보건복지부 고시 제2026-262호 ↗</a>
+            <a href="assets/soomedipharm-telemedicine-fee-202701.pdf" target="_blank" rel="noopener">1장 요약 PDF ↗</a>
+          </div>
+          <a class="tm-more" href="#notice-telemedicine-fee">공지 게시판에서 상세 보기 →</a>
+        </div>
+        <p class="tm-lead" style="margin-top:12px;font-size:11.8px;line-height:1.6;color:var(--muted)">보건복지부 고시 제2026-262호(2026. 12. 17. 발령) · 심평원 공지 12427(사전 안내) · 2027년 의원 환산지수 96.5원 기준. 개별 청구는 진료기록·심사 기준에 따라 달라질 수 있습니다(참고용). 심평원 최종 전체 수가파일 공개 후 변동 여부를 재확인해 주세요. 원장님 참고용 · 2026. 12. 31. 기준.</p>
+      </article>
+
       <article class="tm-card reveal" id="lab-referral" aria-labelledby="lrTitle">
         <span class="tm-kicker"><i aria-hidden="true"></i>2026. 12. 24. 발령 · 2027. 1. 1. 시행 고시 안내</span>
         <h3 id="lrTitle">[고시 제2026-272호] 검체검사 위·수탁 계약 현황 신고 및 구분지급 기준 안내</h3>
@@ -2497,7 +2659,7 @@
       </article>
 
       <article class="tm-card reveal" id="telemedicine" aria-labelledby="tmTitle">
-        <span class="tm-kicker"><i aria-hidden="true"></i>2026. 12. 24. 확정 시행 안내 · LATEST</span>
+        <span class="tm-kicker"><i aria-hidden="true"></i>2026. 12. 24. 확정 시행 안내</span>
         <h3 id="tmTitle">비대면진료 제도화, 12. 24.부터 본격 시행</h3>
         <p class="tm-lead">
           개정 「의료법」에 따라 <b>2026. 12. 24.(목)</b>부터 비대면진료가 정식 제도로 시행됩니다(초기 6개월 계도기간).
@@ -2623,8 +2785,8 @@
         </div>
 
         <div class="board-meta">
-          <span id="noticeCount" aria-live="polite">전체 10건</span>
-          <span>최근 확인 <b>2026. 12. 31.</b></span>
+          <span id="noticeCount" aria-live="polite">전체 11건</span>
+          <span>최근 확인 <b>2027. 01. 03.</b></span>
         </div>
 
         <div class="notice-list" id="noticeList"></div>
@@ -3969,6 +4131,29 @@
     //  pin     : true면 목록 상단 고정
     var NOTICE_CATEGORIES = ['전체', '청구·신고', '고시·행정예고', '약제·수가'];
     var NOTICES = [
+      {
+        id: 'notice-telemedicine-fee',
+        pin: true,
+        cats: ['약제·수가', '청구·신고', '고시·행정예고'],
+        title: '비대면진료 본수가 신설 1장 요약 — BB154 21,210원 · BB254 14,030원 (2027. 1. 1. 시행)',
+        issuer: '보건복지부 고시 제2026-262호(2026. 12. 17. 발령) · 심평원 공지 12427(사전 안내) · 2027년 의원 환산지수 96.5원 기준',
+        date: '2027-01-03',
+        badge: { text: '2027. 1. 1. 시행', tone: 'urgent' },
+        summary: '2027년 1월 1일(금)부터 비대면진찰료 본수가(BB154·BB254)가 신설되었습니다. 12월 31일까지와 달라지는 청구 코드·가산·급여 한도를 원장님 1장 요약으로 정리했습니다. 의원 초진 BB154 21,210원(219.82점 · 야간/공휴 26,060원), 재진 BB254 14,030원(145.44점 · 야간/공휴 17,040원)이고, 급여 한도는 동일 기관·동일 환자 월 2회(3회차부터 구분코드 U · 100/100)입니다.',
+        rows: [
+          ['시행일 · 근거', '<b>2027. 1. 1.(금) 시행</b> · 보건복지부 고시 제2026-262호(2026. 12. 17. 발령) · 심평원 공지 12427(사전 안내) · 2027년 의원 환산지수 96.5원 기준<br>12/31까지는 기존 시범사업 수가로 청구합니다.'],
+          ['핵심 수치', '의원 초진 <b>BB154 21,210원</b> (219.82점 · 야간/공휴 26,060원)<br>의원 재진 <b>BB254 14,030원</b> (145.44점 · 야간/공휴 17,040원)<br>급여 한도 <b>동일 기관·동일 환자 월 2회</b> — 3회차부터 구분코드 <code>U</code> · 100/100'],
+          ['12/31까지 vs 1/1부터', '청구 코드: AA154·AA254 + 시범사업 관리료 → <b>BB154·BB254</b>(시범사업 관리료 삭제)<br>가산 적용: 야간·공휴·소아 가산 없음 → <b>대면과 동일 가산</b>(야간·공휴·토요 30%, 6세 미만 심야 200%, 소아 정액)<br>급여 한도: 동일 기관·동일 환자 월 2회 → 동일(무처방 진찰 포함)<br>3회차 이상: 전액 본인부담 → 전액 본인부담 + <b>처방전 U 기재</b>'],
+          ['초진 구분 2가지', '<b>제도 초진(처방 기준)</b>: 지역 제한(환자 주소지·실거주지 동일 시·도) · 7일 이내 처방<br><b>진찰료 초진(청구 기준)</b>: 청구 코드 BB154(초진) / BB254(재진)<br>대면 0회 · 만성질환 계속 진료 → 청구 BB254(재진) · 처방 초진(7일)<br>4개월 전 대면 완치 후 동일 증상 재발 → 청구 BB154(초진) · 처방 재진<br>3개월 전 대면 고혈압 동일 처방 → 청구 BB254(재진) · 처방 재진'],
+          ['주요 가산 · 시간 기준', '야간 가산: 기본진찰료 30% — 평일 18시~ / 토 13시~<br>토요일 오전: 별도 30% — 09~13시<br>반기 30% 비율 제외 시간(혼동 주의): 평일 20시~ · 토 18시~ · 공휴일<br>소아 가산: 1세 미만 / 1~6세 미만 / 6~8세 미만<br>사회복지시설 계약·협약의사 특례: <code>BB254080</code> 4,040원'],
+          ['원장님 · 접수실 체크리스트', '① 12/31 진료분은 BB154·BB254 미리 청구 금지<br>② 월 3회차 환자 진료 전 안내 + 처방전 U 기재 확인<br>③ 차트의 비대면 초진 표시만 보고 BB154 누르지 않기<br>④ 심평원 최종 전체 수가파일(2027.1.1. 이후 공개) 및 만성질환관리료·특정내역 최종 확인'],
+          ['1장 요약 자료', '<a href="assets/soomedipharm-telemedicine-fee-202701.pdf" target="_blank" rel="noopener noreferrer">비대면진료 본수가 신설 1장 요약 PDF (A4 1쪽 · 원장님 참고용 · 2026. 12. 31. 기준) 열기</a>'],
+          ['출처', '<a href="https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&amp;brdScnBltNo=4&amp;brdBltNo=12427" target="_blank" rel="noopener noreferrer">심평원 공지 12427(사전 안내)</a> · <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000289858" target="_blank" rel="noopener noreferrer">보건복지부 고시 제2026-262호</a>']
+        ],
+        alert: '개별 청구는 진료기록·심사 기준에 따라 달라질 수 있습니다(참고용). 심평원 최종 전체 수가파일 공개 후 변동 여부를 재확인해 주세요.',
+        link: 'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020002000100&brdScnBltNo=4&brdBltNo=12427',
+        linkLabel: '심평원 공지 12427 원문'
+      },
       {
         id: 'notice-lab-referral',
         pin: true,
